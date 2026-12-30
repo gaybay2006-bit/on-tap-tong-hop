@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn thi Trắc nghiệm CNXHKH - 280 Câu (7 Chương)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- HEADER -->
+    <header class="bg-[#1e40af] text-white shadow-md sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+                <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+                    <i data-lucide="graduation-cap" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-base sm:text-lg leading-tight tracking-tight">Chủ Nghĩa Xã Hội Khoa Học</h1>
+                    <p class="text-xs text-blue-100 hidden sm:block">Ngân hàng 280 câu trắc nghiệm • Đầy đủ 7 chương (40 câu/chương)</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <div id="headerTimer" class="hidden items-center gap-1.5 bg-white/15 border border-white/25 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold font-mono">
+                    <i data-lucide="clock" class="w-4 h-4"></i>
+                    <span id="timerText">00:00</span>
+                </div>
+                <button id="headerHomeBtn" onclick="goHome()" class="hidden items-center gap-1.5 bg-white text-[#1e40af] hover:bg-blue-50 font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-lg transition shadow-sm">
+                    <i data-lucide="home" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Trang chủ</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- MÀN HÌNH 1: TRANG CHỦ -->
+        <section id="homeView" class="fade-in space-y-6">
+            <!-- Hero -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-blue-100 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="space-y-2 max-w-2xl">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-[#1e40af] text-xs font-bold">
+                        <i data-lucide="database" class="w-3.5 h-3.5"></i>
+                        280 câu hỏi chuẩn giáo trình • 40 câu mỗi chương
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                        Ôn tập &amp; Thi thử trắc nghiệm CNXHKH
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                        Chọn 1 hoặc nhiều chương bên dưới, tùy chỉnh số lượng câu hỏi và chế độ làm bài. Hỗ trợ xáo trộn câu hỏi, đáp án A/B/C/D và làm lại các câu sai.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-3 shrink-0">
+                    <div class="bg-blue-50 border border-blue-100 rounded-xl px-4 py-3 text-center min-w-[96px]">
+                        <div class="text-2xl font-extrabold text-[#1e40af]">7</div>
+                        <div class="text-xs font-medium text-slate-600">Chương</div>
+                    </div>
+                    <div class="bg-blue-50 border border-blue-100 rounded-xl px-4 py-3 text-center min-w-[96px]">
+                        <div class="text-2xl font-extrabold text-[#1e40af]" id="totalQuestionsStat">280</div>
+                        <div class="text-xs font-medium text-slate-600">Câu hỏi</div>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-100 rounded-xl px-4 py-3 text-center min-w-[96px]">
+                        <div class="text-2xl font-extrabold text-emerald-700">40</div>
+                        <div class="text-xs font-medium text-slate-600">Câu/chương</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chọn chương -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-lg bg-[#1e40af] text-white flex items-center justify-center text-xs font-bold">1</span>
+                            Chọn chương cần ôn tập
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Bấm vào từng thẻ để chọn hoặc bỏ chọn (có thể chọn nhiều chương cùng lúc)</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="selectAllChapters(true)" class="px-3 py-1.5 text-xs font-semibold text-[#1e40af] bg-blue-50 hover:bg-blue-100 rounded-lg transition">Chọn tất cả</button>
+                        <button onclick="selectAllChapters(false)" class="px-3 py-1.5 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition">Bỏ chọn</button>
+                    </div>
+                </div>
+                <div id="chapterGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5"></div>
+            </div>
+
+            <!-- Tùy chọn đề thi -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2 mb-5">
+                    <span class="w-7 h-7 rounded-lg bg-[#1e40af] text-white flex items-center justify-center text-xs font-bold">2</span>
+                    Tùy chọn chế độ &amp; số lượng câu
+                </h3>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Số lượng câu -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Số lượng câu hỏi</label>
+                        <div class="grid grid-cols-2 gap-2" id="countOptions">
+                            <button type="button" onclick="setQuestionCount(20)" data-count="20" class="count-btn py-2.5 px-3 rounded-xl border-2 text-sm font-bold transition">20 câu</button>
+                            <button type="button" onclick="setQuestionCount(40)" data-count="40" class="count-btn py-2.5 px-3 rounded-xl border-2 text-sm font-bold transition">40 câu</button>
+                            <button type="button" onclick="setQuestionCount(60)" data-count="60" class="count-btn py-2.5 px-3 rounded-xl border-2 text-sm font-bold transition">60 câu</button>
+                            <button type="button" onclick="setQuestionCount(0)" data-count="0" class="count-btn py-2.5 px-3 rounded-xl border-2 text-sm font-bold transition">Tất cả</button>
+                        </div>
+                    </div>
+
+                    <!-- Chế độ làm bài -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Chế độ làm bài</label>
+                        <div class="grid grid-cols-1 gap-2">
+                            <label class="flex items-start gap-3 p-3 rounded-xl border-2 cursor-pointer transition" id="modeStudyCard">
+                                <input type="radio" name="mode" value="study" checked onchange="setMode('study')" class="mt-0.5 accent-[#1e40af] w-4 h-4">
+                                <div>
+                                    <div class="text-sm font-bold text-slate-800">Chế độ Học tập</div>
+                                    <div class="text-xs text-slate-500">Hiện đúng/sai &amp; giải thích ngay khi chọn</div>
+                                </div>
+                            </label>
+                            <label class="flex items-start gap-3 p-3 rounded-xl border-2 cursor-pointer transition" id="modeExamCard">
+                                <input type="radio" name="mode" value="exam" onchange="setMode('exam')" class="mt-0.5 accent-[#1e40af] w-4 h-4">
+                                <div>
+                                    <div class="text-sm font-bold text-slate-800">Chế độ Thi thử</div>
+                                    <div class="text-xs text-slate-500">Có đồng hồ đếm ngược, nộp bài mới chấm điểm</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Xáo trộn & Bắt đầu -->
+                    <div class="flex flex-col justify-between gap-4">
+                        <div class="space-y-2.5">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">Tùy chọn xáo trộn</label>
+                            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer">
+                                <span class="text-sm font-medium text-slate-700">Xáo trộn thứ tự câu hỏi</span>
+                                <input type="checkbox" id="shuffleQuestionsToggle" checked class="w-4 h-4 accent-[#1e40af] rounded">
+                            </label>
+                            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer">
+                                <span class="text-sm font-medium text-slate-700">Xáo trộn đáp án A, B, C, D</span>
+                                <input type="checkbox" id="shuffleOptionsToggle" checked class="w-4 h-4 accent-[#1e40af] rounded">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-5 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="text-sm text-slate-600 flex items-center gap-2">
+                        <i data-lucide="info" class="w-4 h-4 text-[#1e40af] shrink-0"></i>
+                        <span id="selectionSummary">Đang chọn <strong>7</strong> chương (<strong>280</strong> câu hỏi có sẵn)</span>
+                    </div>
+                    <button onclick="startQuiz()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#1e40af] hover:bg-blue-800 text-white font-bold px-8 py-3.5 rounded-xl shadow-md shadow-blue-200 transition active:scale-95">
+                        <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+                        Bắt đầu làm bài
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MÀN HÌNH 2: LÀM BÀI -->
+        <section id="quizView" class="hidden fade-in">
+            <!-- Thanh thông tin -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 mb-5 space-y-3.5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span id="quizModeBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-[#1e40af]">Học tập</span>
+                            <span id="quizSourceBadge" class="text-xs font-medium text-slate-500">Tổng hợp</span>
+                        </div>
+                        <h2 id="quizTitle" class="text-lg font-bold text-slate-900 mt-1">Đề ôn tập</h2>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+                            <button id="switchStudyBtn" onclick="switchModeLive('study')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Học tập</button>
+                            <button id="switchExamBtn" onclick="switchModeLive('exam')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Thi thử</button>
+                        </div>
+                        <button onclick="openNavDrawer()" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-[#1e40af] bg-blue-50 rounded-xl">
+                            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                            Bảng câu
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1.5">
+                        <span id="progressText">Đã làm: 0 / 40 câu</span>
+                        <span id="progressPct">0%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="progressBar" class="h-full bg-[#1e40af] transition-all duration-300 rounded-full" style="width:0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kết quả sau khi nộp bài -->
+            <div id="resultCard" class="hidden bg-white rounded-2xl p-6 shadow-md border-2 border-blue-200 mb-6 fade-in">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="flex items-center gap-5">
+                        <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-[#1e40af] to-blue-600 text-white flex flex-col items-center justify-center shadow-lg shrink-0">
+                            <span class="text-[11px] uppercase tracking-wider text-blue-100">Điểm số</span>
+                            <span id="scoreDisplay" class="text-3xl font-extrabold leading-none my-1">0.0</span>
+                            <span class="text-[11px] text-blue-100">/ 10</span>
+                        </div>
+                        <div>
+                            <h3 id="resultHeading" class="text-xl font-bold text-slate-900">Hoàn thành bài thi!</h3>
+                            <p id="resultTimeText" class="text-xs text-slate-500 mt-1">Thời gian làm bài: 00:00</p>
+                            <div class="flex flex-wrap gap-2 mt-3">
+                                <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">Đúng: <span id="resCorrect">0</span></span>
+                                <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold border border-rose-200">Sai: <span id="resWrong">0</span></span>
+                                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">Chưa làm: <span id="resSkip">0</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5 w-full md:w-auto justify-center md:justify-end">
+                        <button id="retryWrongBtn" onclick="retryWrongQuestions()" class="hidden inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-600 text-white font-bold px-4 py-2.5 rounded-xl text-sm transition">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            Làm lại câu sai
+                        </button>
+                        <button onclick="startQuiz()" class="inline-flex items-center gap-1.5 bg-[#1e40af] hover:bg-blue-800 text-white font-bold px-4 py-2.5 rounded-xl text-sm transition">
+                            <i data-lucide="shuffle" class="w-4 h-4"></i>
+                            Tạo đề mới
+                        </button>
+                        <button onclick="goHome()" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2.5 rounded-xl text-sm transition">
+                            <i data-lucide="home" class="w-4 h-4"></i>
+                            Trang chủ
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid câu hỏi + Sidebar -->
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
+                <!-- Cột câu hỏi chính (hiển thị 1 câu hoặc toàn bộ khi đã nộp) -->
+                <div class="lg:col-span-3 space-y-5">
+                    <!-- Thẻ câu hỏi đơn (khi đang làm) -->
+                    <div id="singleQuestionBox" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200/80 fade-in">
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span id="sqNumberBadge" class="px-3 py-1 rounded-lg bg-blue-50 text-[#1e40af] text-xs font-bold">Câu 1 / 40</span>
+                            <span id="sqChapterBadge" class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">Chương 1</span>
+                        </div>
+                        <h3 id="sqText" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-5">Nội dung câu hỏi</h3>
+                        <div id="sqOptions" class="space-y-3"></div>
+                        <div id="sqExplanation" class="hidden mt-5 p-4 rounded-xl bg-blue-50/90 border border-blue-200 text-sm">
+                            <div class="flex items-center gap-1.5 font-bold text-[#1e40af] mb-1">
+                                <i data-lucide="lightbulb" class="w-4 h-4"></i>
+                                Giải thích:
+                            </div>
+                            <p id="sqExplanationText" class="text-slate-700 leading-relaxed"></p>
+                        </div>
+
+                        <!-- Điều hướng câu trước / sau -->
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                            <button id="prevBtn" onclick="navigateQuestion(-1)" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+                                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                Câu trước
+                            </button>
+                            <button id="submitExamBtnMain" onclick="confirmSubmit()" class="hidden inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">
+                                <i data-lucide="check-circle" class="w-4 h-4"></i>
+                                Nộp bài
+                            </button>
+                            <button id="nextBtn" onclick="navigateQuestion(1)" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#1e40af] hover:bg-blue-800 text-white font-semibold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+                                Câu tiếp
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Xem lại toàn bộ câu hỏi sau khi nộp bài -->
+                    <div id="reviewAllContainer" class="hidden space-y-4"></div>
+                </div>
+
+                <!-- Sidebar điều hướng trên Desktop -->
+                <aside class="hidden lg:block lg:col-span-1 lg:sticky lg:top-20">
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-bold text-sm text-slate-800 flex items-center gap-1.5">
+                                <i data-lucide="layout-grid" class="w-4 h-4 text-[#1e40af]"></i>
+                                Bảng câu hỏi
+                            </h3>
+                            <span id="navCountDesktop" class="text-xs font-bold text-slate-500">0/40</span>
+                        </div>
+                        <div id="navGridDesktop" class="grid grid-cols-5 gap-2 max-h-80 overflow-y-auto pr-1"></div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px] text-slate-600">
+                            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300"></span>Chưa làm</div>
+                            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#1e40af]"></span>Đã chọn</div>
+                            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span>Đúng</div>
+                            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span>Sai</div>
+                        </div>
+                        <button id="submitExamBtnSide" onclick="confirmSubmit()" class="mt-4 w-full bg-[#1e40af] hover:bg-blue-800 text-white font-bold py-2.5 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            Nộp bài &amp; Chấm điểm
+                        </button>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <!-- DRAWER BẢNG CÂU HỎI CHO MOBILE -->
+    <div id="mobileDrawer" class="hidden fixed inset-0 z-50 lg:hidden">
+        <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs" onclick="closeNavDrawer()"></div>
+        <div class="absolute bottom-0 left-0 right-0 bg-white rounded-t-3xl p-5 shadow-2xl max-h-[75vh] flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                    <i data-lucide="layout-grid" class="w-4 h-4 text-[#1e40af]"></i>
+                    Điều hướng câu hỏi
+                </h3>
+                <button onclick="closeNavDrawer()" class="p-2 rounded-full bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div id="navGridMobile" class="grid grid-cols-6 sm:grid-cols-8 gap-2 overflow-y-auto pb-4"></div>
+            <button id="submitExamBtnMobile" onclick="closeNavDrawer(); confirmSubmit();" class="mt-2 w-full bg-[#1e40af] text-white font-bold py-3 rounded-xl text-sm">
+                Nộp bài &amp; Chấm điểm
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL XÁC NHẬN -->
+    <div id="modalOverlay" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl fade-in">
+            <h3 id="modalTitle" class="text-lg font-bold text-slate-900">Xác nhận</h3>
+            <p id="modalDesc" class="text-sm text-slate-600 mt-2"></p>
+            <div class="flex justify-end gap-2.5 mt-6">
+                <button id="modalCancel" onclick="closeModal()" class="px-4 py-2 text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Đóng</button>
+                <button id="modalOk" class="px-5 py-2 text-sm font-bold text-white bg-[#1e40af] hover:bg-blue-800 rounded-xl transition">Đồng ý</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 py-5 mt-8">
+        <div class="max-w-6xl mx-auto px-4 text-center text-xs text-slate-500 space-y-1">
+            <p class="font-semibold text-slate-600">Ứng dụng ôn tập trắc nghiệm Chủ nghĩa xã hội khoa học</p>
+            <p>Đầy đủ 280 câu hỏi (40 câu × 7 chương) • Chuẩn giáo trình &amp; bài tập</p>
+        </div>
+    </footer>
+
+<script>
+const CHAPTERS = [
+    { id: 1, title: "Chương 1", name: "Nhập môn Chủ nghĩa xã hội khoa học" },
+    { id: 2, title: "Chương 2", name: "Sứ mệnh lịch sử của giai cấp công nhân" },
+    { id: 3, title: "Chương 3", name: "CNXH và thời kỳ quá độ lên CNXH" },
+    { id: 4, title: "Chương 4", name: "Dân chủ XHCN và Nhà nước XHCN" },
+    { id: 5, title: "Chương 5", name: "Cơ cấu xã hội - giai cấp và liên minh" },
+    { id: 6, title: "Chương 6", name: "Vấn đề dân tộc và tôn giáo" },
+    { id: 7, title: "Chương 7", name: "Vấn đề gia đình trong thời kỳ quá độ" }
+];
+
+// ============================================================
+// NGÂN HÀNG 280 CÂU HỎI (CHÍNH XÁC 40 CÂU / CHƯƠNG × 7 CHƯƠNG)
+// Cấu trúc: { id, c, q, o: [A,B,C,D], a: 0..3, e: giải thích }
+// ============================================================
+const QUESTIONS = [
+    // ==================== CHƯƠNG 1 (40 CÂU) ====================
+    { id:1, c:1, q:"Theo nghĩa rộng, Chủ nghĩa xã hội khoa học được hiểu là gì?", o:["Chủ nghĩa Mác - Lênin, luận giải sự chuyển biến tất yếu từ CNTB lên CNXH và CNCS.","Một trong ba bộ phận hợp thành chủ nghĩa Mác - Lênin.","Học thuyết kinh tế về giá trị thặng dư.","Lý thuyết quản lý nhà nước tư sản."], a:0, e:"Theo nghĩa rộng, CNXHKH chính là chủ nghĩa Mác - Lênin." },
+    { id:2, c:1, q:"Theo nghĩa hẹp, Chủ nghĩa xã hội khoa học là gì?", o:["Một trong ba bộ phận hợp thành chủ nghĩa Mác - Lênin.","Toàn bộ triết học cổ điển Đức.","Hệ thống kinh tế học cổ điển Anh.","Lý luận tôn giáo hiện đại."], a:0, e:"Theo nghĩa hẹp, CNXHKH là một trong ba bộ phận cấu thành chủ nghĩa Mác - Lênin (Triết học, KTCT, CNXHKH)." },
+    { id:3, c:1, q:"Phạm trù trung tâm, cơ bản nhất và là điểm xuất phát của Chủ nghĩa xã hội khoa học là gì?", o:["Sứ mệnh lịch sử của giai cấp công nhân.","Quy luật giá trị thặng dư.","Chế độ tư hữu.","Nhà nước phong kiến."], a:0, e:"Sứ mệnh lịch sử của giai cấp công nhân là phạm trù trung tâm của CNXHKH." },
+    { id:4, c:1, q:"Chủ nghĩa xã hội khoa học ra đời vào thời gian nào?", o:["Những năm 40 của thế kỷ XIX.","Cuối thế kỷ XVIII.","Đầu thế kỷ XX.","Giữa thế kỷ XVII."], a:0, e:"CNXHKH ra đời vào những năm 40 thế kỷ XIX, gắn với sự kiện công bố Tuyên ngôn của Đảng Cộng sản (2/1848)." },
+    { id:5, c:1, q:"Ai là người sáng lập ra Chủ nghĩa xã hội khoa học?", o:["C. Mác và Ph. Ăngghen.","V.I. Lênin và Xanh Ximông.","Hêghen và Phoiơbắc.","A. Smith và D. Ricardo."], a:0, e:"C. Mác và Ph. Ăngghen là hai nhà sáng lập CNXHKH." },
+    { id:6, c:1, q:"Tác phẩm nào đánh dấu sự ra đời của Chủ nghĩa xã hội khoa học?", o:["Tuyên ngôn của Đảng Cộng sản (tháng 2/1848).","Bộ Tư bản tập I.","Nguồn gốc của gia đình, của chế độ tư hữu và của nhà nước.","Làm gì?"], a:0, e:"Tuyên ngôn của Đảng Cộng sản (2/1848) đánh dấu sự ra đời chính thức của CNXHKH." },
+    { id:7, c:1, q:"Ngày, tháng, năm sinh của C. Mác là:", o:["05/05/1818.","28/11/1820.","22/04/1870.","19/05/1890."], a:0, e:"C. Mác sinh ngày 05/05/1818 tại Tơ-ri-ơ (Đức)." },
+    { id:8, c:1, q:"Ngày, tháng, năm sinh của Ph. Ăngghen là:", o:["28/11/1820.","05/05/1818.","22/04/1870.","14/03/1883."], a:0, e:"Ph. Ăngghen sinh ngày 28/11/1820 tại Bác-men (Đức)." },
+    { id:9, c:1, q:"Ngày, tháng, năm sinh của V.I. Lênin là:", o:["22/04/1870.","05/05/1818.","28/11/1820.","21/01/1924."], a:0, e:"V.I. Lênin sinh ngày 22/04/1870 tại Xim-biếc-xcơ (Nga)." },
+    { id:10, c:1, q:"Ba phát minh vĩ đại của khoa học tự nhiên thế kỷ XIX làm tiền đề cho chủ nghĩa Mác là:", o:["Học thuyết tế bào, Định luật bảo toàn và chuyển hóa năng lượng, Học thuyết tiến hóa.","Thuyết tương đối, thuyết lượng tử, thuyết vạn vật hấp dẫn.","Động cơ hơi nước, điện từ trường, bảng tuần hoàn.","Học thuyết tế bào, thuyết tương đối, thuyết tiến hóa."], a:0, e:"Đó là 3 phát minh lớn của KHTN thế kỷ XIX làm cơ sở khoa học cho chủ nghĩa Mác." },
+    { id:11, c:1, q:"Đâu là ba tiền đề tư tưởng lý luận cho sự ra đời của chủ nghĩa Mác?", o:["Triết học cổ điển Đức, KTCT cổ điển Anh, CNXH không tưởng Pháp.","Triết học Hy Lạp, KTCT trọng nông, CNXH cải lương.","Triết học thực chứng, KTCT Keynes, CNXH dân chủ.","Tâm lý học, Xã hội học, Nhân học."], a:0, e:"Ba nguồn gốc lý luận của chủ nghĩa Mác là Triết học cổ điển Đức, KTCT cổ điển Anh và CNXH không tưởng Pháp." },
+    { id:12, c:1, q:"Tiền đề tư tưởng lý luận nào là trực tiếp nhất cho sự ra đời của Chủ nghĩa xã hội khoa học?", o:["Chủ nghĩa xã hội không tưởng - phê phán Pháp thế kỷ XIX.","Triết học cổ điển Đức.","Kinh tế chính trị cổ điển Anh.","Triết học Phục hưng."], a:0, e:"CNXH không tưởng - phê phán Pháp là tiền đề lý luận trực tiếp nhất của CNXHKH." },
+    { id:13, c:1, q:"Ba nhà tư tưởng tiêu biểu của trào lưu CNXH không tưởng - phê phán đầu thế kỷ XIX là ai?", o:["Xanh Ximông, S. Phuriê, R. Ôoen.","Hêghen, Phoiơbắc, Cantơ.","A. Smith, D. Ricardo, W. Petty.","C. Mác, Ph. Ăngghen, V.I. Lênin."], a:0, e:"Xanh Ximông, S. Phuriê (Pháp) và R. Ôoen (Anh) là 3 đại biểu tiêu biểu nhất." },
+    { id:14, c:1, q:"Hạn chế cơ bản của các nhà tư tưởng xã hội chủ nghĩa không tưởng trước Mác là gì?", o:["Không phát hiện ra quy luật vận động xã hội và lực lượng xã hội tiên phong xóa bỏ CNTB.","Không phê phán xã hội tư bản.","Không đề xuất ý tưởng về xã hội công bằng.","Ủng hộ chế độ phong kiến."], a:0, e:"Họ chỉ trích CNTB nhưng không tìm ra quy luật vận động và sứ mệnh lịch sử của giai cấp công nhân." },
+    { id:15, c:1, q:"Nguyên nhân chủ yếu gây ra hạn chế của các nhà tư tưởng CNXH không tưởng trước Mác là gì?", o:["Điều kiện lịch sử và trình độ phát triển kinh tế - xã hội TBCN chưa chín muồi.","Họ không có kiến thức cơ bản.","Họ không muốn cải tạo xã hội.","Họ sống ở thế kỷ XX."], a:0, e:"Những hạn chế bắt nguồn từ điều kiện lịch sử khách quan lúc bấy giờ." },
+    { id:16, c:1, q:"Ba phát kiến vĩ đại của C. Mác và Ph. Ăngghen là gì?", o:["CNDV lịch sử, Học thuyết giá trị thặng dư, Học thuyết sứ mệnh lịch sử GCCN.","CNDV biện chứng, thuyết tế bào, thuyết tiến hóa.","Lý luận nhà nước, Cương lĩnh dân tộc, Chính sách NEP.","Đấu tranh giai cấp, dân chủ vô sản, lý luận gia đình."], a:0, e:"Ba phát kiến vĩ đại đưa CNXH từ không tưởng trở thành khoa học." },
+    { id:17, c:1, q:"Nội dung cơ bản nhất nhờ đó CNXH từ không tưởng trở thành khoa học là gì?", o:["Phát hiện ra sứ mệnh lịch sử toàn thế giới của giai cấp công nhân.","Kêu gọi lòng nhân ái của giai cấp tư sản.","Xây dựng các công xã thực nghiệm nhỏ.","Chỉ trích đạo đức xã hội tư sản."], a:0, e:"Học thuyết sứ mệnh lịch sử của GCCN là phát kiến biến CNXH từ không tưởng thành khoa học." },
+    { id:18, c:1, q:"Tác phẩm nào được Ph. Ăngghen coi là cuốn 'Bách khoa toàn thư thực sự của chủ nghĩa cộng sản'?", o:["Chống Đuyrinh.","Tuyên ngôn của Đảng Cộng sản.","Tư bản.","Biện chứng của tự nhiên."], a:0, e:"Tác phẩm 'Chống Đuyrinh' của Ph. Ăngghen (1878) trình bày hệ thống toàn diện 3 bộ phận chủ nghĩa Mác." },
+    { id:19, c:1, q:"Đối tượng nghiên cứu của Chủ nghĩa xã hội khoa học là gì?", o:["Những quy luật, tính quy luật chính trị - xã hội của quá trình phát sinh, hình thành và phát triển của HTKTXH CSCN.","Các quy luật tự nhiên trong vũ trụ.","Các quy luật lưu thông tiền tệ và ngân hàng.","Lịch sử nghệ thuật nhân loại."], a:0, e:"CNXHKH nghiên cứu các quy luật chính trị - xã hội của HTKTXH CSCN." },
+    { id:20, c:1, q:"Phương pháp luận chung nhất mà Chủ nghĩa xã hội khoa học sử dụng là gì?", o:["Chủ nghĩa duy vật biện chứng và chủ nghĩa duy vật lịch sử.","Chủ nghĩa duy tâm khách quan.","Phương pháp thực nghiệm hóa học.","Chủ nghĩa thực dụng."], a:0, e:"CNDVBC và CNDVLS là phương pháp luận chung nhất của CNXHKH." },
+    { id:21, c:1, q:"Phương pháp nghiên cứu có tính đặc thù của Chủ nghĩa xã hội khoa học là gì?", o:["Khảo sát và phân tích về mặt chính trị - xã hội dựa trên điều kiện kinh tế - xã hội cụ thể.","Phân tích ADN trong phòng thí nghiệm.","Mô phỏng đồ họa 3D.","Quan sát thiên văn học."], a:0, e:"Đây là phương pháp đặc thù gắn lý luận với thực tiễn chính trị - xã hội." },
+    { id:22, c:1, q:"Đường lối đổi mới ở Việt Nam được thông qua tại Đại hội Đảng toàn quốc lần thứ mấy và vào năm nào?", o:["Đại hội VI (tháng 12/1986).","Đại hội IV (1976).","Đại hội V (1982).","Đại hội VII (1991)."], a:0, e:"Đại hội VI (12/1986) mở đầu công cuộc đổi mới toàn diện đất nước." },
+    { id:23, c:1, q:"Phong trào công nhân dệt thành phố Li-on (Pháp) diễn ra vào những năm nào?", o:["1831 và 1834.","1838 và 1848.","1844 và 1845.","1864 và 1871."], a:0, e:"Công nhân dệt Li-on (Pháp) nổi dậy năm 1831 và 1834." },
+    { id:24, c:1, q:"Phong trào Hiến chương ở Anh diễn ra trong khoảng thời gian nào?", o:["1838 - 1848.","1831 - 1834.","1844 - 1848.","1871 - 1875."], a:0, e:"Phong trào Hiến chương ở Anh kéo dài từ 1838 đến 1848." },
+    { id:25, c:1, q:"Phong trào công nhân dệt vùng Xi-lê-di (Đức) nổ ra vào năm nào?", o:["1844.","1831.","1848.","1871."], a:0, e:"Công nhân dệt Xi-lê-di (Đức) đấu tranh năm 1844." },
+    { id:26, c:1, q:"Ý nghĩa của các phong trào công nhân những năm 30-40 thế kỷ XIX đối với sự ra đời của CNXHKH là gì?", o:["Chứng tỏ GCCN đã bước lên vũ đài chính trị như một lực lượng xã hội độc lập.","Xóa bỏ hoàn toàn chủ nghĩa tư bản ở châu Âu.","Thiết lập chế độ phong kiến mới.","Giúp giai cấp tư sản thống trị ổn định."], a:0, e:"Đây là cơ sở thực tiễn kinh tế - xã hội để Mác - Ăngghen tổng kết lý luận." },
+    { id:27, c:1, q:"Trong 3 phát kiến vĩ đại, phát kiến nào luận giải phương diện triết học của sự sụp đổ CNTB?", o:["Chủ nghĩa duy vật lịch sử.","Học thuyết giá trị thặng dư.","Học thuyết sứ mệnh lịch sử GCCN.","Học thuyết dân chủ."], a:0, e:"CNDV lịch sử luận giải trên phương diện triết học." },
+    { id:28, c:1, q:"Phát kiến nào của C. Mác luận giải phương diện kinh tế của sự diệt vong tất yếu của CNTB?", o:["Học thuyết giá trị thặng dư.","Chủ nghĩa duy vật lịch sử.","Học thuyết về nhà nước.","Học thuyết về gia đình."], a:0, e:"Học thuyết giá trị thặng dư vạch trần bản chất bóc lột của CNTB." },
+    { id:29, c:1, q:"Học thuyết nào của C. Mác và Ph. Ăngghen khẳng định vai trò lãnh đạo cách mạng của giai cấp vô sản?", o:["Học thuyết về sứ mệnh lịch sử toàn thế giới của GCCN.","Học thuyết tiến hóa.","Thuyết tế bào.","Thuyết trọng thương."], a:0, e:"Đây là phát kiến vĩ đại thứ ba của Mác và Ăngghen." },
+    { id:30, c:1, q:"Nhà nước xã hội chủ nghĩa đầu tiên trên thế giới ra đời từ cuộc cách mạng nào?", o:["Cách mạng Tháng Mười Nga (1917).","Cách mạng Tư sản Pháp (1789).","Cách mạng công nghiệp Anh.","Cách mạng Tân Hợi (1911)."], a:0, e:"Cách mạng Tháng Mười Nga (1917) do V.I. Lênin lãnh đạo lập ra nhà nước XHCN đầu tiên." },
+    { id:31, c:1, q:"Ai là người có công lớn nhất trong việc vận dụng và phát triển sáng tạo CNXHKH trong thời đại đế quốc chủ nghĩa?", o:["V.I. Lênin.","Xanh Ximông.","A. Smith.","D. Ricardo."], a:0, e:"V.I. Lênin đã bảo vệ và phát triển chủ nghĩa Mác thành chủ nghĩa Mác - Lênin." },
+    { id:32, c:1, q:"Chính sách kinh tế mới (NEP) được V.I. Lênin đề xướng vào thời gian nào?", o:["Tháng 3/1921.","Tháng 11/1917.","Tháng 1/1924.","Tháng 12/1922."], a:0, e:"NEP được thông qua tại Đại hội X Đảng Cộng sản (B) Nga tháng 3/1921." },
+    { id:33, c:1, q:"Đại hội nào của Đảng Cộng sản Việt Nam khẳng định tiếp tục đẩy mạnh toàn diện công cuộc đổi mới và ban hành Cương lĩnh 2011?", o:["Đại hội XI (2011).","Đại hội VI (1986).","Đại hội VIII (1996).","Đại hội X (2006)."], a:0, e:"Đại hội XI thông qua Cương lĩnh bổ sung, phát triển năm 2011." },
+    { id:34, c:1, q:"Mục tiêu của công cuộc đổi mới do Đảng Cộng sản Việt Nam khởi xướng là gì?", o:["Dân giàu, nước mạnh, dân chủ, công bằng, văn minh.","Quay lại cơ chế tập trung quan liêu bao cấp.","Phát triển chủ nghĩa tư bản.","Xóa bỏ vai trò lãnh đạo của Đảng."], a:0, e:"Mục tiêu tổng quát của CNXH ở Việt Nam theo Cương lĩnh 2011." },
+    { id:35, c:1, q:"Khi nghiên cứu CNXHKH, phương pháp kết hợp lịch sử và lôgíc nhằm mục đích gì?", o:["Tìm ra bản chất, quy luật vận động đằng sau các sự kiện lịch sử.","Học thuộc lòng các con số rời rạc.","Phủ nhận quá trình lịch sử.","Chỉ nhìn nhận hiện tại mà bỏ qua quá khứ."], a:0, e:"Kết hợp lịch sử và lôgíc giúp nắm bắt quy luật tất yếu của sự phát triển xã hội." },
+    { id:36, c:1, q:"Tác phẩm 'Tuyên ngôn của Đảng Cộng sản' do C. Mác và Ph. Ăngghen viết cho tổ chức nào?", o:["Đồng minh những người Cộng sản.","Quốc tế thứ hai.","Đảng Lao động Anh.","Liên hợp quốc."], a:0, e:"Mác và Ăngghen viết Tuyên ngôn theo ủy nhiệm của Đồng minh những người Cộng sản." },
+    { id:37, c:1, q:"Tư tưởng nổi tiếng của V.I. Lênin khẳng định sức mạnh của chủ nghĩa Mác là:", o:["Học thuyết của Mác là học thuyết vạn năng vì nó là một học thuyết chính xác.","Học thuyết của Mác chỉ đúng ở thế kỷ XIX.","Học thuyết của Mác không cần bổ sung.","Học thuyết của Mác là một giáo điều."], a:0, e:"V.I. Lênin khẳng định tính khoa học và chính xác của chủ nghĩa Mác." },
+    { id:38, c:1, q:"Chức năng cơ bản của môn Chủ nghĩa xã hội khoa học đối với sinh viên là gì?", o:["Trang bị nhận thức chính trị - xã hội đúng đắn, phương pháp luận khoa học và củng cố niềm tin vào CNXH.","Chỉ dạy kỹ năng kế toán doanh nghiệp.","Dạy lập trình máy tính.","Dạy lịch sử nghệ thuật."], a:0, e:"Học CNXHKH giúp sinh viên có bản lĩnh chính trị và niềm tin khoa học." },
+    { id:39, c:1, q:"Công lao của Ph. Ăngghen đối với CNXHKH thể hiện rõ ở việc:", o:["Cùng C. Mác sáng lập CNXHKH, hoàn thiện và phổ biến rộng rãi chủ nghĩa Mác.","Sáng lập học thuyết tiến hóa.","Phát minh ra định luật vạn vật hấp dẫn.","Viết tuyên ngôn độc lập Mỹ."], a:0, e:"C. Mác và Ph. Ăngghen là hai nhà sáng lập gắn bó trọn đời với sự nghiệp cách mạng vô sản." },
+    { id:40, c:1, q:"Ý nghĩa thực tiễn của việc học tập CNXHKH ở Việt Nam hiện nay là:", o:["Góp phần bảo vệ nền tảng tư tưởng của Đảng và định hướng đúng đắn con đường đi lên CNXH.","Khuyến khích tách rời lý luận khỏi thực tiễn.","Áp dụng máy móc mô hình nước ngoài.","Từ bỏ mục tiêu độc lập dân tộc."], a:0, e:"Góp phần đấu tranh phản bác các quan điểm sai trái và xây dựng đất nước." },
+
+    // ==================== CHƯƠNG 2 (40 CÂU) ====================
+    { id:41, c:2, q:"Xét về phương thức lao động, đặc trưng cơ bản nhất của giai cấp công nhân là gì?", o:["Lao động trực tiếp hay gián tiếp vận hành công cụ sản xuất có tính chất công nghiệp hiện đại.","Lao động thủ công cá thể.","Sở hữu nhiều đất đai nông nghiệp.","Chỉ làm công việc bàn giấy."], a:0, e:"Phương thức lao động công nghiệp hiện đại là đặc trưng cơ bản nhất để phân biệt GCCN." },
+    { id:42, c:2, q:"Xét về địa vị trong quan hệ sản xuất tư bản chủ nghĩa, giai cấp công nhân là những người:", o:["Không sở hữu tư liệu sản xuất chủ yếu, phải bán sức lao động và bị bóc lột giá trị thặng dư.","Làm chủ toàn bộ nhà máy.","Không phải làm việc vẫn có thu nhập.","Sở hữu cổ phần chi phối."], a:0, e:"Đây là đặc trưng kinh tế - xã hội thứ hai của GCCN trong CNTB." },
+    { id:43, c:2, q:"Ở các nước xã hội chủ nghĩa, giai cấp công nhân có đặc điểm gì đối với tư liệu sản xuất?", o:["Cùng với nhân dân lao động làm chủ tư liệu sản xuất chủ yếu.","Hoàn toàn không có quyền gì.","Bị nhà tư bản bóc lột nặng nề.","Đứng ngoài bộ máy nhà nước."], a:0, e:"Ở các nước XHCN, GCCN là giai cấp lãnh đạo và cùng nhân dân làm chủ TLSX chủ yếu." },
+    { id:44, c:2, q:"Giai cấp nào là con đẻ của nền sản xuất đại công nghiệp hiện đại?", o:["Giai cấp công nhân.","Giai cấp nông dân.","Giai cấp địa chủ.","Tầng lớp tiểu thương."], a:0, e:"Nền đại công nghiệp sản sinh ra giai cấp công nhân." },
+    { id:45, c:2, q:"Hệ tư tưởng riêng của giai cấp công nhân là gì?", o:["Chủ nghĩa Mác - Lênin.","Hệ tư tưởng phong kiến.","Hệ tư tưởng tư sản.","Chủ nghĩa cá nhân."], a:0, e:"Chủ nghĩa Mác - Lênin là hệ tư tưởng khoa học và cách mạng của GCCN." },
+    { id:46, c:2, q:"Mục tiêu cuối cùng của giai cấp công nhân và cuộc cách mạng xã hội chủ nghĩa là gì?", o:["Giải phóng giai cấp, giải phóng dân tộc và giải phóng con người khỏi mọi áp bức, bóc lột.","Giành quyền lợi riêng cho công nhân.","Thay thế giai cấp tư sản bằng địa chủ.","Duy trì vĩnh viễn chế độ tư hữu."], a:0, e:"Mục tiêu cao nhất là giải phóng toàn nhân loại." },
+    { id:47, c:2, q:"Sứ mệnh lịch sử của giai cấp công nhân do những điều kiện khách quan nào quy định?", o:["Địa vị kinh tế và địa vị chính trị - xã hội của GCCN.","Số lượng dân số thế giới.","Trình độ ngoại ngữ.","Yếu tố thời tiết khí hậu."], a:0, e:"Hai điều kiện khách quan là địa vị kinh tế và địa vị chính trị - xã hội." },
+    { id:48, c:2, q:"Ba đặc điểm chính trị - xã hội quy định sứ mệnh lịch sử của GCCN là:", o:["Tính tiên phong cách mạng; tinh thần cách mạng triệt để nhất; tính tổ chức kỷ luật cao và đoàn kết quốc tế.","Tính bảo thủ; tính cá nhân; tính tự phát.","Giàu có; ít liên kết; thiếu kỷ luật.","Phụ thuộc đất đai; phân tán; ngại đổi mới."], a:0, e:"Đó là 3 đặc điểm chính trị - xã hội nổi bật của GCCN." },
+    { id:49, c:2, q:"Tại sao giai cấp công nhân là lực lượng quyết định phá vỡ quan hệ sản xuất tư bản chủ nghĩa?", o:["Vì họ đại diện cho lực lượng sản xuất tiên tiến nhất, có tính xã hội hóa cao.","Vì họ có nhiều tiền nhất.","Vì họ sở hữu nhiều ruộng đất.","Vì họ được giai cấp tư sản ủng hộ."], a:0, e:"LLSX phát triển mâu thuẫn với QHSX TBCN lỗi thời, và GCCN đại diện cho LLSX tiên tiến đó." },
+    { id:50, c:2, q:"Tại sao giai cấp công nhân lại có tinh thần cách mạng triệt để nhất?", o:["Vì họ không có tư liệu sản xuất, xóa bỏ chế độ tư hữu không mất gì ngoài 'xiềng xích'.","Vì họ có nhiều tài sản cần bảo vệ.","Vì họ muốn trở thành nhà tư bản.","Vì họ thích chiến tranh."], a:0, e:"Lợi ích của GCCN đối kháng trực tiếp và cơ bản với lợi ích của giai cấp tư sản." },
+    { id:51, c:2, q:"Tại sao giai cấp công nhân có ý thức tổ chức kỷ luật cao?", o:["Do điều kiện lao động trong dây chuyền đại công nghiệp hiện đại quy định.","Do bản năng tự nhiên.","Do làm việc riêng lẻ ở gia đình.","Do quy định của tôn giáo."], a:0, e:"Môi trường sản xuất đại công nghiệp đòi hỏi sự phối hợp chặt chẽ, kỷ luật nghiêm." },
+    { id:52, c:2, q:"Nhân tố chủ quan quyết định nhất để giai cấp công nhân thực hiện thắng lợi sứ mệnh lịch sử là:", o:["Đảng Cộng sản - đội tiên phong của giai cấp công nhân.","Sự hỗ trợ tài chính từ nước ngoài.","Số lượng công nhân tăng nhanh.","Lương công nhân cao."], a:0, e:"Đảng Cộng sản là nhân tố chủ quan quan trọng nhất, quyết định nhất." },
+    { id:53, c:2, q:"Khi nào phong trào đấu tranh của giai cấp công nhân chuyển từ tự phát sang tự giác?", o:["Khi có lý luận cách mạng (chủ nghĩa Mác - Lênin) soi đường và có Đảng Cộng sản lãnh đạo.","Khi họ đòi tăng lương thành công.","Khi họ đập phá máy móc.","Khi họ ngừng làm việc 1 ngày."], a:0, e:"Đảng Cộng sản biến phong trào tự phát thành cuộc đấu tranh chính trị tự giác." },
+    { id:54, c:2, q:"Theo V.I. Lênin, quy luật hình thành Đảng Cộng sản nói chung là sự kết hợp của:", o:["Chủ nghĩa Mác với phong trào công nhân.","Chủ nghĩa Mác với phong trào nông dân.","Phong trào công nhân với tư sản.","Phong trào yêu nước với tôn giáo."], a:0, e:"Quy luật chung: ĐCS = Chủ nghĩa Mác + Phong trào công nhân." },
+    { id:55, c:2, q:"Cơ sở xã hội - giai cấp của Đảng Cộng sản là:", o:["Giai cấp công nhân.","Giai cấp tư sản.","Giai cấp địa chủ.","Tầng lớp tăng lữ."], a:0, e:"Đảng Cộng sản mang bản chất của giai cấp công nhân." },
+    { id:56, c:2, q:"Trong mối quan hệ với giai cấp công nhân, Đảng Cộng sản giữ vai trò gì?", o:["Đội tiên phong chiến đấu, bộ tham mưu chính trị lãnh đạo giai cấp.","Cơ quan kinh doanh thu lợi nhuận.","Tổ chức từ thiện.","Hội đồng hương."], a:0, e:"Đảng là đội tiên phong lãnh đạo toàn bộ phong trào cách mạng." },
+    { id:57, c:2, q:"Xu hướng biến đổi nổi bật của giai cấp công nhân hiện nay dưới tác động của cách mạng khoa học - công nghệ là gì?", o:["Xu hướng trí tuệ hóa (công nhân tri thức) và cơ cấu ngành nghề đa dạng hơn.","Quay lại lao động thủ công.","Biến mất hoàn toàn.","Giảm mạnh trình độ học vấn."], a:0, e:"Công nhân hiện đại ngày càng gắn với kinh tế tri thức và tự động hóa." },
+    { id:58, c:2, q:"Giai cấp công nhân Việt Nam ra đời vào khoảng thời gian nào?", o:["Đầu thế kỷ XX (gắn với cuộc khai thác thuộc địa của thực dân Pháp).","Cuối thế kỷ XVIII.","Sau năm 1945.","Sau năm 1975."], a:0, e:"GCCN Việt Nam ra đời đầu thế kỷ XX, trước cả giai cấp tư sản dân tộc." },
+    { id:59, c:2, q:"Giai cấp công nhân Việt Nam xuất thân chủ yếu từ giai cấp nào?", o:["Giai cấp nông dân.","Giai cấp tư sản.","Giai cấp địa chủ.","Tầng lớp quý tộc."], a:0, e:"Phần lớn công nhân Việt Nam xuất thân từ nông dân nên có mối liên minh tự nhiên rất bền chặt." },
+    { id:60, c:2, q:"Đảng Cộng sản Việt Nam ra đời là kết quả của sự kết hợp 3 yếu tố nào?", o:["Chủ nghĩa Mác - Lênin, phong trào công nhân và phong trào yêu nước.","Chủ nghĩa Mác, phong trào nông dân và tôn giáo.","Tư tưởng phong kiến, phong trào công nhân và tư sản.","Chủ nghĩa tư bản, phong trào yêu nước và sinh viên."], a:0, e:"Đây là nét đặc thù sáng tạo của cách mạng Việt Nam do Nguyễn Ái Quốc tổng kết." },
+    { id:61, c:2, q:"Sự kiện nào đánh dấu giai cấp công nhân Việt Nam trở thành giai cấp tự giác và nắm quyền lãnh đạo cách mạng?", o:["Đảng Cộng sản Việt Nam ra đời (03/02/1930).","Cuộc khởi nghĩa Yên Bái.","Chiến dịch Điện Biên Phủ.","Đại hội VI (1986)."], a:0, e:"Ngày 03/02/1930 chấm dứt khủng hoảng về đường lối và giai cấp lãnh đạo." },
+    { id:62, c:2, q:"Nội dung sứ mệnh lịch sử của giai cấp công nhân gồm 3 lĩnh vực nào?", o:["Kinh tế; Chính trị - xã hội; Văn hóa, tư tưởng.","Quân sự; Y tế; Du lịch.","Ngoại giao; Thể thao; Giải trí.","Địa lý; Sinh học; Hóa học."], a:0, e:"SMLS thể hiện trên 3 mặt cơ bản: kinh tế, chính trị - xã hội, văn hóa - tư tưởng." },
+    { id:63, c:2, q:"Trên lĩnh vực chính trị - xã hội ở các nước XHCN hiện nay, nội dung SMLS của GCCN là gì?", o:["Lãnh đạo nhân dân thực hiện thắng lợi sự nghiệp đổi mới, xây dựng CNXH và bảo vệ Tổ quốc.","Lật đổ nhà nước XHCN.","Xóa bỏ vai trò của Đảng.","Duy trì chế độ bóc lột."], a:0, e:"GCCN lãnh đạo thông qua Đảng Cộng sản để xây dựng thành công CNXH." },
+    { id:64, c:2, q:"Điểm tương đồng giữa GCCN hiện nay và GCCN thế kỷ XIX là gì?", o:["Vẫn là LLSX hàng đầu của xã hội và vẫn bị giai cấp tư sản bóc lột giá trị thặng dư (ở các nước TBCN).","Không còn làm thuê nữa.","Tất cả đều là chủ doanh nghiệp.","Không cần tổ chức công đoàn."], a:0, e:"Bản chất địa vị kinh tế - xã hội của GCCN trong CNTB không thay đổi." },
+    { id:65, c:2, q:"Học thuyết về sứ mệnh lịch sử của GCCN được thể hiện rõ nhất lần đầu tiên trong tác phẩm nào?", o:["Tuyên ngôn của Đảng Cộng sản (1848).","Chống Đuyrinh.","Biện chứng của tự nhiên.","Chiến tranh nông dân ở Đức."], a:0, e:"Tuyên ngôn 1848 trình bày hoàn chỉnh sứ mệnh lịch sử của GCCN." },
+    { id:66, c:2, q:"Việc thực hiện sứ mệnh lịch sử của GCCN trải qua mấy bước?", o:["2 bước (giành chính quyền; cải tạo xã hội cũ, xây dựng xã hội mới).","1 bước duy nhất.","4 bước.","5 bước."], a:0, e:"Bước 2 (xây dựng xã hội mới) là bước dài lâu và quan trọng nhất." },
+    { id:67, c:2, q:"Trong các nước TBCN phát triển hiện nay, phong trào 'trung lưu hóa' một bộ phận công nhân có làm mất đi sứ mệnh lịch sử của GCCN không?", o:["Không, vì họ vẫn phải bán sức lao động và không sở hữu TLSX chủ yếu.","Có, vì họ đã trở thành nhà tư bản.","Có, vì họ không còn đi làm.","Không xác định được."], a:0, e:"Sở hữu cổ phần nhỏ không thay đổi địa vị làm thuê và bị bóc lột." },
+    { id:68, c:2, q:"Đặc điểm nào sau đây thuộc về giai cấp công nhân Việt Nam?", o:["Sớm tiếp thu chủ nghĩa Mác - Lênin và giàu truyền thống yêu nước, chống ngoại xâm.","Ra đời sau giai cấp tư sản dân tộc.","Ít gắn bó với nông dân.","Chủ yếu làm việc trong các tập đoàn đa quốc gia từ thế kỷ XIX."], a:0, e:"GCCN Việt Nam có tinh thần dân tộc sâu sắc và gắn bó máu thịt với nông dân." },
+    { id:69, c:2, q:"Định hướng xây dựng GCCN Việt Nam theo tinh thần Đại hội XIII của Đảng là:", o:["Xây dựng giai cấp công nhân hiện đại, lớn mạnh; nâng cao trình độ, kỹ năng, tác phong công nghiệp.","Giảm mạnh số lượng công nhân.","Chỉ tuyển dụng công nhân phổ thông.","Bỏ qua đào tạo kỹ năng số."], a:0, e:"Đại hội XIII nhấn mạnh xây dựng GCCN hiện đại, lớn mạnh đáp ứng yêu cầu CNH, HĐH." },
+    { id:70, c:2, q:"Trong nội dung kinh tế của SMLS, GCCN có nhiệm vụ trung tâm là:", o:["Tạo tiền đề vật chất - kỹ thuật cho sự ra đời của xã hội mới bằng phát triển LLSX.","Ngừng sản xuất công nghiệp.","Duy trì kinh tế tự cung tự cấp.","Xóa bỏ hoàn toàn công nghệ."], a:0, e:"Phát triển LLSX hiện đại là nền tảng vật chất của CNXH." },
+    { id:71, c:2, q:"Trên lĩnh vực văn hóa, tư tưởng, GCCN có sứ mệnh:", o:["Xây dựng hệ giá trị mới: lao động, công bằng, dân chủ, bình đẳng và tự do.","Khôi phục tư tưởng phong kiến.","Chấp nhận mọi hủ tục lạc hậu.","Ủng hộ chủ nghĩa cá nhân cực đoan."], a:0, e:"Cải tạo cái cũ lỗi thời, xây dựng cái mới tiến bộ trong đời sống tinh thần." },
+    { id:72, c:2, q:"Sự khác biệt giữa 'liên minh giai cấp' và 'thủ tiêu giai cấp' trong SMLS của GCCN là:", o:["GCCN liên minh với nông dân và nhân dân lao động để cùng giải phóng và tiến tới xóa bỏ mọi áp bức.","GCCN đấu tranh tiêu diệt nông dân.","GCCN đứng độc lập không cần ai.","GCCN phụ thuộc hoàn toàn vào tư sản."], a:0, e:"Liên minh công - nông - trí thức là động lực lớn của cách mạng." },
+    { id:73, c:2, q:"Giai cấp công nhân là giai cấp mang bản chất:", o:["Quốc tế sâu sắc.","Dân tộc hẹp hòi.","Độc quyền bảo thủ.","Cá nhân vị kỷ."], a:0, e:"Vì có cùng địa vị và kẻ thù chung là CNTB trên toàn thế giới." },
+    { id:74, c:2, q:"Khẩu hiệu 'Vô sản tất cả các nước, đoàn kết lại!' xuất hiện ở cuối tác phẩm nào?", o:["Tuyên ngôn của Đảng Cộng sản.","Bộ Tư bản.","Nhà nước và cách mạng.","Làm gì?"], a:0, e:"Đây là lời kêu gọi kết thúc tác phẩm Tuyên ngôn của Đảng Cộng sản (1848)." },
+    { id:75, c:2, q:"Nhân tố khách quan đảm bảo cho GCCN thực hiện thắng lợi SMLS là:", o:["Sự lớn mạnh không ngừng của nền đại công nghiệp và mâu thuẫn vốn có trong CNTB.","Lòng thương hại của tư sản.","Sự giúp đỡ của phong kiến.","May mắn lịch sử."], a:0, e:"Mâu thuẫn giữa tính xã hội hóa LLSX và chiếm hữu tư nhân TBCN." },
+    { id:76, c:2, q:"Ở Việt Nam hiện nay, công nhân làm việc trong khu vực nào ngày càng chiếm tỷ trọng lớn?", o:["Khu vực kinh tế tư nhân và có vốn đầu tư nước ngoài (FDI).","Khu vực hợp tác xã cũ.","Khu vực nông nghiệp thủ công.","Chỉ khu vực hành chính sự nghiệp."], a:0, e:"Do quá trình hội nhập và phát triển kinh tế thị trường định hướng XHCN." },
+    { id:77, c:2, q:"Công đoàn có vai trò gì đối với giai cấp công nhân?", o:["Tổ chức đại diện, bảo vệ quyền và lợi ích hợp pháp, chính đáng của người lao động.","Cơ quan thu thuế.","Doanh nghiệp nhà nước.","Đảng phái đối lập."], a:0, e:"Công đoàn là cầu nối giữa Đảng, Nhà nước và người lao động." },
+    { id:78, c:2, q:"Cơ sở để xây dựng khối liên minh giữa GCCN và giai cấp nông dân là:", o:["Sự thống nhất về lợi ích cơ bản và mục tiêu giải phóng khỏi áp bức.","Sự giống nhau về nơi ở.","Sự khác biệt về ngôn ngữ.","Mâu thuẫn gay gắt về quyền lợi."], a:0, e:"Cả hai đều là giai cấp lao động bị áp bức dưới chế độ cũ." },
+    { id:79, c:2, q:"Tại sao nói giai cấp công nhân là đại biểu cho tương lai của nhân loại?", o:["Vì lợi ích cơ bản của GCCN phù hợp với lợi ích của đại đa số nhân dân và xu thế phát triển lịch sử.","Vì họ đông nhất mọi thời đại.","Vì họ có nhiều đất đai.","Vì họ là giai cấp duy nhất còn lại."], a:0, e:"Sứ mệnh của GCCN gắn với sự tiến bộ chung của toàn xã hội." },
+    { id:80, c:2, q:"Nội dung nào sau đây KHÔNG phải là đặc trưng của giai cấp công nhân?", o:["Sở hữu tư nhân về ruộng đất và tự sản xuất cá thể.","Lao động bằng phương thức công nghiệp.","Có tính tổ chức kỷ luật cao.","Mang bản chất quốc tế."], a:0, e:"Sở hữu ruộng đất và làm việc cá thể là đặc điểm của tiểu nông." },
+
+    // ==================== CHƯƠNG 3 (40 CÂU) ====================
+    { id:81, c:3, q:"Theo quy luật khách quan, lịch sử nhân loại trải qua 5 hình thái KT-XH theo thứ tự nào?", o:["CSNT -> CHNL -> Phong kiến -> TBCN -> CSCN.","CSNT -> Phong kiến -> CHNL -> TBCN -> CSCN.","CHNL -> CSNT -> TBCN -> Phong kiến -> CSCN.","Phong kiến -> TBCN -> CHNL -> CSNT -> CSCN."], a:0, e:"Tiến trình lịch sử tự nhiên gồm 5 HTKTXH kế tiếp nhau." },
+    { id:82, c:3, q:"Theo chủ nghĩa Mác - Lênin, HTKTXH cộng sản chủ nghĩa được chia thành 2 giai đoạn cơ bản nào?", o:["Giai đoạn thấp (CNXH) và giai đoạn cao (CNCS).","Giai đoạn phong kiến và tư bản.","Giai đoạn quá độ và công nghiệp.","Giai đoạn nông nghiệp và dịch vụ."], a:0, e:"C. Mác chia HTKTXH CSCN thành giai đoạn thấp (CNXH) và giai đoạn cao (CNCS)." },
+    { id:83, c:3, q:"V.I. Lênin đã ví thời kỳ quá độ lên chủ nghĩa xã hội với hình tượng gì?", o:["Những cơn đau đẻ kéo dài.","Một giấc mơ bình yên.","Một bước nhảy không khó khăn.","Mùa xuân vĩnh cửu."], a:0, e:"Thời kỳ quá độ đầy khó khăn, phức tạp, đan xen cái cũ và cái mới." },
+    { id:84, c:3, q:"Quá độ lên chủ nghĩa xã hội có mấy hình thức cơ bản?", o:["2 hình thức: quá độ trực tiếp và quá độ gián tiếp.","1 hình thức duy nhất.","3 hình thức.","4 hình thức."], a:0, e:"Quá độ trực tiếp (từ CNTB phát triển) và quá độ gián tiếp (từ nước chưa qua CNTB phát triển)." },
+    { id:85, c:3, q:"Thế nào là quá độ trực tiếp lên chủ nghĩa xã hội?", o:["Từ chủ nghĩa tư bản phát triển đi thẳng lên CNXH.","Từ xã hội tiền tư bản bỏ qua TBCN đi lên CNXH.","Từ xã hội phong kiến lên TBCN.","Không cần cách mạng vô sản."], a:0, e:"Đây là con đường C. Mác dự báo đối với các nước TBCN phát triển." },
+    { id:86, c:3, q:"Thế nào là quá độ gián tiếp lên chủ nghĩa xã hội?", o:["Từ những nước chưa trải qua chủ nghĩa tư bản phát triển đi lên CNXH.","Từ nước tư bản phát triển nhất.","Không cần xây dựng LLSX.","Bỏ qua hoàn toàn khoa học kỹ thuật."], a:0, e:"Việt Nam và nhiều nước thuộc địa, nửa phong kiến đi lên theo hình thức này." },
+    { id:87, c:3, q:"Cuộc cách mạng nào đã mở ra thời đại quá độ từ CNTB lên CNXH trên phạm vi toàn thế giới?", o:["Cách mạng Tháng Mười Nga (1917).","Cách mạng Tư sản Pháp (1789).","Cách mạng công nghiệp thế kỷ XVIII.","Cách mạng Mỹ (1776)."], a:0, e:"CM Tháng Mười Nga 1917 mở ra thời đại mới của lịch sử nhân loại." },
+    { id:88, c:3, q:"Cơ sở vật chất - kỹ thuật của chủ nghĩa xã hội là gì?", o:["Nền sản xuất công nghiệp hiện đại dựa trên khoa học - công nghệ tiên tiến.","Nền nông nghiệp thủ công lạc hậu.","Kinh tế tự cung tự cấp.","Công cụ bằng đá và đồng."], a:0, e:"CNXH phải có nền đại công nghiệp hiện đại có năng suất lao động cao hơn CNTB." },
+    { id:89, c:3, q:"Mục tiêu của việc xóa bỏ chế độ tư hữu, thiết lập chế độ công hữu trong CNXH là gì?", o:["Giải phóng sức sản xuất, xóa bỏ nguồn gốc bóc lột và bất bình đẳng.","Xóa bỏ hoàn toàn tài sản cá nhân.","Làm cho mọi người nghèo đều.","Cấm buôn bán."], a:0, e:"Chế độ công hữu về TLSX chủ yếu là nền tảng kinh tế của CNXH." },
+    { id:90, c:3, q:"Nguyên tắc phân phối chủ yếu trong giai đoạn thấp (CNXH) là:", o:["Làm theo năng lực, hưởng theo lao động.","Làm theo năng lực, hưởng theo nhu cầu.","Phân phối bình quân tuyệt đối.","Hưởng theo địa vị."], a:0, e:"Còn ở giai đoạn cao (CNCS) mới thực hiện 'hưởng theo nhu cầu'." },
+    { id:91, c:3, q:"Nguyên tắc phân phối trong giai đoạn cao (CNCS) là:", o:["Làm theo năng lực, hưởng theo nhu cầu.","Làm theo năng lực, hưởng theo lao động.","Phân phối theo vốn góp.","Phân phối theo tem phiếu."], a:0, e:"Khi của cải xã hội dồi dào và ý thức con người phát triển toàn diện." },
+    { id:92, c:3, q:"Đặc điểm nổi bật của thời kỳ quá độ lên CNXH trên các lĩnh vực là gì?", o:["Tồn tại đan xen và đấu tranh giữa những nhân tố của xã hội cũ và xã hội mới.","Hoàn toàn không còn giai cấp.","Chỉ còn một thành phần kinh tế duy nhất.","Không còn tệ nạn xã hội."], a:0, e:"Thời kỳ cải biến cách mạng sâu sắc, toàn diện, lâu dài." },
+    { id:93, c:3, q:"V.I. Lênin xác định kẻ thù chủ yếu trên lĩnh vực tư tưởng - văn hóa khi bước vào thời kỳ quá độ lên CNXH là:", o:["Thói quen, tập quán lạc hậu, tâm lý tiểu sản xuất cũ.","Khoa học hiện đại.","Nghệ thuật dân gian.","Sách giáo khoa."], a:0, e:"Tâm lý tiểu nông, thói quen cũ ăn sâu rất khó xóa bỏ." },
+    { id:94, c:3, q:"Việt Nam thực hiện hình thức quá độ nào lên chủ nghĩa xã hội?", o:["Quá độ gián tiếp, bỏ qua chế độ tư bản chủ nghĩa.","Quá độ trực tiếp.","Quá độ qua giai đoạn đế quốc.","Không qua thời kỳ quá độ."], a:0, e:"Từ một nước nông nghiệp lạc hậu, thuộc địa nửa phong kiến." },
+    { id:95, c:3, q:"Theo Văn kiện Đại hội IX (2001), Việt Nam quá độ lên CNXH bỏ qua chế độ TBCN là bỏ qua yếu tố nào?", o:["Bỏ qua việc xác lập vị trí thống trị của quan hệ sản xuất và kiến trúc thượng tầng TBCN.","Bỏ qua mọi thành tựu khoa học công nghệ.","Bỏ qua kinh tế thị trường.","Bỏ qua hợp tác quốc tế."], a:0, e:"Đồng thời tiếp thu, kế thừa những thành tựu nhân loại đạt được dưới CNTB." },
+    { id:96, c:3, q:"Cương lĩnh năm 2011 xác định mô hình xã hội XHCN ở Việt Nam có mấy đặc trưng cơ bản?", o:["8 đặc trưng.","6 đặc trưng.","5 đặc trưng.","10 đặc trưng."], a:0, e:"Cương lĩnh bổ sung, phát triển năm 2011 nêu 8 đặc trưng." },
+    { id:97, c:3, q:"Cương lĩnh năm 2011 xác định mấy phương hướng cơ bản xây dựng CNXH ở Việt Nam?", o:["8 phương hướng.","6 phương hướng.","7 phương hướng.","9 phương hướng."], a:0, e:"Gồm 8 đặc trưng và 8 phương hướng cơ bản." },
+    { id:98, c:3, q:"Đặc trưng tổng quát đầu tiên của xã hội XHCN ở Việt Nam theo Cương lĩnh 2011 là:", o:["Dân giàu, nước mạnh, dân chủ, công bằng, văn minh.","Do nhân dân làm chủ.","Có nền kinh tế phát triển cao.","Có quan hệ hữu nghị với các nước."], a:0, e:"Đây là mục tiêu tổng quát nhất của CNXH ở nước ta." },
+    { id:99, c:3, q:"Chính sách kinh tế của Việt Nam trong thời kỳ quá độ là phát triển nền kinh tế nào?", o:["Kinh tế thị trường định hướng xã hội chủ nghĩa.","Kinh tế bao cấp hoàn toàn.","Kinh tế tự nhiên khép kín.","Kinh tế tư bản thuần túy."], a:0, e:"Có nhiều thành phần kinh tế, kinh tế nhà nước giữ vai trò chủ đạo." },
+    { id:100, c:3, q:"Trong Chánh cương vắn tắt đầu tiên (1930), Chủ tịch Hồ Chí Minh nêu con đường cách mạng Việt Nam là:", o:["Làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản.","Xây dựng nhà nước quân chủ lập hiến.","Phụ thuộc vào thực dân Pháp.","Đi theo con đường tư bản chủ nghĩa."], a:0, e:"Độc lập dân tộc gắn liền với chủ nghĩa xã hội." },
+    { id:101, c:3, q:"Quan điểm 'Muốn xây dựng chủ nghĩa xã hội, trước hết cần có những con người xã hội chủ nghĩa' là của ai?", o:["Chủ tịch Hồ Chí Minh.","C. Mác.","Ph. Ăngghen.","V.I. Lênin."], a:0, e:"Hồ Chí Minh đặc biệt đề cao vai trò của nhân tố con người." },
+    { id:102, c:3, q:"Mục tiêu cao nhất của chủ nghĩa xã hội là gì?", o:["Giải phóng con người, tạo điều kiện cho con người phát triển toàn diện.","Tích lũy thật nhiều vàng.","Bành trướng lãnh thổ.","Tăng thuế tối đa."], a:0, e:"CNXH mang bản chất nhân văn sâu sắc, vì con người." },
+    { id:103, c:3, q:"Đặc điểm kinh tế nổi bật trong thời kỳ quá độ ở Việt Nam là:", o:["Tồn tại nền kinh tế nhiều thành phần với nhiều hình thức sở hữu.","Chỉ còn kinh tế nhà nước.","Chỉ còn kinh tế nước ngoài.","Không có thị trường."], a:0, e:"Kinh tế nhà nước chủ đạo, kinh tế tư nhân là động lực quan trọng." },
+    { id:104, c:3, q:"Nhiệm vụ trọng tâm hàng đầu trên lĩnh vực kinh tế ở Việt Nam hiện nay là:", o:["Đẩy mạnh công nghiệp hóa, hiện đại hóa gắn với phát triển kinh tế tri thức.","Quay lại làm nông nghiệp thủ công.","Hạn chế hội nhập quốc tế.","Đóng cửa thị trường."], a:0, e:"CNH, HĐH nhằm tạo cơ sở vật chất - kỹ thuật cho CNXH." },
+    { id:105, c:3, q:"Đặc điểm chính trị - xã hội trong thời kỳ quá độ là:", o:["Tồn tại nhiều giai cấp, tầng lớp vừa hợp tác vừa đấu tranh.","Chỉ còn một giai cấp duy nhất.","Không có Nhà nước.","Không cần pháp luật."], a:0, e:"Liên minh công - nông - trí thức là nền tảng." },
+    { id:106, c:3, q:"Trên lĩnh vực văn hóa trong thời kỳ quá độ, Việt Nam chủ trương xây dựng nền văn hóa:", o:["Tiên tiến, đậm đà bản sắc dân tộc.","Bỏ qua truyền thống dân tộc.","Sao chép hoàn toàn nước ngoài.","Chỉ giữ lại hủ tục cũ."], a:0, e:"Kết hợp giữa truyền thống tốt đẹp và tinh hoa văn hóa nhân loại." },
+    { id:107, c:3, q:"Một trong những đặc trưng chung của CNXH theo quan điểm Mác - Lênin là:", o:["Giải phóng giai cấp, giải phóng dân tộc, giải phóng xã hội, giải phóng con người.","Duy trì chế độ bóc lột sức lao động.","Chế độ tư hữu tuyệt đối.","Không có giao lưu quốc tế."], a:0, e:"CNXH có 6 đặc trưng bản chất." },
+    { id:108, c:3, q:"Nhà nước kiểu mới của chủ nghĩa xã hội được V.I. Lênin gọi là nhà nước gì?", o:["Nhà nước 'nửa nhà nước'.","Nhà nước toàn trị.","Nhà nước quân chủ.","Nhà nước siêu giai cấp."], a:0, e:"Vì nó bảo vệ lợi ích của đại đa số nhân dân lao động." },
+    { id:109, c:3, q:"Trong thời kỳ quá độ lên CNXH, có còn đấu tranh giai cấp không?", o:["Vẫn còn, nhưng với nội dung và hình thức mới.","Không còn nữa.","Diễn ra giống hệt thời phong kiến.","Không liên quan đến kinh tế."], a:0, e:"Đấu tranh bảo vệ thành quả cách mạng và xây dựng xã hội mới." },
+    { id:110, c:3, q:"Phương hướng đầu tiên trong Cương lĩnh 2011 ở Việt Nam là:", o:["Đẩy mạnh công nghiệp hóa, hiện đại hóa đất nước gắn với phát triển kinh tế tri thức.","Xóa bỏ mọi thành phần kinh tế tư nhân.","Đóng cửa biên giới.","Ngừng thu hút FDI."], a:0, e:"Đây là phương hướng số 1 trong 8 phương hướng." },
+    { id:111, c:3, q:"Sự khác biệt giữa 'bỏ qua' theo lối siêu hình và 'bỏ qua' theo quan điểm của Đại hội IX là:", o:["Đại hội IX là phủ định biện chứng: bỏ qua QHSX thống trị nhưng kế thừa thành tựu nhân loại.","Bỏ qua tất cả không giữ gì.","Sao chép nguyên xi CNTB.","Phủ nhận vai trò của Đảng."], a:0, e:"Kế thừa khoa học, công nghệ và kinh nghiệm quản lý hiện đại." },
+    { id:112, c:3, q:"Đặc trưng về con người trong Cương lĩnh 2011 là:", o:["Con người có cuộc sống ấm no, tự do, hạnh phúc, có điều kiện phát triển toàn diện.","Con người chỉ làm việc mà không hưởng thụ.","Con người tách khỏi xã hội.","Không đề cập đến con người."], a:0, e:"Đây là một trong 8 đặc trưng cơ bản." },
+    { id:113, c:3, q:"Đặc trưng về quan hệ dân tộc ở Việt Nam trong Cương lĩnh 2011 là:", o:["Các dân tộc bình đẳng, đoàn kết, tôn trọng và giúp nhau cùng phát triển.","Chỉ phát triển dân tộc đa số.","Tách biệt các dân tộc.","Đồng hóa văn hóa."], a:0, e:"Bảo đảm đại đoàn kết toàn dân tộc." },
+    { id:114, c:3, q:"Trong thời kỳ quá độ, thành phần kinh tế nào giữ vai trò chủ đạo ở Việt Nam?", o:["Kinh tế nhà nước.","Kinh tế tư nhân.","Kinh tế cá thể.","Kinh tế nước ngoài."], a:0, e:"Kinh tế nhà nước giữ vai trò chủ đạo, điều tiết và định hướng." },
+    { id:115, c:3, q:"Lý do khiến thời kỳ quá độ lên CNXH ở Việt Nam phải lâu dài và gian khổ là:", o:["Xuất phát điểm kinh tế thấp, hậu quả chiến tranh và chống phá của các thế lực thù địch.","Vì dân số ít.","Vì không có tài nguyên.","Vì không có người lao động."], a:0, e:"Đòi hỏi sự kiên trì, sáng tạo của toàn Đảng, toàn dân." },
+    { id:116, c:3, q:"Vai trò của khoa học - công nghệ trong thời kỳ quá độ lên CNXH ở Việt Nam là:", o:["Quốc sách hàng đầu, động lực then chốt phát triển LLSX.","Lĩnh vực thứ yếu.","Không cần đầu tư.","Chỉ dành cho các nước giàu."], a:0, e:"Giáo dục - đào tạo và khoa học - công nghệ là quốc sách hàng đầu." },
+    { id:117, c:3, q:"Để thành công trong thời kỳ quá độ, vấn đề có ý nghĩa quyết định về chính trị là:", o:["Giữ vững và tăng cường vai trò lãnh đạo của Đảng Cộng sản Việt Nam.","Thực hiện đa nguyên đa đảng.","Thu hẹp quyền làm chủ của nhân dân.","Bỏ Hiến pháp."], a:0, e:"Sự lãnh đạo đúng đắn của Đảng là nhân tố quyết định mọi thắng lợi." },
+    { id:118, c:3, q:"Đặc điểm 'vừa thống nhất vừa đa dạng' của kết cấu giai cấp ở Việt Nam do yếu tố nào quy định?", o:["Cơ cấu kinh tế nhiều thành phần định hướng XHCN.","Khí hậu nhiệt đới.","Địa hình đồi núi.","Diện tích lãnh thổ."], a:0, e:"Cơ cấu kinh tế quy định cơ cấu xã hội - giai cấp." },
+    { id:119, c:3, q:"Học thuyết về thời kỳ quá độ của chủ nghĩa Mác - Lênin giúp Việt Nam:", o:["Có cơ sở khoa học vững chắc để hoạch định đường lối đổi mới đúng đắn.","Tránh được mọi khó khăn mà không cần nỗ lực.","Bỏ qua quy luật khách quan.","Không cần hội nhập."], a:0, e:"Là kim chỉ nam cho hành động cách mạng." },
+    { id:120, c:3, q:"Tác phẩm nào của C. Mác đã luận giải sâu sắc về hai giai đoạn của HTKTXH CSCN?", o:["Phê phán cương lĩnh Gôta (1875).","Tuyên ngôn 1848.","Tư bản tập III.","Biện chứng của tự nhiên."], a:0, e:"Phê phán cương lĩnh Gôta nêu rõ hai giai đoạn và nguyên tắc phân phối." },
+
+    // ==================== CHƯƠNG 4 (40 CÂU) ====================
+    { id:121, c:4, q:"Thuật ngữ 'dân chủ' (demokratos) ra đời vào khoảng thời gian nào và ở đâu?", o:["Thế kỷ VII - VI TCN, ở Hy Lạp cổ đại.","Thế kỷ I SCN, ở La Mã.","Thế kỷ XV, ở Ý.","Thế kỷ XVIII, ở Pháp."], a:0, e:"Bắt nguồn từ tiếng Hy Lạp cổ: demos (nhân dân) + kratos (quyền lực)." },
+    { id:122, c:4, q:"Nghĩa gốc của thuật ngữ 'dân chủ' là gì?", o:["Quyền lực thuộc về nhân dân.","Quyền lực thuộc về nhà vua.","Quyền lực thuộc về quý tộc.","Quyền lực thuộc về quân đội."], a:0, e:"Dân chủ nguyên nghĩa là quyền lực của nhân dân." },
+    { id:123, c:4, q:"Theo chủ nghĩa Mác - Lênin, dân chủ được xem xét trên ba phương diện cơ bản nào?", o:["Quyền lực; chế độ xã hội (chính trị); nguyên tắc tổ chức và quản lý xã hội.","Kinh tế; quân sự; ngoại giao.","Văn hóa; tôn giáo; nghệ thuật.","Cá nhân; gia đình; nhà trường."], a:0, e:"Đây là 3 phương diện cốt lõi của khái niệm dân chủ." },
+    { id:124, c:4, q:"Dân chủ là một phạm trù lịch sử khi nào?", o:["Khi gắn liền với một hình thái nhà nước, một chế độ chính trị của giai cấp thống trị.","Mọi thời đại đều tồn tại vĩnh viễn.","Chỉ trong gia đình.","Không bao giờ mất đi."], a:0, e:"Khi nhà nước mất đi, dân chủ với tư cách chế độ chính trị cũng tiêu vong." },
+    { id:125, c:4, q:"Dân chủ là một giá trị xã hội khi nào?", o:["Khi nó phản ánh quyền con người, quyền công dân và khát vọng chung của nhân loại.","Chỉ trong thời kỳ phong kiến.","Khi có áp bức giai cấp.","Chỉ ở châu Âu."], a:0, e:"Giá trị dân chủ là thành quả chung mang tính nhân loại, trường tồn." },
+    { id:126, c:4, q:"Hai luận điểm kinh điển của Chủ tịch Hồ Chí Minh về dân chủ là:", o:["Dân là chủ và dân làm chủ; Bao nhiêu lợi ích đều vì dân, bao nhiêu quyền hạn đều của dân.","Dân không cần tham gia quản lý; chỉ cán bộ làm chủ.","Quyền lực tập trung ở vua.","Dân chủ là muốn làm gì thì làm."], a:0, e:"Hồ Chí Minh cô đọng bản chất dân chủ Việt Nam trong 'dân là chủ' và 'dân làm chủ'." },
+    { id:127, c:4, q:"Nguyên nhân ra đời của nền dân chủ với tư cách một hình thái nhà nước là gì?", o:["Sự xuất hiện của chế độ tư hữu, phân hóa giai cấp và ra đời nhà nước.","Sự phát triển của nghệ thuật.","Do thần linh ban tặng.","Do thiên tai."], a:0, e:"Gắn liền với lịch sử nhà nước và đấu tranh giai cấp." },
+    { id:128, c:4, q:"Trong lịch sử nhân loại đã tồn tại 3 nền dân chủ nào theo thứ tự?", o:["Dân chủ chủ nô -> Dân chủ tư sản -> Dân chủ xã hội chủ nghĩa.","Dân chủ phong kiến -> Chủ nô -> XHCN.","Dân chủ nguyên thủy -> Phong kiến -> Tư sản.","Tư sản -> Chủ nô -> XHCN."], a:0, e:"Ba nền dân chủ tương ứng với 3 kiểu nhà nước dân chủ." },
+    { id:129, c:4, q:"Xã hội phong kiến có nền dân chủ không?", o:["Không, vì đó là chế độ quân chủ chuyên chế độc tài.","Có, rất phát triển.","Có, ngang bằng XHCN.","Không rõ."], a:0, e:"Dưới thời phong kiến, quyền lực tối cao nằm trong tay vua chúa." },
+    { id:130, c:4, q:"Hình thức manh nha của dân chủ trong chế độ cộng sản nguyên thủy được Ph. Ăngghen gọi là gì?", o:["Dân chủ quân sự.","Dân chủ tư sản.","Dân chủ pháp quyền.","Dân chủ nghị viện."], a:0, e:"Mọi thành viên bộ lạc bầu thủ lĩnh trong Đại hội nhân dân." },
+    { id:131, c:4, q:"Nền dân chủ xã hội chủ nghĩa được phôi thai từ thực tiễn nào?", o:["Thực tiễn đấu tranh giai cấp ở Pháp và Công xã Pari năm 1871.","Cách mạng công nghiệp Anh.","Phong trào Hiến chương.","Chiến tranh thế giới thứ hai."], a:0, e:"Công xã Pari 1871 là mầm mống đầu tiên của nhà nước và dân chủ vô sản." },
+    { id:132, c:4, q:"Nền dân chủ xã hội chủ nghĩa chính thức được xác lập khi nào?", o:["Sau thắng lợi của Cách mạng Tháng Mười Nga (1917).","Năm 1848.","Năm 1871.","Năm 1945."], a:0, e:"Nhà nước Xô viết ra đời đánh dấu sự ra đời chính thức của nền dân chủ XHCN." },
+    { id:133, c:4, q:"Nguyên tắc cơ bản của nền dân chủ xã hội chủ nghĩa là gì?", o:["Không ngừng mở rộng dân chủ, nâng cao mức độ giải phóng người lao động.","Thu hẹp quyền của đa số.","Chỉ phục vụ tầng lớp giàu có.","Bỏ pháp luật."], a:0, e:"Thực chất là đưa nhân dân ngày càng tham gia sâu rộng vào quản lý xã hội." },
+    { id:134, c:4, q:"Thực chất của sự 'tự tiêu vong' của nền dân chủ XHCN là gì?", o:["Tính chính trị của dân chủ mất đi khi xã hội không còn giai cấp, dân chủ trở thành thói quen sinh hoạt tự nhiên.","Nhân dân mất hết quyền tự do.","Quay về chế độ độc tài.","Xóa bỏ mọi đạo đức xã hội."], a:0, e:"Không phải mất đi giá trị dân chủ mà là mất đi hình thức nhà nước trấn áp." },
+    { id:135, c:4, q:"V.I. Lênin nhận định về tính ưu việt của dân chủ XHCN so với dân chủ tư sản như thế nào?", o:["Dân chủ XHCN gấp triệu lần dân chủ tư sản.","Ngang bằng nhau.","Kém hơn dân chủ tư sản.","Không thể so sánh."], a:0, e:"Câu nói kinh điển của Lênin nhấn mạnh tính rộng rãi và thực chất của dân chủ vô sản." },
+    { id:136, c:4, q:"Bản chất chính trị của nền dân chủ XHCN là gì?", o:["Sự lãnh đạo chính trị của giai cấp công nhân thông qua Đảng Cộng sản đối với toàn xã hội.","Đa nguyên đa đảng đối lập.","Quyền lực thuộc về các tập đoàn tư bản.","Không có tổ chức lãnh đạo."], a:0, e:"Đảm bảo quyền lực thực sự thuộc về nhân dân lao động." },
+    { id:137, c:4, q:"Bản chất kinh tế của nền dân chủ XHCN dựa trên:", o:["Chế độ sở hữu xã hội (công hữu) về những tư liệu sản xuất chủ yếu.","Chế độ tư hữu tuyệt đối.","Độc quyền tư bản.","Bóc lột giá trị thặng dư."], a:0, e:"Phân phối lợi ích chủ yếu theo kết quả lao động." },
+    { id:138, c:4, q:"Bản chất tư tưởng - văn hóa của nền dân chủ XHCN là:", o:["Lấy hệ tư tưởng Mác - Lênin làm chủ đạo trong đời sống tinh thần.","Lấy tôn giáo làm quốc giáo.","Đề cao chủ nghĩa cá nhân.","Phủ nhận văn hóa dân tộc."], a:0, e:"Đồng thời kế thừa tinh hoa văn hóa dân tộc và nhân loại." },
+    { id:139, c:4, q:"Nhà nước xã hội chủ nghĩa đầu tiên trên thế giới là:", o:["Nhà nước Xô viết (Liên Xô).","Nhà nước Mỹ.","Nhà nước Anh.","Nhà nước Pháp."], a:0, e:"Ra đời sau Cách mạng Tháng Mười Nga năm 1917." },
+    { id:140, c:4, q:"Nguyên nhân ra đời của nhà nước xã hội chủ nghĩa là:", o:["Kết quả của cuộc cách mạng do GCCN và nhân dân lao động tiến hành dưới sự lãnh đạo của ĐCS.","Do nhà tư bản tự nguyện trao quyền.","Do thần linh tạo ra.","Do di truyền."], a:0, e:"Lật đổ bộ máy nhà nước cũ và xây dựng nhà nước kiểu mới." },
+    { id:141, c:4, q:"Bản chất chính trị của Nhà nước XHCN là:", o:["Mang bản chất giai cấp công nhân, đại biểu cho ý chí và lợi ích của nhân dân lao động.","Bảo vệ riêng lợi ích thiểu số giàu có.","Đứng trên mọi giai cấp.","Phục vụ ngoại bang."], a:0, e:"Thống nhất lợi ích của GCCN và toàn thể nhân dân." },
+    { id:142, c:4, q:"Căn cứ vào phạm vi tác động của quyền lực, chức năng của Nhà nước XHCN chia thành:", o:["Chức năng đối nội và chức năng đối ngoại.","Chức năng kinh tế và quân sự.","Chức năng lập pháp và tư pháp.","Chức năng giáo dục và y tế."], a:0, e:"Hai phạm vi cơ bản: bên trong và bên ngoài quốc gia." },
+    { id:143, c:4, q:"Căn cứ vào tính chất quyền lực, chức năng nào là chủ yếu nhất của Nhà nước XHCN?", o:["Chức năng tổ chức và xây dựng.","Chức năng trấn áp.","Chức năng thu thuế.","Chức năng trừng phạt."], a:0, e:"Nhà nước XHCN chú trọng kiến tạo kinh tế - xã hội mới." },
+    { id:144, c:4, q:"Mối quan hệ giữa dân chủ XHCN và nhà nước XHCN được thể hiện như thế nào?", o:["Dân chủ XHCN là cơ sở, nền tảng cho nhà nước; nhà nước là công cụ thực thi quyền làm chủ của nhân dân.","Hai yếu tố hoàn toàn tách rời.","Nhà nước đối lập với dân chủ.","Dân chủ không cần nhà nước."], a:0, e:"Chúng thống nhất, gắn bó hữu cơ và hỗ trợ lẫn nhau." },
+    { id:145, c:4, q:"Chế độ dân chủ ở Việt Nam được xác lập từ khi nào?", o:["Sau Cách mạng Tháng Tám năm 1945.","Năm 1930.","Năm 1975.","Năm 1986."], a:0, e:"Nước Việt Nam Dân chủ Cộng hòa ra đời năm 1945." },
+    { id:146, c:4, q:"Đại hội nào của Đảng mở đầu công cuộc đổi mới và nhấn mạnh tư tưởng 'lấy dân làm gốc'?", o:["Đại hội VI (1986).","Đại hội IV (1976).","Đại hội V (1982).","Đại hội VIII (1996)."], a:0, e:"'Lấy dân làm gốc' là bài học hàng đầu của Đại hội VI." },
+    { id:147, c:4, q:"Dân chủ XHCN ở Việt Nam được thực hiện thông qua hai hình thức nào?", o:["Dân chủ trực tiếp và dân chủ gián tiếp (đại diện).","Dân chủ tuyệt đối và tương đối.","Dân chủ tự phát và tự giác.","Dân chủ gia đình và dòng họ."], a:0, e:"Nhân dân vừa trực tiếp tham gia vừa thông qua cơ quan đại diện (Quốc hội, HĐND)." },
+    { id:148, c:4, q:"Phương châm thực hiện dân chủ được Đại hội XIII của Đảng bổ sung, phát triển là:", o:["Dân biết, dân bàn, dân làm, dân kiểm tra, dân giám sát, dân thụ hưởng.","Dân biết, dân bàn, dân làm.","Chỉ cán bộ biết và làm.","Dân không cần giám sát."], a:0, e:"Đại hội XIII bổ sung hai vế rất quan trọng: 'dân giám sát, dân thụ hưởng'." },
+    { id:149, c:4, q:"Trong hệ thống chính trị ở nước ta hiện nay, tổ chức nào đóng vai trò trụ cột?", o:["Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam.","Các tổ chức phi chính phủ.","Các công ty tư nhân.","Các hiệp hội nghề nghiệp."], a:0, e:"Đảng lãnh đạo, Nhà nước quản lý (trụ cột), nhân dân làm chủ." },
+    { id:150, c:4, q:"Đặc điểm cơ bản nhất của nhà nước pháp quyền nói chung là gì?", o:["Thượng tôn Hiến pháp và pháp luật trong tổ chức và hoạt động.","Quyền lực tùy tiện của cá nhân.","Không cần luật pháp.","Chỉ dùng đạo đức thay pháp luật."], a:0, e:"Mọi cá nhân, tổ chức đều bình đẳng trước pháp luật." },
+    { id:151, c:4, q:"Nhà nước pháp quyền XHCN Việt Nam có mấy đặc điểm cơ bản?", o:["6 đặc điểm.","4 đặc điểm.","5 đặc điểm.","8 đặc điểm."], a:0, e:"Gồm 6 đặc điểm chuẩn trong giáo trình." },
+    { id:152, c:4, q:"Đặc điểm nào giúp phân biệt Nhà nước pháp quyền XHCN Việt Nam với nhà nước pháp quyền tư sản?", o:["Do Đảng Cộng sản Việt Nam lãnh đạo.","Có Hiến pháp.","Có Quốc hội.","Có Tòa án."], a:0, e:"Sự lãnh đạo của ĐCSVN mang lại bản chất XHCN cho nhà nước pháp quyền ta." },
+    { id:153, c:4, q:"Theo Hiến pháp 2013, quyền lực nhà nước ở Việt Nam được tổ chức theo nguyên tắc:", o:["Quyền lực thống nhất, có sự phân công, phối hợp và kiểm soát giữa các cơ quan lập pháp, hành pháp, tư pháp.","Tam quyền phân lập tuyệt đối.","Quyền lực tập trung vào một cá nhân.","Không có kiểm soát."], a:0, e:"Điều 2 Hiến pháp 2013 quy định rõ nguyên tắc này." },
+    { id:154, c:4, q:"Theo Hiến pháp năm 2013, Thủ tướng Chính phủ do cơ quan nào bầu?", o:["Quốc hội.","Chính phủ.","Tòa án nhân dân tối cao.","Hội đồng nhân dân."], a:0, e:"Quốc hội bầu Thủ tướng Chính phủ trong số các đại biểu Quốc hội." },
+    { id:155, c:4, q:"Cơ quan quyền lực nhà nước cao nhất của nước CHXHCN Việt Nam là:", o:["Quốc hội.","Chính phủ.","Mặt trận Tổ quốc.","Viện kiểm sát."], a:0, e:"Quốc hội là cơ quan đại biểu cao nhất của nhân dân." },
+    { id:156, c:4, q:"Mặt trận Tổ quốc Việt Nam có vai trò gì trong nền dân chủ XHCN ở nước ta?", o:["Tập hợp khối đại đoàn kết toàn dân, giám sát và phản biện xã hội.","Ban hành Hiến pháp.","Xét xử vụ án hình sự.","Điều hành quân đội."], a:0, e:"Là cơ sở chính trị của chính quyền nhân dân." },
+    { id:157, c:4, q:"Trong nhà nước pháp quyền XHCN Việt Nam, pháp luật phải phản ánh:", o:["Ý chí, lợi ích của đại đa số nhân dân lao động.","Ý chí riêng của thiểu số.","Lợi ích của nước ngoài.","Quyền lực phong kiến."], a:0, e:"Pháp luật của dân, do dân và vì dân." },
+    { id:158, c:4, q:"Để phát huy dân chủ XHCN ở Việt Nam hiện nay, cần kiên quyết chống lại tệ nạn nào?", o:["Quan liêu, tham nhũng, lãng phí và cửa quyền.","Học tập và sáng tạo.","Hội nhập quốc tế.","Giám sát xã hội."], a:0, e:"Các tệ nạn này làm suy giảm niềm tin của nhân dân." },
+    { id:159, c:4, q:"Dân chủ đại diện (gián tiếp) ở Việt Nam được nhân dân thực hiện thông qua:", o:["Việc bầu cử đại biểu Quốc hội và Hội đồng nhân dân các cấp.","Ký hợp đồng lao động.","Họp tổ dân phố.","Góp ý trực tiếp qua mạng."], a:0, e:"Nhân dân ủy quyền cho đại biểu do mình bầu ra." },
+    { id:160, c:4, q:"Trong xây dựng Nhà nước pháp quyền XHCN, mối quan hệ giữa 'Đảng lãnh đạo - Nhà nước quản lý - Nhân dân làm chủ' là:", o:["Cơ chế tổng thể vận hành nền dân chủ XHCN ở Việt Nam.","Ba yếu tố tách rời.","Nhà nước lãnh đạo Đảng.","Không có sự phối hợp."], a:0, e:"Đây là cơ chế chính trị cốt lõi của Việt Nam." },
+
+    // ==================== CHƯƠNG 5 (40 CÂU) ====================
+    { id:161, c:5, q:"Dưới góc độ chính trị - xã hội, môn CNXHKH tập trung nghiên cứu loại hình cơ cấu xã hội nào?", o:["Cơ cấu xã hội - giai cấp.","Cơ cấu xã hội - dân cư.","Cơ cấu xã hội - nghề nghiệp.","Cơ cấu xã hội - tôn giáo."], a:0, e:"Cơ cấu xã hội - giai cấp gắn liền với quyền lực nhà nước và các đảng phái." },
+    { id:162, c:5, q:"Trong hệ thống cơ cấu xã hội, loại hình nào giữ vị trí quan trọng hàng đầu và chi phối các loại hình khác?", o:["Cơ cấu xã hội - giai cấp.","Cơ cấu xã hội - dân tộc.","Cơ cấu xã hội - lứa tuổi.","Cơ cấu xã hội - giới tính."], a:0, e:"Vì nó quyết định địa vị kinh tế và chính trị của các nhóm xã hội." },
+    { id:163, c:5, q:"Sự biến đổi của cơ cấu xã hội - giai cấp gắn liền và bị quy định trực tiếp bởi yếu tố nào?", o:["Cơ cấu kinh tế.","Địa lý tự nhiên.","Thời tiết khí hậu.","Truyền thống ẩm thực."], a:0, e:"Kinh tế thay đổi kéo theo sự biến đổi của các giai cấp, tầng lớp." },
+    { id:164, c:5, q:"Điền từ vào luận điểm của Ph. Ăngghen: 'Trong mọi thời đại lịch sử, sản xuất kinh tế và ... này tất yếu phải do sản xuất kinh tế mà ra.'", o:["Cơ cấu xã hội.","Quân sự.","Nghệ thuật.","Tôn giáo."], a:0, e:"Câu nói kinh điển khẳng định vai trò quyết định của kinh tế đối với cơ cấu xã hội." },
+    { id:165, c:5, q:"Trong thời kỳ quá độ lên CNXH, mối quan hệ giữa các giai cấp, tầng lớp vận động theo xu hướng nào?", o:["Vừa đấu tranh, vừa liên minh, từng bước xóa bỏ bất bình đẳng xã hội.","Chỉ đối đầu triệt tiêu lẫn nhau.","Hoàn toàn đứng tách biệt.","Tăng cường áp bức."], a:0, e:"Xu hướng liên minh ngày càng giữ vai trò chủ đạo." },
+    { id:166, c:5, q:"Ngoài công nhân, nông dân, trí thức và tư sản, thời kỳ quá độ lên CNXH hiện nay còn xuất hiện tầng lớp xã hội mới nào?", o:["Đội ngũ doanh nhân, tiểu chủ, người lao động tự do...","Tầng lớp quý tộc phong kiến.","Tầng lớp chủ nô.","Giai cấp lãnh chúa."], a:0, e:"Kinh tế nhiều thành phần làm đa dạng hóa cơ cấu xã hội." },
+    { id:167, c:5, q:"Lý luận Mác - Lênin về liên minh công - nông được tổng kết từ thực tiễn phong trào đấu tranh nào ở châu Âu?", o:["Cách mạng 1848 - 1851 ở Pháp và Đức.","Cách mạng Mỹ 1776.","Chiến tranh Bách niên.","Cách mạng Tân Hợi."], a:0, e:"Thất bại khi thiếu liên minh công - nông giúp Mác rút ra bài học sâu sắc." },
+    { id:168, c:5, q:"Theo C. Mác, nếu không liên minh với nông dân thì bài ca cách mạng của GCCN sẽ trở thành gì?", o:["Bài đơn ca ai điếu.","Bản hùng ca chiến thắng.","Khúc khải hoàn.","Bản giao hưởng vui."], a:0, e:"Nông dân là bạn đồng minh không thể thiếu trong cách mạng vô sản." },
+    { id:169, c:5, q:"Ai gọi giai cấp nông dân là 'người bạn đồng minh tự nhiên của giai cấp công nhân'?", o:["C. Mác và Ph. Ăngghen.","A. Smith.","Hêghen.","Xanh Ximông."], a:0, e:"C. Mác và Ph. Ăngghen nhấn mạnh vai trò đồng minh tự nhiên của nông dân." },
+    { id:170, c:5, q:"Điền từ vào luận điểm của V.I. Lênin: 'Nguyên tắc cao nhất của ... là duy trì khối liên minh giữa giai cấp vô sản và nông dân.'", o:["Chuyên chính vô sản.","Kinh tế thị trường.","Chế độ phong kiến.","Nền cộng hòa tư sản."], a:0, e:"Nhằm đảm bảo vai trò lãnh đạo của giai cấp công nhân." },
+    { id:171, c:5, q:"Điền 2 từ vào luận điểm của V.I. Lênin: 'Trước sự liên minh của đại biểu ..., giai cấp vô sản và giới ..., không một thế lực đen tối nào đứng vững được.'", o:["Khoa học - kỹ thuật.","Thương nhân - quý tộc.","Tư sản - địa chủ.","Nông dân - tăng lữ."], a:0, e:"Lênin khẳng định vai trò to lớn của liên minh công nhân với trí thức, khoa học - kỹ thuật." },
+    { id:172, c:5, q:"Trong thời kỳ quá độ, nhân tố quyết định nhất cho sự thắng lợi hoàn toàn của CNXH xét về liên minh giai cấp là:", o:["Tính tất yếu về kinh tế (liên minh trên lĩnh vực kinh tế).","Sự tương đồng tôn giáo.","Số lượng nghệ sĩ.","Yếu tố huyết thống."], a:0, e:"Nội dung kinh tế là cơ bản, quyết định nhất." },
+    { id:173, c:5, q:"Trong khối liên minh giai cấp, tầng lớp thời kỳ quá độ lên CNXH, giai cấp nào giữ vai trò lãnh đạo?", o:["Giai cấp công nhân.","Giai cấp nông dân.","Đội ngũ doanh nhân.","Tiểu thương."], a:0, e:"Thông qua đội tiên phong là Đảng Cộng sản." },
+    { id:174, c:5, q:"Vì sao giai cấp nông dân không thể giữ vị trí lãnh đạo cách mạng XHCN?", o:["Họ không đại diện cho phương thức sản xuất tiên tiến (gắn với sản xuất nhỏ, phân tán).","Họ không yêu nước.","Họ số lượng quá ít.","Họ không muốn đổi mới."], a:0, e:"Hạn chế do phương thức lao động cá thể phân tán quy định." },
+    { id:175, c:5, q:"Cơ cấu xã hội - giai cấp ở Việt Nam bắt đầu biến đổi mạnh mẽ, đa dạng từ mốc thời gian nào?", o:["Năm 1986 (khi bắt đầu công cuộc Đổi mới).","Năm 1930.","Năm 1954.","Năm 1975."], a:0, e:"Chuyển sang nền kinh tế nhiều thành phần định hướng XHCN." },
+    { id:176, c:5, q:"Xu hướng vừa đa dạng, vừa thống nhất của cơ cấu xã hội - giai cấp ở Việt Nam do yếu tố nào quyết định?", o:["Cơ cấu kinh tế nhiều thành phần vận hành theo cơ chế thị trường định hướng XHCN.","Vị trí địa lý.","Số lượng tỉnh thành.","Khí hậu vùng miền."], a:0, e:"Cơ sở kinh tế quy định cấu trúc xã hội." },
+    { id:177, c:5, q:"Trong cơ cấu xã hội - giai cấp ở Việt Nam hiện nay, giai cấp nào có xu hướng giảm dần về số lượng và tỷ lệ trong dân cư?", o:["Giai cấp nông dân.","Giai cấp công nhân.","Đội ngũ trí thức.","Đội ngũ doanh nhân."], a:0, e:"Do quá trình công nghiệp hóa, đô thị hóa và chuyển dịch cơ cấu lao động." },
+    { id:178, c:5, q:"Theo Hội nghị Trung ương 7 khóa X, lực lượng nào là 'lực lượng lao động sáng tạo đặc biệt quan trọng'?", o:["Đội ngũ trí thức.","Giai cấp nông dân.","Tầng lớp tiểu thương.","Thanh niên."], a:0, e:"Trí thức đóng vai trò then chốt trong phát triển kinh tế tri thức." },
+    { id:179, c:5, q:"Lực lượng nào được xác định là 'rường cột của nước nhà, chủ nhân tương lai của đất nước'?", o:["Thanh niên.","Doanh nhân.","Người cao tuổi.","Tiểu chủ."], a:0, e:"Thanh niên là lực lượng xung kích trong xây dựng và bảo vệ Tổ quốc." },
+    { id:180, c:5, q:"Trong Cương lĩnh 1930, Đảng ta xác định liên lạc với tiểu tư sản, trí thức, trung nông, thanh niên để kéo họ đi vào phe nào?", o:["Phe vô sản giai cấp.","Phe địa chủ.","Phe tư sản.","Phe đế quốc."], a:0, e:"Tạo nên mặt trận rộng lớn dưới sự lãnh đạo của giai cấp vô sản." },
+    { id:181, c:5, q:"Theo Văn kiện Đại hội XII (2016), khối đại đoàn kết toàn dân tộc dựa trên nền tảng liên minh nào?", o:["Giai cấp công nhân - giai cấp nông dân - đội ngũ trí thức.","Tư sản - địa chủ - trí thức.","Công nhân - doanh nhân - tăng lữ.","Nông dân - học sinh - tiểu thương."], a:0, e:"Dưới sự lãnh đạo của Đảng Cộng sản Việt Nam." },
+    { id:182, c:5, q:"Nội dung nào là cơ bản, quyết định nhất trong liên minh giai cấp, tầng lớp ở Việt Nam hiện nay?", o:["Nội dung kinh tế.","Nội dung chính trị.","Nội dung văn hóa - xã hội.","Nội dung ngoại giao."], a:0, e:"Gắn kết lợi ích kinh tế của công, nông, trí thức tạo cơ sở vững chắc cho khối liên minh." },
+    { id:183, c:5, q:"Nội dung chính trị của liên minh giai cấp ở Việt Nam tập trung giữ vững lập trường của giai cấp nào và vai trò lãnh đạo của ai?", o:["Lập trường của giai cấp công nhân; vai trò lãnh đạo của Đảng Cộng sản Việt Nam.","Lập trường của tư sản.","Vai trò của doanh nhân.","Lập trường của nông dân."], a:0, e:"Đảm bảo định hướng XHCN của khối liên minh." },
+    { id:184, c:5, q:"Nội dung cơ bản, lâu dài tạo điều kiện cho liên minh giai cấp phát triển bền vững là lĩnh vực nào?", o:["Nội dung văn hóa - xã hội.","Nội dung quân sự.","Nội dung hành chính.","Nội dung thương mại."], a:0, e:"Nâng cao dân trí, chất lượng nguồn nhân lực và an sinh xã hội." },
+    { id:185, c:5, q:"Đội ngũ doanh nhân ở Việt Nam hiện nay có vai trò gì?", o:["Đóng góp tích cực vào tăng trưởng kinh tế, tạo việc làm và giải quyết các vấn đề xã hội.","Là lực lượng đối lập với Nhà nước.","Thay thế vai trò của Đảng.","Không đóng góp ngân sách."], a:0, e:"Xây dựng đội ngũ doanh nhân lớn mạnh, có đạo đức và tinh thần dân tộc." },
+    { id:186, c:5, q:"Vị trí của giai cấp nông dân trong sự nghiệp CNH, HĐH ở Việt Nam là:", o:["Có vị trí chiến lược trong sự nghiệp CNH, HĐH nông nghiệp, nông thôn.","Không còn vai trò quan trọng.","Chỉ sản xuất tự cung tự cấp.","Chỉ tham gia xuất khẩu."], a:0, e:"Gắn liền với xây dựng nông thôn mới văn minh, hiện đại." },
+    { id:187, c:5, q:"Mối quan hệ giữa các giai cấp cơ bản ở Việt Nam trong thời kỳ quá độ mang tính chất:", o:["Thống nhất về lợi ích cơ bản lâu dài, nhưng có thể có mâu thuẫn cục bộ cần giải quyết.","Đối kháng không thể điều hòa.","Tách rời hoàn toàn.","Không có lợi ích chung."], a:0, e:"Giải quyết hài hòa các lợi ích để củng cố đại đoàn kết." },
+    { id:188, c:5, q:"Cơ sở để kết hợp sức mạnh của giai cấp công nhân, nông dân và trí thức là:", o:["Chính sách kinh tế - xã hội đúng đắn của Đảng và Nhà nước.","Sự tự phát của thị trường.","Sức ép quốc tế.","Quan hệ dòng họ."], a:0, e:"Nhà nước tạo môi trường pháp lý và kinh tế thuận lợi." },
+    { id:189, c:5, q:"Liên minh '4 nhà' trong nông nghiệp Việt Nam gồm những ai?", o:["Nhà nước - Nhà nông - Nhà khoa học - Nhà doanh nghiệp.","Nhà nước - Nhà báo - Nhà thơ - Nhà nông.","Nhà giáo - Nhà văn - Nhà khoa học - Nhà nước.","Nhà đầu tư - Nhà băng - Nhà đất - Nhà nông."], a:0, e:"Mô hình thực tiễn sinh động của liên minh công - nông - trí thức - doanh nhân." },
+    { id:190, c:5, q:"Giai cấp công nhân Việt Nam tăng nhanh về số lượng hiện nay chủ yếu do:", o:["Quá trình công nghiệp hóa, hiện đại hóa và mở rộng các khu công nghiệp.","Giảm đầu tư nước ngoài.","Thu hẹp thương mại.","Đóng cửa nhà máy."], a:0, e:"Chuyển dịch lao động từ nông nghiệp sang công nghiệp và dịch vụ." },
+    { id:191, c:5, q:"Trong xã hội hiện đại, đội ngũ phụ nữ Việt Nam có vị trí như thế nào?", o:["Là lực lượng quan trọng và đông đảo trong đội ngũ lao động, có nhiều đóng góp trên mọi lĩnh vực.","Chỉ đảm nhận việc nội trợ.","Không tham gia chính trị.","Không cần giáo dục."], a:0, e:"Đảng và Nhà nước luôn thực hiện bình đẳng giới." },
+    { id:192, c:5, q:"Để giải quyết tốt quan hệ giữa lợi ích cá nhân, tập thể và xã hội trong liên minh giai cấp cần:", o:["Đảm bảo hài hòa, công bằng và gắn trách nhiệm với quyền lợi.","Chỉ chú trọng lợi ích cá nhân.","Hy sinh hoàn toàn lợi ích cá nhân.","Phân phối cào bằng."], a:0, e:"Hài hòa lợi ích là động lực của phát triển xã hội." },
+    { id:193, c:5, q:"Vì sao phải tăng cường khối liên minh giữa công nhân, nông dân và trí thức?", o:["Vì đây là lực lượng nòng cốt tạo nên sức mạnh tổng hợp thực hiện thành công CNH, HĐH và xây dựng CNXH.","Để loại bỏ doanh nhân.","Để ngăn chặn hội nhập.","Để tăng thuế."], a:0, e:"Liên minh là động lực to lớn của cách mạng Việt Nam." },
+    { id:194, c:5, q:"Nhiệm vụ hàng đầu để củng cố cơ cấu xã hội - giai cấp ở Việt Nam hiện nay là:", o:["Đẩy mạnh CNH, HĐH và phát triển kinh tế bền vững.","Hạn chế phát triển công nghiệp.","Tăng cường bao cấp.","Cấm kinh tế tư nhân."], a:0, e:"Kinh tế phát triển là cơ sở để nâng cao đời sống các giai cấp, tầng lớp." },
+    { id:195, c:5, q:"Ý nghĩa của việc xây dựng nền kinh tế tri thức đối với liên minh giai cấp là:", o:["Nâng cao vai trò của đội ngũ trí thức và thúc đẩy trí tuệ hóa công nhân, nông dân.","Làm giảm vai trò của trí thức.","Loại bỏ công nhân khỏi sản xuất.","Không có tác động."], a:0, e:"Khoa học công nghệ thâm nhập sâu vào cả công nghiệp và nông nghiệp." },
+    { id:196, c:5, q:"Đặc điểm chung của các tầng lớp xã hội mới (doanh nhân, tiểu chủ) ở Việt Nam là:", o:["Năng động, sáng tạo, chấp hành pháp luật và đóng góp vào sự nghiệp chung.","Đối lập với chính quyền.","Không liên quan đến CNXH.","Chỉ tồn tại ở nước ngoài."], a:0, e:"Đảng khuyến khích họ làm giàu chính đáng, phụng sự Tổ quốc." },
+    { id:197, c:5, q:"Chính sách an sinh xã hội có ý nghĩa gì đối với liên minh giai cấp?", o:["Thu hẹp khoảng cách giàu nghèo, tạo sự đồng thuận và ổn định xã hội.","Tăng bất bình đẳng.","Chỉ hỗ trợ người giàu.","Gây mâu thuẫn giai cấp."], a:0, e:"Bảo đảm công bằng xã hội là mục tiêu của CNXH." },
+    { id:198, c:5, q:"Trong tác phẩm 'Tuyên ngôn của Đảng Cộng sản', C. Mác dự báo xu hướng phân hóa giai cấp trong CNTB là:", o:["Phân hóa ngày càng rõ thành hai giai cấp đối kháng chính: tư sản và vô sản.","Chỉ còn giai cấp trung lưu.","Tất cả thành nông dân.","Không có sự phân hóa."], a:0, e:"Đây là xu hướng cơ bản của chủ nghĩa tư bản." },
+    { id:199, c:5, q:"Điều kiện tiên quyết để khối liên minh giai cấp, tầng lớp ở Việt Nam phát triển đúng hướng là:", o:["Giữ vững sự lãnh đạo của Đảng Cộng sản Việt Nam.","Từ bỏ mục tiêu XHCN.","Thực hiện đa đảng.","Tách khỏi nhân dân."], a:0, e:"Đảng đảm bảo sự thống nhất ý chí và hành động." },
+    { id:200, c:5, q:"Một trong các nội dung kinh tế của liên minh giai cấp ở Việt Nam là:", o:["Chuyển dịch cơ cấu kinh tế, đẩy mạnh gắn kết công nghiệp - nông nghiệp - khoa học công nghệ - dịch vụ.","Tách rời nông nghiệp khỏi công nghiệp.","Chỉ phát triển khai thác thô.","Ngừng đào tạo nghề."], a:0, e:"Tạo ra cơ cấu kinh tế hiện đại, hiệu quả cao." },
+
+    // ==================== CHƯƠNG 6 (40 CÂU) ====================
+    { id:201, c:6, q:"Thứ tự phát triển từ thấp đến cao của 4 hình thức cộng đồng người trong lịch sử là:", o:["Thị tộc -> Bộ lạc -> Bộ tộc -> Dân tộc.","Bộ lạc -> Thị tộc -> Dân tộc -> Bộ tộc.","Bộ tộc -> Dân tộc -> Thị tộc -> Bộ lạc.","Dân tộc -> Bộ tộc -> Bộ lạc -> Thị tộc."], a:0, e:"Từ hình thức sơ khai nhất (thị tộc) đến cao nhất hiện nay (dân tộc)." },
+    { id:202, c:6, q:"Sự hình thành dân tộc ở phương Tây gắn liền với sự ra đời của phương thức sản xuất nào?", o:["Phương thức sản xuất tư bản chủ nghĩa.","Chiếm hữu nô lệ.","Phong kiến.","Cộng sản nguyên thủy."], a:0, e:"CNTB xóa bỏ tình trạng cát cứ phong kiến, hình thành thị trường dân tộc thống nhất." },
+    { id:203, c:6, q:"Theo nghĩa hẹp (tộc người), tiêu chí quan trọng nhất để phân định một tộc người là:", o:["Ý thức tự giác tộc người.","Ngôn ngữ.","Văn hóa.","Địa bàn cư trú."], a:0, e:"Ý thức tự giác tộc người là tiêu chí quyết định sự tồn tại và phát triển của tộc người." },
+    { id:204, c:6, q:"Theo nghĩa rộng (quốc gia - dân tộc), đặc trưng quan trọng nhất của dân tộc là:", o:["Có chung phương thức sinh hoạt kinh tế (và lãnh thổ/chủ quyền chính trị).","Có chung trang phục.","Có chung tôn giáo.","Có chung ẩm thực."], a:0, e:"Cộng đồng về kinh tế và lãnh thổ thống nhất tạo nền tảng cho quốc gia dân tộc." },
+    { id:205, c:6, q:"Ai là người phát hiện ra hai xu hướng khách quan của sự phát triển quan hệ dân tộc?", o:["V.I. Lênin.","C. Mác.","Ph. Ăngghen.","A. Smith."], a:0, e:"Lênin phát hiện hai xu hướng trong thời đại đế quốc chủ nghĩa." },
+    { id:206, c:6, q:"Hai xu hướng khách quan của sự phát triển quan hệ dân tộc là gì?", o:["Tách ra thành lập dân tộc độc lập và các dân tộc liên hiệp lại với nhau.","Đồng hóa toàn bộ và xóa bỏ ngôn ngữ.","Chỉ tách ra hoàn toàn.","Chỉ sáp nhập cưỡng bức."], a:0, e:"Phản ánh khát vọng độc lập gắn liền với nhu cầu hợp tác quốc tế." },
+    { id:207, c:6, q:"Ba nội dung cơ bản trong Cương lĩnh dân tộc của V.I. Lênin là:", o:["Các dân tộc hoàn toàn bình đẳng; được quyền tự quyết; liên hiệp công nhân tất cả các dân tộc.","Độc lập kinh tế; tự do tôn giáo; quân sự chung.","Đồng hóa văn hóa; sáp nhập lãnh thổ; bình đẳng thuế.","Hợp tác du lịch; trao đổi sinh viên; thương mại."], a:0, e:"Đây là cương lĩnh dân tộc kinh điển của chủ nghĩa Mác - Lênin." },
+    { id:208, c:6, q:"Trong Cương lĩnh dân tộc, nội dung nào giữ vai trò quyết định nhất, liên kết 3 nội dung thành một chỉnh thể?", o:["Liên hiệp công nhân tất cả các dân tộc.","Quyền tự quyết tách ra.","Bình đẳng về tôn giáo.","Phân chia lãnh thổ."], a:0, e:"Thể hiện sự thống nhất giữa giải phóng dân tộc và giải phóng giai cấp." },
+    { id:209, c:6, q:"Trong quyền dân tộc tự quyết, nội dung cơ bản nhất và tiên quyết nhất là:", o:["Quyền tự quyết về chính trị (tự lựa chọn chế độ chính trị và con đường phát triển).","Quyền tách ra bất chấp hậu quả.","Quyền tự quyết ẩm thực.","Quyền in tiền riêng."], a:0, e:"Quyền tự quyết chính trị là cơ sở để thực hiện các quyền tự quyết khác." },
+    { id:210, c:6, q:"Ở Việt Nam, dân tộc Kinh chiếm tỷ lệ khoảng bao nhiêu % và 53 DTTS chiếm khoảng bao nhiêu %?", o:["Kinh ~85,3%; 53 DTTS ~14,7%.","Kinh ~95%; 53 DTTS ~5%.","Kinh ~70%; 53 DTTS ~30%.","Kinh ~60%; 53 DTTS ~40%."], a:0, e:"Theo số liệu tổng điều tra dân số 2019 (Kinh chiếm khoảng 85,3%, 53 DTTS khoảng 14,7%)." },
+    { id:211, c:6, q:"Dân tộc thiểu số nào có số dân đông nhất ở Việt Nam hiện nay?", o:["Dân tộc Tày.","Dân tộc Thái.","Dân tộc Mường.","Dân tộc Khmer."], a:0, e:"Dân tộc Tày có số dân đông nhất trong 53 dân tộc thiểu số." },
+    { id:212, c:6, q:"53 dân tộc thiểu số ở Việt Nam cư trú trên khoảng bao nhiêu diện tích lãnh thổ?", o:["Khoảng 3/4 diện tích lãnh thổ (chủ yếu ở miền núi, biên giới).","Khoảng 1/10 diện tích.","Khoảng 1/2 diện tích.","Chỉ ở đồng bằng."], a:0, e:"Đây là địa bàn có vị trí chiến lược đặc biệt quan trọng về quốc phòng - an ninh." },
+    { id:213, c:6, q:"Để thực hiện quyền bình đẳng thực sự giữa các dân tộc ở Việt Nam, vấn đề cơ bản nhất cần giải quyết là:", o:["Xóa bỏ dần sự chênh lệch về trình độ phát triển kinh tế - xã hội giữa các dân tộc.","Chỉ thay đổi tên gọi các dân tộc.","Di dời toàn bộ về đồng bằng.","Xóa bỏ tiếng nói riêng."], a:0, e:"Bình đẳng trên thực tế phải gắn với phát triển kinh tế, giáo dục, y tế vùng khó khăn." },
+    { id:214, c:6, q:"Theo Đại hội XII (2016), Đảng ta chủ trương trọng tâm phát triển kinh tế - xã hội ở 4 vùng nào?", o:["Tây Bắc, Tây Nguyên, Tây Nam Bộ và Tây duyên hải miền Trung.","Đông Bắc, Đồng bằng sông Hồng, Đông Nam Bộ, Hải đảo.","Bắc Trung Bộ, Miền Đông, Miền Tây, Thủ đô.","Hà Nội, TP.HCM, Hải Phòng, Đà Nẵng."], a:0, e:"4 vùng chiến lược trọng tâm về công tác dân tộc và tôn giáo." },
+    { id:215, c:6, q:"Điền từ vào luận điểm của Ph. Ăngghen: 'Tất cả mọi tôn giáo chẳng qua chỉ là sự phản ánh ... vào trong đầu óc của con người...'", o:["Hư ảo.","Chân thực.","Khoa học.","Toán học."], a:0, e:"Tôn giáo phản ánh hư ảo những lực lượng bên ngoài chi phối đời sống con người." },
+    { id:216, c:6, q:"Niềm tin cuồng vọng vào lực lượng siêu nhiên đến mức mê muội, cực đoan, trái pháp luật gọi là:", o:["Mê tín dị đoan.","Tín ngưỡng dân gian.","Khoa học tự nhiên.","Văn hóa truyền thống."], a:0, e:"Cần phân biệt rõ tự do tín ngưỡng, tôn giáo với mê tín dị đoan." },
+    { id:217, c:6, q:"Về bản chất, tôn giáo là một hiện tượng xã hội phản ánh điều gì?", o:["Sự bất lực của con người trước các lực lượng tự nhiên và xã hội chi phối họ.","Sức mạnh tuyệt đối của khoa học.","Sự phát triển cao nhất của công nghệ.","Quy luật kinh tế."], a:0, e:"Tôn giáo ra đời khi con người chưa giải thích và làm chủ được thế giới." },
+    { id:218, c:6, q:"Ba nguồn gốc cơ bản ra đời của tôn giáo theo chủ nghĩa Mác - Lênin là:", o:["Nguồn gốc tự nhiên, kinh tế - xã hội; nguồn gốc nhận thức; nguồn gốc tâm lý.","Quân sự; ngoại giao; pháp luật.","Thể thao; du lịch; nghệ thuật.","Địa lý; khí hậu; di truyền."], a:0, e:"Đây là 3 nguồn gốc toàn diện lý giải sự xuất hiện của tôn giáo." },
+    { id:219, c:6, q:"Tôn giáo có 3 tính chất cơ bản nào?", o:["Tính lịch sử, tính quần chúng, tính chính trị.","Tính khoa học, tính cố định, tính cá nhân.","Tính vĩnh cửu, tính độc quyền, tính tư sản.","Tính tự phát, tính tạm thời, tính nông nghiệp."], a:0, e:"Ba tính chất cơ bản của tôn giáo trong giáo trình CNXHKH." },
+    { id:220, c:6, q:"Khi nào thì tôn giáo mang tính chính trị?", o:["Khi xã hội có phân chia giai cấp và các thế lực lợi dụng tôn giáo phục vụ mục đích chính trị.","Ngay từ thời nguyên thủy.","Khi có lễ hội.","Khi đọc kinh cầu nguyện."], a:0, e:"Tính chính trị phản ánh lợi ích, địa vị của các giai cấp." },
+    { id:221, c:6, q:"Đâu KHÔNG phải là một trong 5 nguyên nhân tồn tại của tôn giáo trong thời kỳ quá độ lên CNXH?", o:["Do Nhà nước bắt buộc mọi công dân phải theo tôn giáo.","Nguyên nhân kinh tế.","Nguyên nhân nhận thức.","Nguyên nhân tâm lý."], a:0, e:"Nhà nước ta tôn trọng tự do tín ngưỡng, không ép buộc." },
+    { id:222, c:6, q:"Khi giải quyết vấn đề tôn giáo trong thời kỳ quá độ, cần phân biệt rõ hai mặt nào?", o:["Mặt chính trị và mặt tư tưởng.","Mặt kinh tế và quân sự.","Mặt nội sinh và ngoại sinh.","Mặt hình thức và quy mô."], a:0, e:"Tránh cực đoan, đấu tranh với kẻ lợi dụng tôn giáo nhưng tôn trọng tín đồ chân chính." },
+    { id:223, c:6, q:"Việc xem xét, đánh giá và giải quyết vấn đề tôn giáo cần đứng trên quan điểm phương pháp luận nào?", o:["Quan điểm lịch sử - cụ thể.","Quan điểm siêu hình.","Quan điểm duy tâm.","Quan điểm chủ quan."], a:0, e:"Mỗi tôn giáo ở từng giai đoạn có vai trò xã hội khác nhau." },
+    { id:224, c:6, q:"Hai tôn giáo nội sinh tiêu biểu được hình thành ngay trong nước tại Việt Nam là:", o:["Đạo Cao Đài và Phật giáo Hòa Hảo.","Công giáo và Tin Lành.","Hồi giáo và Ấn Độ giáo.","Phật giáo và Nho giáo."], a:0, e:"Cao Đài (Tây Ninh) và Hòa Hảo (An Giang) là 2 tôn giáo nội sinh lớn." },
+    { id:225, c:6, q:"Tôn giáo nào có số lượng tín đồ đông nhất ở Việt Nam hiện nay?", o:["Phật giáo.","Tin Lành.","Hồi giáo.","Bà La Môn."], a:0, e:"Phật giáo du nhập sớm và gắn bó sâu sắc với văn hóa Việt Nam." },
+    { id:226, c:6, q:"Trong giải quyết mối quan hệ dân tộc và tôn giáo ở Việt Nam hiện nay, vấn đề chiến lược là:", o:["Tăng cường khối đại đoàn kết toàn dân tộc.","Xóa bỏ mọi tôn giáo.","Phân biệt đối xử theo tôn giáo.","Tách rời tôn giáo khỏi dân tộc."], a:0, e:"Sống 'tốt đời, đẹp đạo', gắn bó đồng hành cùng dân tộc." },
+    { id:227, c:6, q:"Đặc điểm nào là đặc trưng tiêu biểu của dân tộc Việt Nam?", o:["Cư trú xen kẽ và có truyền thống đoàn kết gắn bó keo sơn.","Cư trú tách biệt tuyệt đối.","Mỗi dân tộc chỉ ở một tỉnh.","Không có bản sắc riêng."], a:0, e:"54 dân tộc Việt Nam chung lưng đấu cật dựng nước và giữ nước." },
+    { id:228, c:6, q:"Ở Việt Nam, tín ngưỡng thờ cúng tổ tiên là một hình thức:", o:["Tín ngưỡng dân gian truyền thống tốt đẹp.","Tôn giáo ngoại nhập.","Mê tín dị đoan.","Hoạt động chính trị."], a:0, e:"Thể hiện đạo lý 'uống nước nhớ nguồn'." },
+    { id:229, c:6, q:"Chính sách nhất quán của Đảng và Nhà nước ta đối với tín ngưỡng, tôn giáo là:", o:["Tôn trọng và bảo đảm quyền tự do tín ngưỡng, tôn giáo và không tín ngưỡng, tôn giáo của nhân dân.","Cấm mọi hoạt động tôn giáo.","Chỉ công nhận một tôn giáo duy nhất.","Không quản lý theo pháp luật."], a:0, e:"Mọi hoạt động tôn giáo đều tuân thủ Hiến pháp và pháp luật." },
+    { id:230, c:6, q:"Quyền bình đẳng giữa các dân tộc được thực hiện trước hết trên cơ sở:", o:["Pháp luật (bình đẳng về quyền lợi và nghĩa vụ của mọi công dân thuộc mọi dân tộc).","Số lượng dân số.","Diện tích đất ở.","Vị trí địa lý."], a:0, e:"Hiến pháp Việt Nam bảo đảm quyền bình đẳng của 54 dân tộc." },
+    { id:231, c:6, q:"Vì sao các dân tộc ở Việt Nam có trình độ phát triển kinh tế - xã hội không đồng đều?", o:["Do điều kiện địa lý, tự nhiên và lịch sử để lại.","Do chính sách phân biệt.","Do không có nguồn lực.","Do thiếu tài nguyên."], a:0, e:"Nhà nước có nhiều chương trình mục tiêu quốc gia hỗ trợ vùng DTTS." },
+    { id:232, c:6, q:"Trong giải quyết vấn đề tôn giáo, khắc phục ảnh hưởng tiêu cực của tôn giáo phải gắn liền với:", o:["Quá trình cải tạo xã hội cũ, xây dựng xã hội mới XHCN.","Các biện pháp hành chính cưỡng bức.","Đóng cửa chùa chiền, nhà thờ.","Cấm in sách tôn giáo."], a:0, e:"Giải quyết tận gốc từ đời sống kinh tế, giáo dục và nhận thức." },
+    { id:233, c:6, q:"Luận điểm 'Dân tộc là vấn đề cơ bản, lâu dài và cấp bách của cách mạng' nhấn mạnh:", o:["Tầm quan trọng chiến lược của công tác dân tộc ở Việt Nam.","Công tác dân tộc chỉ cần làm tạm thời.","Chỉ tập trung ở đồng bằng.","Không liên quan đến an ninh."], a:0, e:"Là nhân tố sống còn của khối đại đoàn kết." },
+    { id:234, c:6, q:"Quan điểm nào sau đây là SAI về tôn giáo?", o:["Có thể dùng mệnh lệnh hành chính để xóa bỏ ngay lập tức tôn giáo.","Tôn giáo có tính quần chúng.","Tôn giáo là một hình thái ý thức xã hội.","Tôn giáo có nguồn gốc tâm lý."], a:0, e:"Không thể dùng biện pháp hành chính cưỡng bức đối với niềm tin tôn giáo." },
+    { id:235, c:6, q:"Mối quan hệ giữa dân tộc và tôn giáo ở Việt Nam có đặc điểm:", o:["Đa dân tộc, đa tôn giáo đan xen, gắn bó trong cộng đồng quốc gia thống nhất.","Chỉ có 1 dân tộc và 1 tôn giáo.","Các tôn giáo luôn xung đột vũ trang.","Không có sự giao thoa văn hóa."], a:0, e:"Đoàn kết tôn giáo góp phần giữ vững ổn định chính trị - xã hội." },
+    { id:236, c:6, q:"Hoạt động nào sau đây bị nghiêm cấm trong lĩnh vực tôn giáo?", o:["Lợi dụng tôn giáo để chia rẽ khối đại đoàn kết dân tộc, chống phá Nhà nước.","Đi lễ chùa đầu năm.","Tổ chức từ thiện nhân đạo.","Dạy đạo đức hướng thiện."], a:0, e:"Pháp luật bảo vệ tự do tín ngưỡng chân chính và xử lý nghiêm hành vi lợi dụng." },
+    { id:237, c:6, q:"Trong 4 hình thức cộng đồng người, hình thức nào xuất hiện sớm nhất?", o:["Thị tộc.","Bộ lạc.","Bộ tộc.","Dân tộc."], a:0, e:"Thị tộc dựa trên quan hệ huyết thống cùng dòng máu." },
+    { id:238, c:6, q:"Bộ lạc được hình thành từ:", o:["Liên minh của nhiều thị tộc có quan hệ huyết thống hoặc hôn nhân gần gũi.","Liên minh các quốc gia.","Sự hợp nhất của các tập đoàn kinh tế.","Sự phát triển của CNTB."], a:0, e:"Là bước phát triển tiếp theo của thị tộc." },
+    { id:239, c:6, q:"Tại sao nói Việt Nam là một quốc gia đa dân tộc thống nhất?", o:["Vì 54 dân tộc đều chung một Tổ quốc, chung một Nhà nước, pháp luật và vận mệnh lịch sử.","Vì chỉ có một ngôn ngữ tộc người.","Vì mọi dân tộc giống hệt nhau về trang phục.","Vì không có sự khác biệt vùng miền."], a:0, e:"Thống nhất trong đa dạng." },
+    { id:240, c:6, q:"Nguyên tắc giải quyết vấn đề dân tộc của Đảng ta là:", o:["Bình đẳng, đoàn kết, tôn trọng và giúp nhau cùng phát triển.","Đồng hóa các dân tộc nhỏ.","Tách rời các vùng DTTS.","Chỉ ưu tiên vùng thành thị."], a:0, e:"Quán triệt xuyên suốt trong các văn kiện Đảng." },
+
+    // ==================== CHƯƠNG 7 (40 CÂU) ====================
+    { id:241, c:7, q:"Hai mối quan hệ cơ bản là nền tảng hình thành nên gia đình là:", o:["Quan hệ hôn nhân và quan hệ huyết thống.","Quan hệ bạn bè và đồng nghiệp.","Quan hệ kinh tế và chính trị.","Quan hệ hàng xóm và dòng họ."], a:0, e:"Ngoài ra còn có quan hệ nuôi dưỡng." },
+    { id:242, c:7, q:"Quan hệ nào là cơ sở pháp lý cho sự tồn tại của mỗi gia đình?", o:["Quan hệ hôn nhân.","Quan hệ hàng xóm.","Quan hệ đồng hương.","Quan hệ lao động."], a:0, e:"Quan hệ hôn nhân được xác lập và bảo vệ bằng pháp luật." },
+    { id:243, c:7, q:"Quan hệ nào là quan hệ tự nhiên và gắn kết mạnh mẽ nhất các thành viên gia đình?", o:["Quan hệ huyết thống.","Quan hệ hợp đồng.","Quan hệ hành chính.","Quan hệ kinh tế."], a:0, e:"Tình cảm ruột thịt tạo nên sự gắn bó bền chặt." },
+    { id:244, c:7, q:"Ba vị trí cơ bản của gia đình trong xã hội là:", o:["Tế bào của xã hội; tổ ấm mang lại hạnh phúc; cầu nối giữa cá nhân với xã hội.","Cơ quan hành chính; doanh nghiệp; trường học.","Tổ chức tôn giáo; câu lạc bộ; cộng đồng.","Nhà ở; nơi làm việc; nơi vui chơi."], a:0, e:"Gia đình có vai trò nền tảng không thể thay thế đối với cá nhân và xã hội." },
+    { id:245, c:7, q:"Điền 2 cụm từ vào luận điểm Ph. Ăngghen: 'Một mặt là sản xuất ra ...; mặt khác là sự sản xuất ra ..., là sự duy trì nòi giống.'", o:["Tư liệu sinh hoạt - bản thân con người.","Tiền tệ - hàng hóa.","Máy móc - nhà cửa.","Văn hóa - pháp luật."], a:0, e:"Sản xuất ra bản thân con người (duy trì nòi giống) là chức năng đặc thù của gia đình." },
+    { id:246, c:7, q:"Điền vào câu nói của Bác Hồ: 'Nhiều gia đình cộng lại mới thành xã hội, ... thì gia đình càng tốt, ... thì xã hội mới tốt. Hạt nhân của xã hội chính là gia đình.'", o:["Xã hội tốt - gia đình tốt.","Kinh tế tốt - xã hội giàu.","Dân số đông - đất nước mạnh.","Trường học tốt - con cái giỏi."], a:0, e:"Bác Hồ nhấn mạnh vai trò 'hạt nhân' của gia đình." },
+    { id:247, c:7, q:"Chức năng đặc thù, riêng có của gia đình mà không cộng đồng nào thay thế được là:", o:["Chức năng tái sản xuất ra con người.","Chức năng kinh tế.","Chức năng giáo dục.","Chức năng thỏa mãn tâm sinh lý."], a:0, e:"Đáp ứng nhu cầu duy trì nòi giống và cung cấp lực lượng lao động mới." },
+    { id:248, c:7, q:"Đặc thù của gia đình trong chức năng kinh tế và tổ chức tiêu dùng là:", o:["Gia đình là đơn vị duy nhất tham gia trực tiếp cả quá trình sản xuất và tái sản xuất sức lao động cho xã hội.","Gia đình chỉ biết tiêu dùng.","Gia đình không tham gia sản xuất.","Giống hệt một công ty cổ phần."], a:0, e:"Đảm bảo đời sống vật chất trực tiếp cho từng thành viên." },
+    { id:249, c:7, q:"Chức năng nào của gia đình quyết định trực tiếp đến sự hình thành nhân cách, đạo đức, lối sống?", o:["Chức năng nuôi dưỡng, giáo dục.","Chức năng kinh tế.","Chức năng tái sản xuất.","Chức năng ngoại giao."], a:0, e:"Gia đình là 'trường học đầu tiên' của mỗi con người." },
+    { id:250, c:7, q:"Chức năng thường xuyên nhằm đảm bảo cân bằng tâm lý, chỗ dựa tinh thần cho mỗi thành viên là:", o:["Chức năng thỏa mãn nhu cầu tâm sinh lý, duy trì tình cảm gia đình.","Chức năng kinh tế.","Chức năng pháp luật.","Chức năng quản lý."], a:0, e:"Tình yêu thương, sự chia sẻ giúp gia đình thực sự là tổ ấm." },
+    { id:251, c:7, q:"Có mấy cơ sở cơ bản xây dựng gia đình trong thời kỳ quá độ lên CNXH?", o:["4 cơ sở (kinh tế - xã hội, chính trị - xã hội, văn hóa, chế độ hôn nhân tiến bộ).","2 cơ sở.","3 cơ sở.","6 cơ sở."], a:0, e:"Bốn cơ sở tạo nền tảng toàn diện cho gia đình XHCN." },
+    { id:252, c:7, q:"Xóa bỏ chế độ nào là điều kiện tiên quyết để giải phóng phụ nữ và xóa bỏ bất bình đẳng trong gia đình?", o:["Chế độ tư hữu về tư liệu sản xuất.","Chế độ một vợ một chồng.","Chế độ hôn nhân tự nguyện.","Chế độ giáo dục phổ cập."], a:0, e:"Tư hữu là nguồn gốc sinh ra sự thống trị của người đàn ông trong gia đình." },
+    { id:253, c:7, q:"Điền cụm từ vào câu nói của Chủ tịch Hồ Chí Minh: 'Nếu không ... là xây dựng chủ nghĩa xã hội chỉ một nửa.'", o:["Giải phóng phụ nữ.","Xóa bỏ nghèo đói.","Phát triển công nghiệp.","Đào tạo thanh niên."], a:0, e:"Hồ Chí Minh đặc biệt đề cao vai trò giải phóng phụ nữ." },
+    { id:254, c:7, q:"Cơ sở chính trị - xã hội để xây dựng gia đình trong thời kỳ quá độ lên CNXH là:", o:["Thiết lập chính quyền nhà nước của GCCN và nhân dân lao động cùng hệ thống pháp luật tiến bộ.","Duy trì luật lệ phong kiến.","Xóa bỏ Luật Hôn nhân.","Quyền lực gia trưởng."], a:0, e:"Bảo đảm quyền bình đẳng và lợi ích hợp pháp của các thành viên." },
+    { id:255, c:7, q:"Chế độ hôn nhân tiến bộ bao gồm 3 nội dung cơ bản nào?", o:["Hôn nhân tự nguyện; một vợ một chồng, vợ chồng bình đẳng; hôn nhân được đảm bảo về pháp lý.","Hôn nhân sắp đặt; gia trưởng; không cần đăng ký.","Tự do tuyệt đối; không cần pháp luật; một vợ nhiều chồng.","Dựa trên tài sản; cha mẹ đặt đâu con ngồi đấy."], a:0, e:"Ba nguyên tắc cốt lõi của hôn nhân XHCN." },
+    { id:256, c:7, q:"Theo quan điểm của Ph. Ăngghen, hôn nhân tiến bộ xuất phát từ tình yêu có bao hàm quyền tự do ly hôn không?", o:["Có, khi tình yêu không còn thì ly hôn là giải pháp nhân văn.","Không bao giờ được ly hôn.","Bắt buộc ly hôn sau 10 năm.","Chỉ người chồng có quyền ly hôn."], a:0, e:"Bảo vệ quyền tự do và hạnh phúc chân chính của cả hai bên." },
+    { id:257, c:7, q:"Hôn nhân một vợ một chồng xuất hiện vào thời điểm nào trong lịch sử?", o:["Khi xã hội xuất hiện chế độ tư hữu và bước vào xã hội có giai cấp.","Ngay từ thời kỳ nguyên thủy.","Vào thế kỷ XX.","Chỉ sau năm 1945."], a:0, e:"Gắn liền với nhu cầu truyền lại tài sản tư hữu cho con cái ruột thịt." },
+    { id:258, c:7, q:"Thứ tự 3 hình thái hôn nhân gia đình đã tồn tại dưới chế độ thị tộc trước gia đình cá thể là:", o:["Quần hôn (huyết tộc) -> Gia đình Punaluan -> Gia đình cặp đôi.","Gia đình cặp đôi -> Quần hôn -> Punaluan.","Punaluan -> Quần hôn -> Hạt nhân.","Độc thân -> Cặp đôi -> Quần hôn."], a:0, e:"Quá trình tiến hóa lịch sử của hình thức gia đình." },
+    { id:259, c:7, q:"Sự thừa nhận của xã hội và pháp luật đối với quan hệ hôn nhân được biểu hiện bằng gì?", o:["Giấy đăng ký kết hôn tại cơ quan nhà nước có thẩm quyền.","Chỉ cần lời hứa miệng.","Chỉ cần lễ cưới truyền thống.","Không cần thủ tục nào."], a:0, e:"Bảo đảm quyền và nghĩa vụ pháp lý của vợ, chồng và con cái." },
+    { id:260, c:7, q:"Luật Hôn nhân và Gia đình đầu tiên của nước Việt Nam DCCH ban hành năm nào?", o:["Năm 1959.","Năm 1945.","Năm 1986.","Năm 2000."], a:0, e:"Luật Hôn nhân và Gia đình năm 1959 xóa bỏ chế độ hôn nhân phong kiến." },
+    { id:261, c:7, q:"Luật Hôn nhân và Gia đình hiện hành của Việt Nam được ban hành vào năm nào?", o:["Năm 2014.","Năm 1959.","Năm 1986.","Năm 2005."], a:0, e:"Luật HNGĐ năm 2014 có hiệu lực từ ngày 01/01/2015." },
+    { id:262, c:7, q:"Loại hình gia đình nào đang trở nên phổ biến nhất ở Việt Nam hiện nay?", o:["Gia đình hạt nhân (2 thế hệ: cha mẹ và con cái).","Đại gia đình 5 thế hệ.","Gia đình mẫu hệ nguyên thủy.","Gia đình quần hôn."], a:0, e:"Quy mô gia đình Việt Nam ngày càng thu nhỏ phù hợp với xã hội hiện đại." },
+    { id:263, c:7, q:"Biến đổi chủ yếu trong chức năng tái sản xuất ra con người ở Việt Nam hiện nay là:", o:["Sinh ít con hơn, chủ động kế hoạch hóa và giảm dần tư tưởng trọng nam khinh nữ.","Sinh càng đông càng tốt.","Phải sinh bằng được con trai.","Không cần chăm sóc con."], a:0, e:"Chú trọng chất lượng nuôi dạy con cái." },
+    { id:264, c:7, q:"Trong gia đình Việt Nam hiện đại, sự bền vững của hôn nhân phụ thuộc chủ yếu vào:", o:["Tình yêu, sự tôn trọng, bình đẳng và chia sẻ trách nhiệm giữa vợ và chồng.","Sự ép buộc của dòng họ.","Tài sản kế thừa.","Quyền lực độc đoán của người chồng."], a:0, e:"Nền tảng tinh thần và bình đẳng giới quyết định hạnh phúc lâu dài." },
+    { id:265, c:7, q:"Theo Đại hội XIII của Đảng (2021), mục tiêu xây dựng gia đình Việt Nam gồm 4 tiêu chí nào?", o:["No ấm, tiến bộ, hạnh phúc, văn minh.","Đông con, giàu có, truyền thống, khép kín.","Độc lập, tự chủ, bình đẳng, hội nhập.","Kỷ luật, nghiêm khắc, giàu có, quyền lực."], a:0, e:"4 tiêu chí cốt lõi xây dựng gia đình Việt Nam trong thời kỳ mới." },
+    { id:266, c:7, q:"Số phương hướng cơ bản xây dựng và phát triển gia đình Việt Nam trong thời kỳ quá độ là:", o:["4 phương hướng.","2 phương hướng.","3 phương hướng.","6 phương hướng."], a:0, e:"Gồm 4 phương hướng trọng tâm trong giáo trình." },
+    { id:267, c:7, q:"Sự biến đổi chức năng kinh tế của gia đình Việt Nam hiện nay là:", o:["Chuyển từ kinh tế tự cung tự cấp sang kinh tế hàng hóa, gắn với thị trường.","Quay về sản xuất thủ công khép kín.","Bỏ hẳn hoạt động tiêu dùng.","Chỉ phụ thuộc vào bao cấp."], a:0, e:"Thích ứng với nền kinh tế thị trường định hướng XHCN." },
+    { id:268, c:7, q:"Trong gia đình Việt Nam hiện nay, vai trò giáo dục của gia đình cần được:", o:["Kết hợp chặt chẽ với nhà trường và xã hội.","Giao phó hoàn toàn cho nhà trường.","Tách rời khỏi xã hội.","Không còn quan trọng."], a:0, e:"Ba môi trường giáo dục phối hợp đồng bộ." },
+    { id:269, c:7, q:"Vấn đề nào là thách thức lớn đối với gia đình Việt Nam trong thời kỳ hội nhập hiện nay?", o:["Tỷ lệ ly hôn tăng, bạo lực gia đình, khoảng cách thế hệ và tệ nạn xã hội.","Sinh quá nhiều con.","Không có thiết bị điện tử.","Thiếu giao lưu văn hóa."], a:0, e:"Cần phát huy giá trị truyền thống tốt đẹp kết hợp giá trị hiện đại." },
+    { id:270, c:7, q:"Nguyên tắc giải quyết quan hệ vợ chồng trong Luật Hôn nhân và Gia đình Việt Nam là:", o:["Bình đẳng về quyền và nghĩa vụ trên mọi mặt đời sống gia đình.","Người chồng quyết định tất cả.","Người vợ chỉ lo việc nhà.","Không cần bàn bạc."], a:0, e:"Xóa bỏ tư tưởng gia trưởng trọng nam khinh nữ." },
+    { id:271, c:7, q:"Cơ sở văn hóa để xây dựng gia đình XHCN là:", o:["Xóa bỏ hủ tục lạc hậu, kế thừa giá trị truyền thống tốt đẹp và tiếp thu văn hóa tiến bộ.","Giữ lại mọi phong tục cũ kể cả hủ tục.","Sao chép hoàn toàn lối sống phương Tây.","Bỏ qua giá trị đạo đức."], a:0, e:"Hình thành chuẩn mực văn hóa gia đình mới." },
+    { id:272, c:7, q:"Đâu là chức năng giúp gia đình trực tiếp góp phần cung cấp nguồn nhân lực cho xã hội?", o:["Chức năng tái sản xuất ra con người và chức năng nuôi dưỡng, giáo dục.","Chức năng ngoại giao.","Chức năng quốc phòng.","Chức năng hành chính."], a:0, e:"Sinh ra và giáo dục thế hệ công dân mới có đức, có tài." },
+    { id:273, c:7, q:"Hiện tượng 'mô hình gia đình truyền thống nhiều thế hệ' có ưu điểm nổi bật nào?", o:["Gắn kết tình cảm bền chặt, hỗ trợ nhau tốt giữa ông bà, cha mẹ và con cháu.","Hoàn toàn không có mâu thuẫn.","Luôn có thu nhập cao nhất.","Không cần đi làm."], a:0, e:"Tuy nhiên quy mô hiện nay đang thu nhỏ dần." },
+    { id:274, c:7, q:"Để giữ gìn hạnh phúc trong gia đình hiện đại, điều quan trọng nhất là:", o:["Yêu thương, tôn trọng, lắng nghe và chia sẻ trách nhiệm giữa các thành viên.","Quyền lực tuyệt đối của một người.","Giữ kín mọi vấn đề.","Không quan tâm đến nhau."], a:0, e:"Đảm bảo gia đình luôn là tổ ấm bình yên." },
+    { id:275, c:7, q:"Ngày Gia đình Việt Nam hàng năm là ngày nào?", o:["28 tháng 6.","20 tháng 10.","08 tháng 3.","01 tháng 6."], a:0, e:"Thủ tướng Chính phủ chọn ngày 28/6 là Ngày Gia đình Việt Nam." },
+    { id:276, c:7, q:"Trong xã hội hiện đại, quyền quyết định trong gia đình Việt Nam có xu hướng:", o:["Chuyển từ người chồng gia trưởng sang sự bàn bạc, thống nhất chung của cả vợ và chồng.","Tập trung hoàn toàn ở con cái.","Chỉ do ông bà quyết định.","Không ai quyết định."], a:0, e:"Thể hiện sự tiến bộ về bình đẳng giới." },
+    { id:277, c:7, q:"Phong trào 'Toàn dân đoàn kết xây dựng đời sống văn hóa' ở Việt Nam có nội dung trọng tâm là:", o:["Xây dựng Gia đình văn hóa.","Chỉ xây dựng đường giao thông.","Chỉ tổ chức thể thao.","Chỉ thu phí môi trường."], a:0, e:"Gia đình văn hóa là hạt nhân của cộng đồng văn hóa." },
+    { id:278, c:7, q:"Mối quan hệ giữa gia đình và xã hội là:", o:["Tác động qua lại biện chứng: gia đình tốt góp phần làm xã hội tốt và ngược lại.","Hai lĩnh vực tách rời hoàn toàn.","Xã hội không ảnh hưởng gì đến gia đình.","Gia đình không ảnh hưởng đến xã hội."], a:0, e:"Gia đình là cầu nối giữa cá nhân với xã hội." },
+    { id:279, c:7, q:"Trong 4 phương hướng xây dựng gia đình Việt Nam hiện nay, phương hướng nào đề cập trực tiếp đến truyền thống?", o:["Kế thừa những giá trị của gia đình truyền thống đồng thời tiếp thu những tiến bộ của nhân loại.","Bỏ hết giá trị truyền thống.","Chỉ học theo nước ngoài.","Không cần chọn lọc."], a:0, e:"Vừa bảo tồn bản sắc vừa hiện đại hóa." },
+    { id:280, c:7, q:"Xây dựng gia đình Việt Nam no ấm, tiến bộ, hạnh phúc, văn minh góp phần trực tiếp vào:", o:["Sự phát triển bền vững của đất nước và thắng lợi của công cuộc xây dựng CNXH.","Chỉ có ý nghĩa với từng cá nhân.","Không liên quan đến mục tiêu quốc gia.","Chỉ là khẩu hiệu tạm thời."], a:0, e:"Gia đình vững mạnh là nền tảng của quốc gia thịnh vượng." }
+];
+
+// ============================================================
+// STATE & LOGIC
+// ============================================================
+let state = {
+    selectedChapters: [1, 2, 3, 4, 5, 6, 7],
+    questionCount: 40, // 0 = Tất cả
+    mode: 'study', // 'study' | 'exam'
+    quizQuestions: [],
+    currentIndex: 0,
+    answers: {}, // { index: optionIndex }
+    submitted: false,
+    timerInterval: null,
+    secondsLeft: 0,
+    elapsedSeconds: 0,
+    totalExamSeconds: 0
+};
+
+function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+}
+
+function formatTime(sec) {
+    const m = Math.floor(sec / 60).toString().padStart(2, '0');
+    const s = (sec % 60).toString().padStart(2, '0');
+    return `${m}:${s}`;
+}
+
+function initHome() {
+    document.getElementById('totalQuestionsStat').textContent = QUESTIONS.length;
+    renderChapterGrid();
+    setQuestionCount(state.questionCount);
+    setMode(state.mode);
+    lucide.createIcons();
+}
+
+function renderChapterGrid() {
+    const grid = document.getElementById('chapterGrid');
+    grid.innerHTML = CHAPTERS.map(ch => {
+        const cnt = QUESTIONS.filter(q => q.c === ch.id).length;
+        const active = state.selectedChapters.includes(ch.id);
+        return `
+        <button type="button" onclick="toggleChapter(${ch.id})"
+            class="text-left p-4 rounded-xl border-2 transition flex flex-col justify-between h-full ${active ? 'border-[#1e40af] bg-blue-50/70 shadow-sm' : 'border-slate-200 bg-white hover:border-blue-300'}">
+            <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold ${active ? 'bg-[#1e40af] text-white' : 'bg-slate-100 text-slate-600'}">${ch.title}</span>
+                <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-semibold ${active ? 'text-[#1e40af]' : 'text-slate-500'}">${cnt} câu hỏi</span>
+                    <i data-lucide="${active ? 'check-square' : 'square'}" class="w-4 h-4 ${active ? 'text-[#1e40af]' : 'text-slate-300'}"></i>
+                </div>
+            </div>
+            <p class="text-sm font-bold text-slate-800 leading-snug">${ch.name}</p>
+        </button>`;
+    }).join('');
+
+    const available = QUESTIONS.filter(q => state.selectedChapters.includes(q.c)).length;
+    const summary = document.getElementById('selectionSummary');
+    if (state.selectedChapters.length === 0) {
+        summary.innerHTML = `<span class="text-rose-600 font-semibold">Vui lòng chọn ít nhất 1 chương!</span>`;
+    } else {
+        summary.innerHTML = `Đang chọn <strong>${state.selectedChapters.length}</strong> chương (<strong>${available}</strong> câu hỏi có sẵn)`;
+    }
+    lucide.createIcons();
+}
+
+function toggleChapter(id) {
+    if (state.selectedChapters.includes(id)) {
+        state.selectedChapters = state.selectedChapters.filter(c => c !== id);
+    } else {
+        state.selectedChapters.push(id);
+        state.selectedChapters.sort((a, b) => a - b);
+    }
+    renderChapterGrid();
+}
+
+function selectAllChapters(flag) {
+    state.selectedChapters = flag ? CHAPTERS.map(c => c.id) : [];
+    renderChapterGrid();
+}
+
+function setQuestionCount(count) {
+    state.questionCount = count;
+    document.querySelectorAll('.count-btn').forEach(btn => {
+        const val = parseInt(btn.dataset.count, 10);
+        if (val === count) {
+            btn.className = "count-btn py-2.5 px-3 rounded-xl border-2 text-sm font-bold transition border-[#1e40af] bg-blue-50 text-[#1e40af]";
+        } else {
+            btn.className = "count-btn py-2.5 px-3 rounded-xl border-2 text-sm font-bold transition border-slate-200 bg-white text-slate-600 hover:border-blue-300";
+        }
+    });
+}
+
+function setMode(mode) {
+    state.mode = mode;
+    const studyCard = document.getElementById('modeStudyCard');
+    const examCard = document.getElementById('modeExamCard');
+    if (mode === 'study') {
+        studyCard.className = "flex items-start gap-3 p-3 rounded-xl border-2 cursor-pointer transition border-[#1e40af] bg-blue-50/60";
+        examCard.className = "flex items-start gap-3 p-3 rounded-xl border-2 cursor-pointer transition border-slate-200 bg-white hover:border-blue-300";
+    } else {
+        examCard.className = "flex items-start gap-3 p-3 rounded-xl border-2 cursor-pointer transition border-[#1e40af] bg-blue-50/60";
+        studyCard.className = "flex items-start gap-3 p-3 rounded-xl border-2 cursor-pointer transition border-slate-200 bg-white hover:border-blue-300";
+    }
+}
+
+function buildQuizFromPool(pool) {
+    const shufQ = document.getElementById('shuffleQuestionsToggle').checked;
+    const shufO = document.getElementById('shuffleOptionsToggle').checked;
+
+    let selected = shufQ ? shuffle(pool) : [...pool];
+    if (state.questionCount > 0 && selected.length > state.questionCount) {
+        selected = selected.slice(0, state.questionCount);
+    }
+
+    return selected.map((q, idx) => {
+        let opts = q.o.map((text, i) => ({ text, correct: i === q.a }));
+        if (shufO) opts = shuffle(opts);
+        const newAns = opts.findIndex(o => o.correct);
+        return {
+            idx,
+            id: q.id,
+            c: q.c,
+            q: q.q,
+            o: opts.map(x => x.text),
+            a: newAns,
+            e: q.e
+        };
+    });
+}
+
+function startQuiz(customPool = null) {
+    let pool = customPool;
+    if (!pool) {
+        if (state.selectedChapters.length === 0) {
+            showModal("Chưa chọn chương", "Vui lòng chọn ít nhất 1 chương trước khi bắt đầu làm bài.", false);
+            return;
+        }
+        pool = QUESTIONS.filter(q => state.selectedChapters.includes(q.c));
+    }
+
+    state.quizQuestions = buildQuizFromPool(pool);
+    state.currentIndex = 0;
+    state.answers = {};
+    state.submitted = false;
+    state.elapsedSeconds = 0;
+
+    // Timer
+    stopTimer();
+    state.totalExamSeconds = state.quizQuestions.length * 45; // 45s mỗi câu
+    state.secondsLeft = state.totalExamSeconds;
+
+    document.getElementById('homeView').classList.add('hidden');
+    document.getElementById('quizView').classList.remove('hidden');
+    document.getElementById('headerHomeBtn').classList.remove('hidden');
+    document.getElementById('headerHomeBtn').classList.add('inline-flex');
+    document.getElementById('resultCard').classList.add('hidden');
+    document.getElementById('singleQuestionBox').classList.remove('hidden');
+    document.getElementById('reviewAllContainer').classList.add('hidden');
+
+    const titleEl = document.getElementById('quizTitle');
+    const srcEl = document.getElementById('quizSourceBadge');
+    if (customPool) {
+        titleEl.textContent = `Ôn lại ${state.quizQuestions.length} câu trả lời sai`;
+        srcEl.textContent = "Luyện tập câu sai";
+    } else {
+        const chNames = state.selectedChapters.length === 7
+            ? "Toàn bộ 7 chương"
+            : state.selectedChapters.map(id => `Ch.${id}`).join(', ');
+        titleEl.textContent = `Đề ${state.quizQuestions.length} câu — ${chNames}`;
+        srcEl.textContent = state.selectedChapters.length === 1 ? `Chương ${state.selectedChapters[0]}` : "Tổng hợp";
+    }
+
+    if (state.mode === 'exam') startTimer();
+    else document.getElementById('headerTimer').classList.add('hidden');
+
+    renderQuizUI();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startTimer() {
+    const timerEl = document.getElementById('headerTimer');
+    const textEl = document.getElementById('timerText');
+    timerEl.classList.remove('hidden');
+    timerEl.classList.add('inline-flex');
+    textEl.textContent = formatTime(state.secondsLeft);
+
+    state.timerInterval = setInterval(() => {
+        if (state.submitted) { stopTimer(); return; }
+        state.secondsLeft--;
+        state.elapsedSeconds++;
+        textEl.textContent = formatTime(Math.max(0, state.secondsLeft));
+        if (state.secondsLeft <= 0) {
+            stopTimer();
+            submitQuiz();
+        }
+    }, 1000);
+}
+
+function stopTimer() {
+    if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+    }
+}
+
+function switchModeLive(newMode) {
+    if (state.submitted) return;
+    state.mode = newMode;
+    if (newMode === 'exam' && !state.timerInterval) {
+        startTimer();
+    } else if (newMode === 'study') {
+        stopTimer();
+        document.getElementById('headerTimer').classList.add('hidden');
+    }
+    renderQuizUI();
+}
+
+function renderQuizUI() {
+    // Badge chế độ
+    const badge = document.getElementById('quizModeBadge');
+    const btnS = document.getElementById('switchStudyBtn');
+    const btnE = document.getElementById('switchExamBtn');
+    if (state.mode === 'study') {
+        badge.textContent = "Chế độ Học tập";
+        btnS.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-[#1e40af] shadow-sm";
+        btnE.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600";
+    } else {
+        badge.textContent = "Chế độ Thi thử";
+        btnE.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-[#1e40af] shadow-sm";
+        btnS.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600";
+    }
+
+    // Nút nộp bài
+    const hideSubmit = state.submitted;
+    document.getElementById('submitExamBtnSide').classList.toggle('hidden', hideSubmit);
+    document.getElementById('submitExamBtnMobile').classList.toggle('hidden', hideSubmit);
+    document.getElementById('submitExamBtnMain').classList.toggle('hidden', hideSubmit || state.mode !== 'exam');
+
+    renderCurrentQuestion();
+    renderNavGrids();
+    updateProgress();
+    lucide.createIcons();
+}
+
+function renderCurrentQuestion() {
+    if (state.submitted) return;
+    const q = state.quizQuestions[state.currentIndex];
+    const letters = ['A', 'B', 'C', 'D'];
+    const userAns = state.answers[state.currentIndex];
+    const answered = userAns !== undefined;
+    const showAns = (state.mode === 'study' && answered);
+
+    document.getElementById('sqNumberBadge').textContent = `Câu ${state.currentIndex + 1} / ${state.quizQuestions.length}`;
+    document.getElementById('sqChapterBadge').textContent = `Chương ${q.c}`;
+    document.getElementById('sqText').textContent = q.q;
+
+    const optsHtml = q.o.map((optText, i) => {
+        let cls = "border-slate-200 bg-white hover:border-[#1e40af] hover:bg-blue-50/40 text-slate-800";
+        let badgeCls = "bg-slate-100 text-slate-600 border-slate-200";
+        let icon = "";
+
+        if (showAns) {
+            if (i === q.a) {
+                cls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
+                badgeCls = "bg-emerald-600 text-white border-emerald-600";
+                icon = `<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i>`;
+            } else if (userAns === i) {
+                cls = "border-rose-500 bg-rose-50 text-rose-900";
+                badgeCls = "bg-rose-600 text-white border-rose-600";
+                icon = `<i data-lucide="x-circle" class="w-5 h-5 text-rose-600 shrink-0"></i>`;
+            } else {
+                cls = "border-slate-100 bg-slate-50 text-slate-400";
+                badgeCls = "bg-slate-100 text-slate-400 border-slate-200";
+            }
+        } else if (userAns === i) {
+            cls = "border-[#1e40af] bg-blue-50 text-blue-900 font-semibold ring-1 ring-[#1e40af]";
+            badgeCls = "bg-[#1e40af] text-white border-[#1e40af]";
+        }
+
+        const disabled = (state.mode === 'study' && answered) ? 'disabled' : '';
+        return `
+        <button type="button" ${disabled} onclick="chooseAnswer(${i})"
+            class="w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-start gap-3 ${cls}">
+            <span class="w-7 h-7 rounded-lg border text-xs font-bold flex items-center justify-center shrink-0 ${badgeCls}">${letters[i]}</span>
+            <span class="flex-1 text-sm sm:text-[15px] leading-relaxed pt-0.5">${optText}</span>
+            ${icon}
+        </button>`;
+    }).join('');
+    document.getElementById('sqOptions').innerHTML = optsHtml;
+
+    const expBox = document.getElementById('sqExplanation');
+    if (showAns) {
+        expBox.classList.remove('hidden');
+        document.getElementById('sqExplanationText').textContent = q.e;
+    } else {
+        expBox.classList.add('hidden');
+    }
+
+    document.getElementById('prevBtn').disabled = state.currentIndex === 0;
+    document.getElementById('nextBtn').disabled = state.currentIndex === state.quizQuestions.length - 1;
+}
+
+function chooseAnswer(optIdx) {
+    if (state.submitted) return;
+    if (state.mode === 'study' && state.answers[state.currentIndex] !== undefined) return;
+    state.answers[state.currentIndex] = optIdx;
+    renderCurrentQuestion();
+    renderNavGrids();
+    updateProgress();
+    lucide.createIcons();
+}
+
+function navigateQuestion(delta) {
+    const next = state.currentIndex + delta;
+    if (next >= 0 && next < state.quizQuestions.length) {
+        state.currentIndex = next;
+        renderCurrentQuestion();
+        renderNavGrids();
+        lucide.createIcons();
+    }
+}
+
+function jumpToQuestion(idx) {
+    state.currentIndex = idx;
+    if (state.submitted) {
+        const el = document.getElementById(`rev-${idx}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+        renderCurrentQuestion();
+        renderNavGrids();
+        lucide.createIcons();
+    }
+    closeNavDrawer();
+}
+
+function renderNavGrids() {
+    const html = state.quizQuestions.map((q, idx) => {
+        const ans = state.answers[idx];
+        const hasAns = ans !== undefined;
+        const showRes = (state.mode === 'study' && hasAns) || state.submitted;
+        let cls = "bg-slate-100 text-slate-600 border-slate-200 hover:border-blue-400";
+
+        if (showRes) {
+            if (!hasAns) cls = "bg-slate-200 text-slate-500 border-slate-300";
+            else if (ans === q.a) cls = "bg-emerald-500 text-white border-emerald-600";
+            else cls = "bg-rose-500 text-white border-rose-600";
+        } else if (hasAns) {
+            cls = "bg-[#1e40af] text-white border-blue-800";
+        }
+
+        const ring = (!state.submitted && idx === state.currentIndex) ? "ring-2 ring-amber-400 ring-offset-1" : "";
+        return `<button onclick="jumpToQuestion(${idx})" class="h-9 rounded-lg border text-xs font-bold transition flex items-center justify-center ${cls} ${ring}">${idx + 1}</button>`;
+    }).join('');
+
+    document.getElementById('navGridDesktop').innerHTML = html;
+    document.getElementById('navGridMobile').innerHTML = html;
+}
+
+function updateProgress() {
+    const total = state.quizQuestions.length;
+    const done = Object.keys(state.answers).length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    document.getElementById('progressText').textContent = `Đã làm: ${done} / ${total} câu`;
+    document.getElementById('progressPct').textContent = `${pct}%`;
+    document.getElementById('progressBar').style.width = `${pct}%`;
+    document.getElementById('navCountDesktop').textContent = `${done}/${total}`;
+}
+
+function confirmSubmit() {
+    const total = state.quizQuestions.length;
+    const done = Object.keys(state.answers).length;
+    const left = total - done;
+    const desc = left > 0
+        ? `Bạn còn ${left} câu chưa chọn đáp án. Bạn có chắc muốn nộp bài ngay bây giờ?`
+        : `Bạn đã trả lời đầy đủ ${total}/${total} câu hỏi. Xác nhận nộp bài và chấm điểm?`;
+    showModal("Xác nhận nộp bài", desc, true, submitQuiz);
+}
+
+function submitQuiz() {
+    closeModal();
+    stopTimer();
+    state.submitted = true;
+
+    let correct = 0, wrong = 0, skip = 0;
+    state.quizQuestions.forEach((q, idx) => {
+        const a = state.answers[idx];
+        if (a === undefined) skip++;
+        else if (a === q.a) correct++;
+        else wrong++;
+    });
+
+    const total = state.quizQuestions.length;
+    const score = total ? ((correct / total) * 10).toFixed(1) : "0.0";
+
+    document.getElementById('scoreDisplay').textContent = score;
+    document.getElementById('resCorrect').textContent = correct;
+    document.getElementById('resWrong').textContent = wrong;
+    document.getElementById('resSkip').textContent = skip;
+    document.getElementById('resultTimeText').textContent = state.mode === 'exam'
+        ? `Thời gian làm bài: ${formatTime(state.elapsedSeconds)}`
+        : `Chế độ Học tập • Hoàn thành ${total} câu`;
+
+    let heading = "Cố gắng ôn tập thêm nhé!";
+    if (score >= 9) heading = "Xuất sắc! Bạn nắm rất chắc kiến thức!";
+    else if (score >= 8) heading = "Giỏi! Kết quả rất ấn tượng!";
+    else if (score >= 6.5) heading = "Khá tốt! Xem lại các câu sai bên dưới.";
+    else if (score >= 5) heading = "Đạt yêu cầu! Nên luyện thêm nhé.";
+    document.getElementById('resultHeading').textContent = heading;
+
+    const retryBtn = document.getElementById('retryWrongBtn');
+    retryBtn.classList.toggle('hidden', wrong + skip === 0);
+
+    document.getElementById('resultCard').classList.remove('hidden');
+    document.getElementById('singleQuestionBox').classList.add('hidden');
+    document.getElementById('headerTimer').classList.add('hidden');
+    renderReviewAll();
+    renderQuizUI();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderReviewAll() {
+    const letters = ['A', 'B', 'C', 'D'];
+    const box = document.getElementById('reviewAllContainer');
+    box.classList.remove('hidden');
+    box.innerHTML = state.quizQuestions.map((q, idx) => {
+        const userAns = state.answers[idx];
+        const opts = q.o.map((t, i) => {
+            let cls = "border-slate-100 bg-slate-50 text-slate-500";
+            let bCls = "bg-slate-200 text-slate-600";
+            if (i === q.a) {
+                cls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
+                bCls = "bg-emerald-600 text-white";
+            } else if (userAns === i) {
+                cls = "border-rose-500 bg-rose-50 text-rose-900";
+                bCls = "bg-rose-600 text-white";
+            }
+            return `<div class="p-3 rounded-xl border ${cls} flex items-start gap-2.5 text-sm">
+                <span class="w-6 h-6 rounded-md text-xs font-bold flex items-center justify-center shrink-0 ${bCls}">${letters[i]}</span>
+                <span class="flex-1 pt-0.5">${t}</span>
+            </div>`;
+        }).join('');
+        return `
+        <article id="rev-${idx}" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 scroll-mt-24">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-blue-50 text-[#1e40af]">Câu ${idx + 1}</span>
+                <span class="text-xs font-semibold text-slate-400">Chương ${q.c}</span>
+            </div>
+            <h4 class="font-bold text-slate-900 mb-3">${q.q}</h4>
+            <div class="space-y-2">${opts}</div>
+            <div class="mt-3 p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs sm:text-sm text-slate-700">
+                <strong class="text-[#1e40af]">Giải thích:</strong> ${q.e}
+            </div>
+        </article>`;
+    }).join('');
+}
+
+function retryWrongQuestions() {
+    const wrongIds = state.quizQuestions
+        .filter((q, idx) => state.answers[idx] !== q.a)
+        .map(q => q.id);
+    const pool = QUESTIONS.filter(q => wrongIds.includes(q.id));
+    if (pool.length > 0) startQuiz(pool);
+}
+
+function goHome() {
+    stopTimer();
+    document.getElementById('quizView').classList.add('hidden');
+    document.getElementById('homeView').classList.remove('hidden');
+    document.getElementById('headerHomeBtn').classList.add('hidden');
+    document.getElementById('headerTimer').classList.add('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openNavDrawer() { document.getElementById('mobileDrawer').classList.remove('hidden'); }
+function closeNavDrawer() { document.getElementById('mobileDrawer').classList.add('hidden'); }
+
+function showModal(title, desc, showOk, onOk) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalDesc').textContent = desc;
+    const okBtn = document.getElementById('modalOk');
+    okBtn.classList.toggle('hidden', !showOk);
+    okBtn.onclick = onOk || closeModal;
+    document.getElementById('modalOverlay').classList.remove('hidden');
+}
+function closeModal() { document.getElementById('modalOverlay').classList.add('hidden'); }
+
+window.addEventListener('DOMContentLoaded', initHome);
+</script>
+</body>
+</html>

@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn thi Trắc nghiệm Pháp luật đại cương - 240 Câu (6 Chương)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- HEADER -->
+    <header class="bg-[#1e40af] text-white shadow-md sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+                <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+                    <i data-lucide="graduation-cap" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-base sm:text-lg leading-tight tracking-tight">Pháp Luật Đại Cương</h1>
+                    <p class="text-xs text-blue-100 hidden sm:block">Ngân hàng 240 câu trắc nghiệm • Đầy đủ 6 chương (40 câu/chương) • ĐH Thủy Lợi 2024</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <div id="headerTimer" class="hidden items-center gap-1.5 bg-white/15 border border-white/25 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold font-mono">
+                    <i data-lucide="clock" class="w-4 h-4"></i>
+                    <span id="timerText">00:00</span>
+                </div>
+                <button id="headerHomeBtn" onclick="goHome()" class="hidden items-center gap-1.5 bg-white text-[#1e40af] hover:bg-blue-50 font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-lg transition shadow-sm">
+                    <i data-lucide="home" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Trang chủ</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- MÀN HÌNH 1: TRANG CHỦ -->
+        <section id="homeView" class="fade-in space-y-6">
+            <!-- Hero -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-blue-100 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="space-y-2 max-w-2xl">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-[#1e40af] text-xs font-bold">
+                        <i data-lucide="database" class="w-3.5 h-3.5"></i>
+                        240 câu hỏi chuẩn giáo trình ĐH Thủy Lợi 2024 • 40 câu mỗi chương
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                        Ôn tập &amp; Thi thử trắc nghiệm Pháp luật đại cương
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                        Chọn 1 hoặc nhiều chương bên dưới, tùy chỉnh số lượng câu hỏi và chế độ làm bài. Hỗ trợ xáo trộn câu hỏi, đáp án A/B/C/D và làm lại các câu sai.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-3 shrink-0">
+                    <div class="bg-blue-50 border border-blue-100 rounded-xl px-4 py-3 text-center min-w-[96px]">
+                        <div class="text-2xl font-extrabold text-[#1e40af]">6</div>
+                        <div class="text-xs font-medium text-slate-600">Chương</div>
+                    </div>
+                    <div class="bg-blue-50 border border-blue-100 rounded-xl px-4 py-3 text-center min-w-[96px]">
+                        <div class="text-2xl font-extrabold text-[#1e40af]" id="totalQuestionsStat">240</div>
+                        <div class="text-xs font-medium text-slate-600">Câu hỏi</div>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-100 rounded-xl px-4 py-3 text-center min-w-[96px]">
+                        <div class="text-2xl font-extrabold text-emerald-700">40</div>
+                        <div class="text-xs font-medium text-slate-600">Câu/chương</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chọn chương -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-lg bg-[#1e40af] text-white flex items-center justify-center text-xs font-bold">1</span>
+                            Chọn chương cần ôn tập
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Bấm vào từng thẻ để chọn hoặc bỏ chọn (có thể chọn nhiều chương cùng lúc)</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="selectAllChapters(true)" class="px-3 py-1.5 text-xs font-semibold text-[#1e40af] bg-blue-50 hover:bg-blue-100 rounded-lg transition">Chọn tất cả</button>
+                        <button onclick="selectAllChapters(false)" class="px-3 py-1.5 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition">Bỏ chọn</button>
+                    </div>
+                </div>
+                <div id="chapterGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+            </div>
+
+            <!-- Tùy chọn đề thi -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2 mb-5">
+                    <span class="w-7 h-7 rounded-lg bg-[#1e40af] text-white flex items-center justify-center text-xs font-bold">2</span>
+                    Tùy chọn chế độ &amp; số lượng câu
+                </h3>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Số lượng câu -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Số lượng câu hỏi</label>
+                        <div class="grid grid-cols-2 gap-2" id="countOptions">
+                            <button type="button" onclick="setQuestionCount(20)" data-count="20" class="count-btn py-2.5 px-3 rounded-xl border-2 text-sm font-bold transition">20 câu</button>
+                            <button type="button" onclick="setQuestionCount(40)" data-count="40" class="count-btn py-2.5 px-3 rounded-xl border-2 text-sm font-bold transition">40 câu</button>
+                            <button type="button" onclick="setQuestionCount(60)" data-count="60" class="count-btn py-2.5 px-3 rounded-xl border-2 text-sm font-bold transition">60 câu</button>
+                            <button type="button" onclick="setQuestionCount(0)" data-count="0" class="count-btn py-2.5 px-3 rounded-xl border-2 text-sm font-bold transition">Tất cả</button>
+                        </div>
+                    </div>
+
+                    <!-- Chế độ làm bài -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Chế độ làm bài</label>
+                        <div class="grid grid-cols-1 gap-2">
+                            <label class="flex items-start gap-3 p-3 rounded-xl border-2 cursor-pointer transition" id="modeStudyCard">
+                                <input type="radio" name="mode" value="study" checked onchange="setMode('study')" class="mt-0.5 accent-[#1e40af] w-4 h-4">
+                                <div>
+                                    <div class="text-sm font-bold text-slate-800">Chế độ Học tập</div>
+                                    <div class="text-xs text-slate-500">Hiện đúng/sai &amp; giải thích ngay khi chọn</div>
+                                </div>
+                            </label>
+                            <label class="flex items-start gap-3 p-3 rounded-xl border-2 cursor-pointer transition" id="modeExamCard">
+                                <input type="radio" name="mode" value="exam" onchange="setMode('exam')" class="mt-0.5 accent-[#1e40af] w-4 h-4">
+                                <div>
+                                    <div class="text-sm font-bold text-slate-800">Chế độ Thi thử</div>
+                                    <div class="text-xs text-slate-500">Có đồng hồ đếm ngược, nộp bài mới chấm điểm</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Xáo trộn & Bắt đầu -->
+                    <div class="flex flex-col justify-between gap-4">
+                        <div class="space-y-2.5">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">Tùy chọn xáo trộn</label>
+                            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer">
+                                <span class="text-sm font-medium text-slate-700">Xáo trộn thứ tự câu hỏi</span>
+                                <input type="checkbox" id="shuffleQuestionsToggle" checked class="w-4 h-4 accent-[#1e40af] rounded">
+                            </label>
+                            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer">
+                                <span class="text-sm font-medium text-slate-700">Xáo trộn đáp án A, B, C, D</span>
+                                <input type="checkbox" id="shuffleOptionsToggle" checked class="w-4 h-4 accent-[#1e40af] rounded">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-5 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="text-sm text-slate-600 flex items-center gap-2">
+                        <i data-lucide="info" class="w-4 h-4 text-[#1e40af] shrink-0"></i>
+                        <span id="selectionSummary">Đang chọn <strong>6</strong> chương (<strong>240</strong> câu hỏi có sẵn)</span>
+                    </div>
+                    <button onclick="startQuiz()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#1e40af] hover:bg-blue-800 text-white font-bold px-8 py-3.5 rounded-xl shadow-md shadow-blue-200 transition active:scale-95">
+                        <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+                        Bắt đầu làm bài
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MÀN HÌNH 2: LÀM BÀI -->
+        <section id="quizView" class="hidden fade-in">
+            <!-- Thanh thông tin -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 mb-5 space-y-3.5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span id="quizModeBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-[#1e40af]">Học tập</span>
+                            <span id="quizSourceBadge" class="text-xs font-medium text-slate-500">Tổng hợp</span>
+                        </div>
+                        <h2 id="quizTitle" class="text-lg font-bold text-slate-900 mt-1">Đề ôn tập</h2>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+                            <button id="switchStudyBtn" onclick="switchModeLive('study')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Học tập</button>
+                            <button id="switchExamBtn" onclick="switchModeLive('exam')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Thi thử</button>
+                        </div>
+                        <button onclick="openNavDrawer()" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-[#1e40af] bg-blue-50 rounded-xl">
+                            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                            Bảng câu
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1.5">
+                        <span id="progressText">Đã làm: 0 / 40 câu</span>
+                        <span id="progressPct">0%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="progressBar" class="h-full bg-[#1e40af] transition-all duration-300 rounded-full" style="width:0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kết quả sau khi nộp bài -->
+            <div id="resultCard" class="hidden bg-white rounded-2xl p-6 shadow-md border-2 border-blue-200 mb-6 fade-in">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="flex items-center gap-5">
+                        <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-[#1e40af] to-blue-600 text-white flex flex-col items-center justify-center shadow-lg shrink-0">
+                            <span class="text-[11px] uppercase tracking-wider text-blue-100">Điểm số</span>
+                            <span id="scoreDisplay" class="text-3xl font-extrabold leading-none my-1">0.0</span>
+                            <span class="text-[11px] text-blue-100">/ 10</span>
+                        </div>
+                        <div>
+                            <h3 id="resultHeading" class="text-xl font-bold text-slate-900">Hoàn thành bài thi!</h3>
+                            <p id="resultTimeText" class="text-xs text-slate-500 mt-1">Thời gian làm bài: 00:00</p>
+                            <div class="flex flex-wrap gap-2 mt-3">
+                                <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">Đúng: <span id="resCorrect">0</span></span>
+                                <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold border border-rose-200">Sai: <span id="resWrong">0</span></span>
+                                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">Chưa làm: <span id="resSkip">0</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5 w-full md:w-auto justify-center md:justify-end">
+                        <button id="retryWrongBtn" onclick="retryWrongQuestions()" class="hidden inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-600 text-white font-bold px-4 py-2.5 rounded-xl text-sm transition">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            Làm lại câu sai
+                        </button>
+                        <button onclick="startQuiz()" class="inline-flex items-center gap-1.5 bg-[#1e40af] hover:bg-blue-800 text-white font-bold px-4 py-2.5 rounded-xl text-sm transition">
+                            <i data-lucide="shuffle" class="w-4 h-4"></i>
+                            Tạo đề mới
+                        </button>
+                        <button onclick="goHome()" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2.5 rounded-xl text-sm transition">
+                            <i data-lucide="home" class="w-4 h-4"></i>
+                            Trang chủ
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid câu hỏi + Sidebar -->
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
+                <!-- Cột câu hỏi chính (hiển thị 1 câu hoặc toàn bộ khi đã nộp) -->
+                <div class="lg:col-span-3 space-y-5">
+                    <!-- Thẻ câu hỏi đơn (khi đang làm) -->
+                    <div id="singleQuestionBox" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200/80 fade-in">
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span id="sqNumberBadge" class="px-3 py-1 rounded-lg bg-blue-50 text-[#1e40af] text-xs font-bold">Câu 1 / 40</span>
+                            <span id="sqChapterBadge" class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">Chương 1</span>
+                        </div>
+                        <h3 id="sqText" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-5">Nội dung câu hỏi</h3>
+                        <div id="sqOptions" class="space-y-3"></div>
+                        <div id="sqExplanation" class="hidden mt-5 p-4 rounded-xl bg-blue-50/90 border border-blue-200 text-sm">
+                            <div class="flex items-center gap-1.5 font-bold text-[#1e40af] mb-1">
+                                <i data-lucide="lightbulb" class="w-4 h-4"></i>
+                                Giải thích:
+                            </div>
+                            <p id="sqExplanationText" class="text-slate-700 leading-relaxed"></p>
+                        </div>
+
+                        <!-- Điều hướng câu trước / sau -->
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                            <button id="prevBtn" onclick="navigateQuestion(-1)" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+                                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                Câu trước
+                            </button>
+                            <button id="submitExamBtnMain" onclick="confirmSubmit()" class="hidden inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">
+                                <i data-lucide="check-circle" class="w-4 h-4"></i>
+                                Nộp bài
+                            </button>
+                            <button id="nextBtn" onclick="navigateQuestion(1)" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#1e40af] hover:bg-blue-800 text-white font-semibold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+                                Câu tiếp
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Xem lại toàn bộ câu hỏi sau khi nộp bài -->
+                    <div id="reviewAllContainer" class="hidden space-y-4"></div>
+                </div>
+
+                <!-- Sidebar điều hướng trên Desktop -->
+                <aside class="hidden lg:block lg:col-span-1 lg:sticky lg:top-20">
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-bold text-sm text-slate-800 flex items-center gap-1.5">
+                                <i data-lucide="layout-grid" class="w-4 h-4 text-[#1e40af]"></i>
+                                Bảng câu hỏi
+                            </h3>
+                            <span id="navCountDesktop" class="text-xs font-bold text-slate-500">0/40</span>
+                        </div>
+                        <div id="navGridDesktop" class="grid grid-cols-5 gap-2 max-h-80 overflow-y-auto pr-1"></div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px] text-slate-600">
+                            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300"></span>Chưa làm</div>
+                            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#1e40af]"></span>Đã chọn</div>
+                            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span>Đúng</div>
+                            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span>Sai</div>
+                        </div>
+                        <button id="submitExamBtnSide" onclick="confirmSubmit()" class="mt-4 w-full bg-[#1e40af] hover:bg-blue-800 text-white font-bold py-2.5 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            Nộp bài &amp; Chấm điểm
+                        </button>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <!-- DRAWER BẢNG CÂU HỎI CHO MOBILE -->
+    <div id="mobileDrawer" class="hidden fixed inset-0 z-50 lg:hidden">
+        <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs" onclick="closeNavDrawer()"></div>
+        <div class="absolute bottom-0 left-0 right-0 bg-white rounded-t-3xl p-5 shadow-2xl max-h-[75vh] flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                    <i data-lucide="layout-grid" class="w-4 h-4 text-[#1e40af]"></i>
+                    Điều hướng câu hỏi
+                </h3>
+                <button onclick="closeNavDrawer()" class="p-2 rounded-full bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div id="navGridMobile" class="grid grid-cols-6 sm:grid-cols-8 gap-2 overflow-y-auto pb-4"></div>
+            <button id="submitExamBtnMobile" onclick="closeNavDrawer(); confirmSubmit();" class="mt-2 w-full bg-[#1e40af] text-white font-bold py-3 rounded-xl text-sm">
+                Nộp bài &amp; Chấm điểm
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL XÁC NHẬN -->
+    <div id="modalOverlay" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl fade-in">
+            <h3 id="modalTitle" class="text-lg font-bold text-slate-900">Xác nhận</h3>
+            <p id="modalDesc" class="text-sm text-slate-600 mt-2"></p>
+            <div class="flex justify-end gap-2.5 mt-6">
+                <button id="modalCancel" onclick="closeModal()" class="px-4 py-2 text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Đóng</button>
+                <button id="modalOk" class="px-5 py-2 text-sm font-bold text-white bg-[#1e40af] hover:bg-blue-800 rounded-xl transition">Đồng ý</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 py-5 mt-8">
+        <div class="max-w-6xl mx-auto px-4 text-center text-xs text-slate-500 space-y-1">
+            <p class="font-semibold text-slate-600">Ứng dụng ôn tập trắc nghiệm Pháp luật đại cương</p>
+            <p>Đầy đủ 240 câu hỏi (40 câu × 6 chương) • Giáo trình Trường Đại học Thủy Lợi, 2024</p>
+        </div>
+    </footer>
+
+<script>
+const CHAPTERS = [
+    { id: 1, title: "Chương 1", name: "Những vấn đề lý luận cơ bản về nhà nước" },
+    { id: 2, title: "Chương 2", name: "Những vấn đề lý luận cơ bản về pháp luật" },
+    { id: 3, title: "Chương 3", name: "Hệ thống pháp luật và pháp luật quốc tế" },
+    { id: 4, title: "Chương 4", name: "Pháp luật về phòng, chống tham nhũng" },
+    { id: 5, title: "Chương 5", name: "Một số vấn đề cơ bản về pháp luật dân sự" },
+    { id: 6, title: "Chương 6", name: "Một số vấn đề cơ bản về pháp luật lao động" }
+];
+
+// ============================================================
+// NGÂN HÀNG 240 CÂU HỎI (CHÍNH XÁC 40 CÂU / CHƯƠNG × 6 CHƯƠNG)
+// Cấu trúc: { id, c, q, o: [A,B,C,D], a: 0..3, e: giải thích }
+// ============================================================
+const QUESTIONS = [
+    // ==================== CHƯƠNG 1 (40 CÂU) ====================
+    { id:1, c:1, q:"Theo quan điểm của chủ nghĩa Mác - Lênin, nhà nước ra đời khi nào?", o:["Khi xã hội xuất hiện chế độ tư hữu và phân chia giai cấp đối kháng.","Ngay từ khi loài người xuất hiện.","Khi có thiên tai, lũ lụt lớn.","Khi hình thành các tôn giáo."], a:0, e:"Nhà nước là sản phẩm của một xã hội phát triển đến giai đoạn nhất định, khi tư hữu và mâu thuẫn giai cấp không thể điều hòa." },
+    { id:2, c:1, q:"Trong xã hội cộng sản nguyên thủy, tổ chức quản lý xã hội là gì?", o:["Thị tộc, bộ lạc.","Nhà nước chủ nô.","Nhà nước phong kiến.","Quốc hội."], a:0, e:"Xã hội nguyên thủy chưa có nhà nước, chỉ có thị tộc và bộ lạc dựa trên huyết thống." },
+    { id:3, c:1, q:"Thuyết nào cho rằng nhà nước do Thượng đế sáng tạo ra để bảo vệ trật tự chung?", o:["Thuyết thần học.","Thuyết gia trưởng.","Thuyết khế ước xã hội.","Thuyết bạo lực."], a:0, e:"Thuyết thần học giải thích nguồn gốc nhà nước từ lực lượng siêu nhiên (Thượng đế)." },
+    { id:4, c:1, q:"Thuyết nào cho rằng nhà nước là kết quả của sự phát triển mở rộng của gia đình?", o:["Thuyết gia trưởng.","Thuyết thần học.","Thuyết tâm lý.","Thuyết bạo lực."], a:0, e:"Thuyết gia trưởng coi nhà nước như một gia đình lớn và vua là người gia trưởng tối cao." },
+    { id:5, c:1, q:"Theo học thuyết khế ước xã hội, nhà nước ra đời là do:", o:["Sự thỏa thuận, ký kết hợp đồng giữa các thành viên trong xã hội.","Sự chinh phục bằng vũ lực của thị tộc này đối với thị tộc khác.","Ý chí của Thượng đế.","Quyền lực tự nhiên của người cha."], a:0, e:"Đại diện tiêu biểu của thuyết này là T. Hobbes, J. Locke và J.J. Rousseau." },
+    { id:6, c:1, q:"Nhà nước là một tổ chức đặc biệt của quyền lực chính trị, có bộ máy chuyên làm nhiệm vụ gì?", o:["Cưỡng chế và thực hiện chức năng quản lý đặc biệt nhằm duy trì trật tự xã hội.","Chỉ tổ chức lễ hội truyền thống.","Chỉ thu thuế và không quản lý xã hội.","Hoạt động như một doanh nghiệp tư nhân."], a:0, e:"Nhà nước duy trì trật tự xã hội và bảo vệ lợi ích của giai cấp thống trị." },
+    { id:7, c:1, q:"Bản chất của nhà nước gồm hai thuộc tính cơ bản là:", o:["Tính giai cấp và tính xã hội.","Tính kinh tế và tính tôn giáo.","Tính tự nhiên và tính di truyền.","Tính địa phương và tính quốc tế."], a:0, e:"Mọi nhà nước đều mang bản chất giai cấp và bản chất xã hội." },
+    { id:8, c:1, q:"Tính giai cấp của nhà nước thể hiện ở việc:", o:["Nhà nước là công cụ thống trị về kinh tế, chính trị, tư tưởng của giai cấp thống trị.","Nhà nước phục vụ bình đẳng tuyệt đối mọi giai cấp.","Nhà nước đứng trên mọi giai cấp.","Nhà nước không có công cụ cưỡng chế."], a:0, e:"Giai cấp thống trị sử dụng nhà nước để bảo vệ địa vị và lợi ích của mình." },
+    { id:9, c:1, q:"Tính xã hội của nhà nước thể hiện ở việc:", o:["Nhà nước phải giải quyết các công việc chung, bảo vệ lợi ích chung của xã hội.","Nhà nước chỉ bảo vệ giai cấp thống trị.","Nhà nước xóa bỏ mọi dịch vụ công.","Nhà nước chỉ làm nhiệm vụ trấn áp."], a:0, e:"Nhà nước phải lo trị thủy, giao thông, y tế, giáo dục, giữ gìn trật tự chung." },
+    { id:10, c:1, q:"Đặc trưng cơ bản đầu tiên để phân biệt nhà nước với các tổ chức xã hội khác là:", o:["Nhà nước thiết lập quyền lực công cộng đặc biệt tách rời khỏi xã hội.","Nhà nước có số lượng thành viên đông nhất.","Nhà nước có trụ sở đẹp nhất.","Nhà nước do dòng họ quản lý."], a:0, e:"Quyền lực công cộng đặc biệt gắn với quân đội, cảnh sát, nhà tù." },
+    { id:11, c:1, q:"Nhà nước phân chia dân cư theo tiêu chí nào?", o:["Theo đơn vị hành chính - lãnh thổ.","Theo quan hệ huyết thống.","Theo tôn giáo.","Theo nghề nghiệp."], a:0, e:"Đây là điểm khác biệt căn bản so với thị tộc (phân chia theo huyết thống)." },
+    { id:12, c:1, q:"Đặc trưng nào của nhà nước thể hiện quyền tự quyết về đối nội và đối ngoại?", o:["Chủ quyền quốc gia.","Quyền thu thuế.","Quyền ban hành quy chế nội bộ.","Quyền lập hội."], a:0, e:"Chủ quyền quốc gia mang tính tối cao trong phạm vi lãnh thổ và độc lập trên trường quốc tế." },
+    { id:13, c:1, q:"Loại quy phạm nào chỉ duy nhất nhà nước có quyền ban hành và bảo đảm thực hiện?", o:["Pháp luật.","Phong tục tập quán.","Đạo đức.","Điều lệ hội."], a:0, e:"Pháp luật mang tính bắt buộc chung đối với mọi chủ thể trong lãnh thổ." },
+    { id:14, c:1, q:"Để duy trì hoạt động của bộ máy nhà nước và thực hiện các công việc chung, nhà nước có đặc trưng gì?", o:["Quy định các loại thuế và thực hiện thu thuế bắt buộc.","Kêu gọi quyên góp tự nguyện.","Chỉ in tiền không giới hạn.","Vay mượn hoàn toàn từ người dân."], a:0, e:"Thuế là nguồn thu chủ yếu của ngân sách nhà nước." },
+    { id:15, c:1, q:"Chức năng của nhà nước được chia theo phạm vi hoạt động thành:", o:["Chức năng đối nội và chức năng đối ngoại.","Chức năng lập pháp và hành pháp.","Chức năng kinh tế và văn hóa.","Chức năng giáo dục và y tế."], a:0, e:"Đối nội diễn ra trong nước; đối ngoại trong quan hệ với các quốc gia, tổ chức quốc tế." },
+    { id:16, c:1, q:"Chức năng nào giữ vai trò quyết định, cơ sở cho việc thực hiện chức năng đối ngoại?", o:["Chức năng đối nội.","Chức năng đối ngoại.","Chức năng ngoại giao.","Chức năng thương mại quốc tế."], a:0, e:"Tình hình đối nội ổn định, vững mạnh quyết định vị thế đối ngoại của quốc gia." },
+    { id:17, c:1, q:"Hoạt động bảo vệ Tổ quốc, phòng chống xâm lược thuộc chức năng nào của nhà nước?", o:["Chức năng đối ngoại.","Chức năng kinh tế.","Chức năng văn hóa.","Chức năng an sinh xã hội."], a:0, e:"Ngoài ra còn có hợp tác quốc tế, bảo vệ hòa bình thế giới." },
+    { id:18, c:1, q:"Theo lịch sử phát triển, nhân loại đã trải qua 4 kiểu nhà nước nào?", o:["Chủ nô, phong kiến, tư sản, xã hội chủ nghĩa.","Nguyên thủy, phong kiến, tư sản, XHCN.","Chủ nô, dân chủ, cộng hòa, XHCN.","Quân chủ, cộng hòa, liên bang, đơn nhất."], a:0, e:"4 kiểu nhà nước tương ứng với 4 hình thái kinh tế - xã hội có giai cấp." },
+    { id:19, c:1, q:"Kiểu nhà nước đầu tiên xuất hiện trong lịch sử nhân loại là:", o:["Nhà nước chủ nô.","Nhà nước phong kiến.","Nhà nước tư sản.","Nhà nước xã hội chủ nghĩa."], a:0, e:"Ra đời trên cơ sở sự tan rã của chế độ cộng sản nguyên thủy." },
+    { id:20, c:1, q:"Kiểu nhà nước nào là kiểu nhà nước cuối cùng trong lịch sử theo quan điểm Mác - Lênin?", o:["Nhà nước xã hội chủ nghĩa.","Nhà nước tư sản.","Nhà nước phong kiến.","Nhà nước chủ nô."], a:0, e:"Khi xã hội không còn giai cấp, nhà nước XHCN sẽ 'tự tiêu vong'." },
+    { id:21, c:1, q:"Hình thức nhà nước được cấu thành bởi 3 yếu tố cơ bản nào?", o:["Hình thức chính thể, hình thức cấu trúc nhà nước và chế độ chính trị.","Chính thể, quân đội và tòa án.","Lập pháp, hành pháp và tư pháp.","Đảng phái, nhà nước và mặt trận."], a:0, e:"Ba yếu tố này phản ánh cách thức tổ chức và thực hiện quyền lực nhà nước." },
+    { id:22, c:1, q:"Hình thức chính thể gồm hai dạng cơ bản là:", o:["Chính thể quân chủ và chính thể cộng hòa.","Nhà nước đơn nhất và nhà nước liên bang.","Chế độ dân chủ và chế độ phản dân chủ.","Tập quyền và phân quyền."], a:0, e:"Dựa vào cách thức và trình tự thành lập cơ quan tối cao của quyền lực nhà nước." },
+    { id:23, c:1, q:"Trong chính thể quân chủ tuyệt đối (chuyên chế), quyền lực tối cao của nhà nước tập trung vào:", o:["Người đứng đầu nhà nước (vua, hoàng đế) theo nguyên tắc cha truyền con nối.","Quốc hội do dân bầu.","Chính phủ.","Tòa án tối cao."], a:0, e:"Người đứng đầu nắm trọn cả quyền lập pháp, hành pháp và tư pháp." },
+    { id:24, c:1, q:"Trong chính thể quân chủ lập hiến (hạn chế), quyền lực của nhà vua bị hạn chế bởi:", o:["Hiến pháp và nghị viện (quốc hội).","Quân đội.","Tòa án địa phương.","Các tổ chức xã hội."], a:0, e:"Ví dụ điển hình: Anh, Nhật Bản, Thái Lan." },
+    { id:25, c:1, q:"Chính thể cộng hòa được chia thành hai dạng cơ bản là:", o:["Cộng hòa quý tộc và cộng hòa dân chủ.","Cộng hòa tuyệt đối và cộng hòa hạn chế.","Cộng hòa đơn nhất và cộng hòa liên bang.","Cộng hòa xã hội và cộng hòa tự nhiên."], a:0, e:"Trong cộng hòa dân chủ, quyền bầu cử thuộc về rộng rãi công dân." },
+    { id:26, c:1, q:"Nhà nước Việt Nam hiện nay có hình thức chính thể là:", o:["Cộng hòa dân chủ (Cộng hòa xã hội chủ nghĩa).","Quân chủ lập hiến.","Cộng hòa quý tộc.","Quân chủ chuyên chế."], a:0, e:"Mọi quyền lực nhà nước thuộc về nhân dân." },
+    { id:27, c:1, q:"Về hình thức cấu trúc nhà nước, Việt Nam là:", o:["Nhà nước đơn nhất.","Nhà nước liên bang.","Liên minh các quốc gia.","Nhà nước tự trị."], a:0, e:"Việt Nam có một hệ thống pháp luật, một Hiến pháp và chủ quyền thống nhất trên toàn lãnh thổ." },
+    { id:28, c:1, q:"Nhà nước liên bang là nhà nước:", o:["Được hợp thành từ nhiều nước thành viên (bang), có hai hệ thống cơ quan nhà nước và pháp luật.","Chỉ có một hệ thống pháp luật duy nhất.","Không có chính phủ trung ương.","Chỉ tồn tại ở châu Á."], a:0, e:"Ví dụ: Hoa Kỳ, Nga, Đức, Ấn Độ." },
+    { id:29, c:1, q:"Chế độ chính trị của một nhà nước là:", o:["Tổng thể các phương pháp, thủ đoạn mà nhà nước sử dụng để thực hiện quyền lực nhà nước.","Số lượng đảng phái chính trị.","Hệ thống đường giao thông.","Cách phân chia tỉnh thành."], a:0, e:"Chia thành chế độ dân chủ và chế độ phản dân chủ (độc tài, phát xít)." },
+    { id:30, c:1, q:"Nguyên tắc tổ chức và hoạt động cơ bản của bộ máy Nhà nước CHXHCN Việt Nam là:", o:["Quyền lực nhà nước là thống nhất, có sự phân công, phối hợp và kiểm soát giữa lập pháp, hành pháp, tư pháp.","Tam quyền phân lập tuyệt đối.","Quyền lực tập trung vào một cá nhân.","Không cần kiểm soát quyền lực."], a:0, e:"Quy định rõ tại Điều 2 Hiến pháp năm 2013." },
+    { id:31, c:1, q:"Cơ quan quyền lực nhà nước cao nhất và duy nhất có quyền lập hiến, lập pháp ở Việt Nam là:", o:["Quốc hội.","Chính phủ.","Tòa án nhân dân tối cao.","Viện kiểm sát nhân dân tối cao."], a:0, e:"Quốc hội do cử tri cả nước bầu ra theo nhiệm kỳ 5 năm." },
+    { id:32, c:1, q:"Cơ quan hành chính nhà nước cao nhất, thực hiện quyền hành pháp ở Việt Nam là:", o:["Chính phủ.","Quốc hội.","Chủ tịch nước.","Hội đồng nhân dân."], a:0, e:"Chính phủ là cơ quan chấp hành của Quốc hội." },
+    { id:33, c:1, q:"Theo Hiến pháp 2013, Chủ tịch nước CHXHCN Việt Nam là:", o:["Người đứng đầu Nhà nước, thay mặt nước CHXHCN Việt Nam về đối nội và đối ngoại.","Người đứng đầu Chính phủ.","Chủ tịch Quốc hội.","Chánh án Tòa án tối cao."], a:0, e:"Chủ tịch nước do Quốc hội bầu trong số đại biểu Quốc hội." },
+    { id:34, c:1, q:"Cơ quan thực hiện quyền tư pháp (xét xử) của nước CHXHCN Việt Nam là:", o:["Tòa án nhân dân.","Viện kiểm sát nhân dân.","Bộ Công an.","Thanh tra Chính phủ."], a:0, e:"Tòa án nhân dân có nhiệm vụ bảo vệ công lý, quyền con người, quyền công dân." },
+    { id:35, c:1, q:"Cơ quan thực hành quyền công tố và kiểm sát hoạt động tư pháp ở Việt Nam là:", o:["Viện kiểm sát nhân dân.","Tòa án nhân dân.","Bộ Tư pháp.","Quốc hội."], a:0, e:"Theo Điều 107 Hiến pháp năm 2013." },
+    { id:36, c:1, q:"Ở địa phương, cơ quan quyền lực nhà nước đại diện cho ý chí, nguyện vọng của nhân dân là:", o:["Hội đồng nhân dân.","Ủy ban nhân dân.","Tòa án nhân dân.","Công an địa phương."], a:0, e:"HĐND do nhân dân địa phương trực tiếp bầu ra." },
+    { id:37, c:1, q:"Ở địa phương, cơ quan hành chính nhà nước là:", o:["Ủy ban nhân dân.","Hội đồng nhân dân.","Mặt trận Tổ quốc.","Viện kiểm sát."], a:0, e:"UBND do HĐND cùng cấp bầu ra, là cơ quan chấp hành của HĐND." },
+    { id:38, c:1, q:"Lực lượng lãnh đạo Nhà nước và xã hội ở Việt Nam theo Điều 4 Hiến pháp 2013 là:", o:["Đảng Cộng sản Việt Nam.","Mặt trận Tổ quốc Việt Nam.","Tổng Liên đoàn Lao động.","Hội Liên hiệp Phụ nữ."], a:0, e:"Đảng hoạt động trong khuôn khổ Hiến pháp và pháp luật." },
+    { id:39, c:1, q:"Cơ sở chính trị của chính quyền nhân dân, nơi tập hợp khối đại đoàn kết toàn dân tộc ở Việt Nam là:", o:["Mặt trận Tổ quốc Việt Nam.","Chính phủ.","Quốc hội.","Ngân hàng Nhà nước."], a:0, e:"Theo Điều 9 Hiến pháp 2013." },
+    { id:40, c:1, q:"Nhiệm kỳ của mỗi khóa Quốc hội ở nước ta hiện nay là bao nhiêu năm?", o:["5 năm.","4 năm.","3 năm.","6 năm."], a:0, e:"Theo Điều 71 Hiến pháp năm 2013, nhiệm kỳ của mỗi khóa Quốc hội là 5 năm." },
+
+    // ==================== CHƯƠNG 2 (40 CÂU) ====================
+    { id:41, c:2, q:"Theo quan điểm của chủ nghĩa Mác - Lênin, pháp luật ra đời bằng mấy con đường cơ bản?", o:["2 con đường: thừa nhận tập quán sẵn có và ban hành văn bản mới.","1 con đường duy nhất.","3 con đường.","4 con đường."], a:0, e:"Nhà nước thừa nhận các tập quán có lợi nâng lên thành pháp luật và ban hành các quy phạm mới." },
+    { id:42, c:2, q:"Pháp luật là hệ thống các quy tắc xử sự chung do ai ban hành và bảo đảm thực hiện?", o:["Nhà nước.","Các tổ chức xã hội.","Nhân dân tự thỏa thuận.","Các dòng họ."], a:0, e:"Chỉ nhà nước mới có quyền ban hành pháp luật và bảo đảm bằng cưỡng chế nhà nước." },
+    { id:43, c:2, q:"Bản chất của pháp luật bao gồm hai thuộc tính cơ bản nào?", o:["Tính giai cấp và tính xã hội.","Tính tự nhiên và tính di truyền.","Tính địa phương và tính tạm thời.","Tính tôn giáo và tính đạo đức."], a:0, e:"Pháp luật thể hiện ý chí của giai cấp thống trị đồng thời điều chỉnh các quan hệ xã hội chung." },
+    { id:44, c:2, q:"Ba thuộc tính cơ bản (đặc trưng) của pháp luật là:", o:["Tính quy phạm phổ biến; tính xác định chặt chẽ về mặt hình thức; tính được bảo đảm thực hiện bằng nhà nước.","Tính tự nguyện; tính truyền miệng; tính linh hoạt.","Tính bắt buộc riêng lẻ; tính mơ hồ; tính tôn giáo.","Tính kinh tế; tính văn hóa; tính nghệ thuật."], a:0, e:"Ba thuộc tính này giúp phân biệt pháp luật với đạo đức, tập quán." },
+    { id:45, c:2, q:"Tính quy phạm phổ biến của pháp luật có nghĩa là:", o:["Là khuôn mẫu xử sự chung, áp dụng lặp đi lặp lại nhiều lần cho mọi chủ thể trong điều kiện quy định.","Chỉ áp dụng cho một cá nhân cụ thể.","Chỉ áp dụng một lần rồi hết hiệu lực.","Không mang tính bắt buộc."], a:0, e:"Pháp luật tác động đến mọi đối tượng nằm trong phạm vi điều chỉnh." },
+    { id:46, c:2, q:"Tính xác định chặt chẽ về mặt hình thức của pháp luật đòi hỏi:", o:["Nội dung phải rõ ràng, chính xác, ngôn ngữ chuẩn mực, chứa đựng trong các hình thức xác định.","Viết càng dài càng tốt.","Dùng nhiều từ ngữ ẩn dụ, đa nghĩa.","Chỉ cần truyền miệng."], a:0, e:"Nhằm tránh hiểu sai và áp dụng tùy tiện pháp luật." },
+    { id:47, c:2, q:"Ba chức năng cơ bản của pháp luật là:", o:["Chức năng điều chỉnh, chức năng bảo vệ, chức năng giáo dục.","Chức năng thu thuế, chức năng xét xử, chức năng ngoại giao.","Chức năng kinh tế, chức năng quân sự, chức năng y tế.","Chức năng trấn áp, chức năng cai trị, chức năng tuyên truyền."], a:0, e:"Đó là 3 chức năng đặc thù của pháp luật." },
+    { id:48, c:2, q:"Trong lịch sử, có 3 hình thức pháp luật cơ bản là:", o:["Tập quán pháp, tiền lệ pháp (án lệ) và văn bản quy phạm pháp luật.","Đạo đức pháp, tôn giáo pháp và hiến pháp.","Luật hình sự, luật dân sự và luật lao động.","Quy ước, điều lệ và hương ước."], a:0, e:"Văn bản quy phạm pháp luật là hình thức tiến bộ và phổ biến nhất ở Việt Nam." },
+    { id:49, c:2, q:"Tập quán pháp là hình thức pháp luật mà:", o:["Nhà nước thừa nhận một số tập quán lưu truyền trong xã hội nâng lên thành pháp luật.","Tòa án tạo ra quy tắc từ các bản án trước đó.","Quốc hội ban hành bộ luật mới.","Người dân tự ký hợp đồng."], a:0, e:"Là hình thức pháp luật cổ xưa nhất." },
+    { id:50, c:2, q:"Tiền lệ pháp (án lệ) là:", o:["Nhà nước thừa nhận các quyết định, bản án đã có hiệu lực của tòa án/cơ quan hành chính làm khuôn mẫu giải quyết vụ việc tương tự.","Các phong tục lâu đời ở địa phương.","Văn bản do Quốc hội ban hành.","Ý kiến của luật sư."], a:0, e:"Án lệ rất phổ biến ở hệ thống pháp luật Anh - Mỹ (Common Law)." },
+    { id:51, c:2, q:"Ở Việt Nam hiện nay, hình thức pháp luật nào là chủ yếu và quan trọng nhất?", o:["Văn bản quy phạm pháp luật.","Tập quán pháp.","Tiền lệ pháp (án lệ).","Điều lệ hội."], a:0, e:"Việt Nam thuộc truyền thống pháp luật thành văn (Civil Law)." },
+    { id:52, c:2, q:"Văn bản quy phạm pháp luật có giá trị pháp lý cao nhất ở Việt Nam là:", o:["Hiến pháp.","Bộ luật Dân sự.","Nghị định của Chính phủ.","Thông tư của Bộ trưởng."], a:0, e:"Mọi văn bản khác phải phù hợp và không được trái với Hiến pháp." },
+    { id:53, c:2, q:"Cơ quan nào có thẩm quyền ban hành Luật và Nghị quyết?", o:["Quốc hội.","Chính phủ.","Chủ tịch nước.","Tòa án nhân dân tối cao."], a:0, e:"Theo Luật Ban hành văn bản quy phạm pháp luật." },
+    { id:54, c:2, q:"Chính phủ có thẩm quyền ban hành loại văn bản quy phạm pháp luật nào?", o:["Nghị định.","Luật.","Pháp lệnh.","Thông tư."], a:0, e:"Nghị định nhằm quy định chi tiết luật hoặc các vấn đề thuộc thẩm quyền Chính phủ." },
+    { id:55, c:2, q:"Bộ trưởng, Thủ trưởng cơ quan ngang bộ ban hành loại văn bản quy phạm pháp luật nào?", o:["Thông tư.","Nghị định.","Lệnh.","Pháp lệnh."], a:0, e:"Hướng dẫn thi hành trong phạm vi ngành, lĩnh vực quản lý." },
+    { id:56, c:2, q:"Ủy ban Thường vụ Quốc hội có thẩm quyền ban hành:", o:["Pháp lệnh, Nghị quyết.","Luật, Hiến pháp.","Nghị định.","Quyết định."], a:0, e:"Pháp lệnh có giá trị pháp lý thấp hơn Luật." },
+    { id:57, c:2, q:"Chủ tịch nước ban hành loại văn bản quy phạm pháp luật nào?", o:["Lệnh, Quyết định.","Nghị định.","Thông tư.","Pháp lệnh."], a:0, e:"Để công bố Hiến pháp, luật, pháp lệnh và thực hiện nhiệm vụ quyền hạn." },
+    { id:58, c:2, q:"Hiệu lực về không gian của văn bản quy phạm pháp luật do cơ quan trung ương ban hành là:", o:["Áp dụng trên toàn bộ lãnh thổ Việt Nam (trừ trường hợp có quy định khác).","Chỉ áp dụng ở thủ đô Hà Nội.","Chỉ áp dụng cho công chức.","Không giới hạn ở nước ngoài."], a:0, e:"Xác định phạm vi lãnh thổ mà văn bản phát sinh hiệu lực." },
+    { id:59, c:2, q:"Quy phạm pháp luật có cấu trúc gồm 3 bộ phận cơ bản là:", o:["Giả định, Quy định, Chế tài.","Mở đầu, Nội dung, Kết luận.","Chủ thể, Khách thể, Nội dung.","Lỗi, Hành vi, Hậu quả."], a:0, e:"Trong một điều luật cụ thể có thể không thể hiện đầy đủ cả 3 bộ phận." },
+    { id:60, c:2, q:"Bộ phận 'Giả định' của quy phạm pháp luật trả lời cho câu hỏi nào?", o:["Ai? Khi nào? Trong điều kiện, hoàn cảnh nào?","Phải làm gì? Không được làm gì?","Hậu quả pháp lý bất lợi là gì?","Ai là người ban hành luật?"], a:0, e:"Giả định nêu lên hoàn cảnh, điều kiện có thể xảy ra trong thực tế." },
+    { id:61, c:2, q:"Bộ phận 'Quy định' của quy phạm pháp luật nêu lên:", o:["Cách thức xử sự mà chủ thể được làm, phải làm hoặc không được làm.","Hậu quả bất lợi khi vi phạm.","Điều kiện, hoàn cảnh áp dụng.","Mức tiền phạt."], a:0, e:"Thể hiện ý chí mệnh lệnh trực tiếp của nhà nước." },
+    { id:62, c:2, q:"Bộ phận 'Chế tài' của quy phạm pháp luật có ý nghĩa gì?", o:["Nêu lên biện pháp tác động bất lợi (hậu quả pháp lý) áp dụng khi không thực hiện đúng phần quy định.","Khen thưởng công dân.","Mô tả hoàn cảnh áp dụng.","Giải thích từ ngữ."], a:0, e:"Đảm bảo tính cưỡng chế và hiệu lực của quy phạm pháp luật." },
+    { id:63, c:2, q:"Quan hệ pháp luật là:", o:["Quan hệ xã hội được các quy phạm pháp luật điều chỉnh, trong đó các bên có quyền và nghĩa vụ pháp lý.","Mọi quan hệ xã hội thông thường.","Quan hệ bạn bè thân thiết.","Quan hệ chỉ tồn tại trong gia đình."], a:0, e:"Chỉ khi có quy phạm pháp luật điều chỉnh thì quan hệ xã hội mới thành quan hệ pháp luật." },
+    { id:64, c:2, q:"Ba yếu tố cấu thành một quan hệ pháp luật là:", o:["Chủ thể, khách thể và nội dung.","Giả định, quy định và chế tài.","Lỗi, hành vi và hậu quả.","Cá nhân, tổ chức và nhà nước."], a:0, e:"Nội dung gồm quyền chủ thể và nghĩa vụ pháp lý." },
+    { id:65, c:2, q:"Chủ thể của quan hệ pháp luật phải có năng lực nào?", o:["Năng lực pháp luật và năng lực hành vi.","Chỉ cần năng lực tài chính.","Chỉ cần trên 18 tuổi.","Chỉ cần là công dân Việt Nam."], a:0, e:"Hai yếu tố này hợp thành năng lực chủ thể." },
+    { id:66, c:2, q:"Khách thể của quan hệ pháp luật là:", o:["Những lợi ích vật chất, tinh thần mà các chủ thể mong muốn đạt được khi tham gia quan hệ pháp luật.","Các bên tham gia quan hệ pháp luật.","Quyền và nghĩa vụ của các bên.","Văn bản luật."], a:0, e:"Ví dụ: tài sản, danh dự, sức khỏe, dịch vụ..." },
+    { id:67, c:2, q:"Sự kiện pháp lý là những sự kiện thực tế mà sự xuất hiện hay mất đi của chúng dẫn đến:", o:["Làm phát sinh, thay đổi hoặc chấm dứt quan hệ pháp luật.","Làm mất hiệu lực của Hiến pháp.","Thay đổi bộ máy nhà nước.","Chấm dứt mọi phong tục."], a:0, e:"Chia thành sự biến pháp lý và hành vi pháp lý." },
+    { id:68, c:2, q:"Có mấy hình thức thực hiện pháp luật cơ bản?", o:["4 hình thức: Tuân thủ, Thi hành, Sử dụng và Áp dụng pháp luật.","2 hình thức.","3 hình thức.","5 hình thức."], a:0, e:"Trong đó 'Áp dụng pháp luật' chỉ do cơ quan nhà nước có thẩm quyền thực hiện." },
+    { id:69, c:2, q:"Hình thức thực hiện pháp luật nào mà chủ thể KHÔNG LÀM những điều pháp luật cấm?", o:["Tuân thủ pháp luật.","Thi hành pháp luật.","Sử dụng pháp luật.","Áp dụng pháp luật."], a:0, e:"Ví dụ: Không vượt đèn đỏ, không trộm cắp." },
+    { id:70, c:2, q:"Hình thức thực hiện pháp luật nào mà chủ thể thực hiện nghĩa vụ bằng hành động tích cực (phải làm)?", o:["Thi hành pháp luật.","Tuân thủ pháp luật.","Sử dụng pháp luật.","Áp dụng pháp luật."], a:0, e:"Ví dụ: Đóng thuế, thực hiện nghĩa vụ quân sự." },
+    { id:71, c:2, q:"Hình thức thực hiện pháp luật nào mà chủ thể thực hiện quyền của mình (được làm hoặc không làm)?", o:["Sử dụng pháp luật.","Tuân thủ pháp luật.","Thi hành pháp luật.","Áp dụng pháp luật."], a:0, e:"Ví dụ: Công dân đi bầu cử, khiếu nại, khởi kiện." },
+    { id:72, c:2, q:"Vi phạm pháp luật là hành vi trái pháp luật, có lỗi, do chủ thể nào thực hiện?", o:["Chủ thể có năng lực trách nhiệm pháp lý.","Mọi trẻ em sơ sinh.","Người bị mất năng lực hành vi dân sự.","Động vật."], a:0, e:"Thiếu một trong các dấu hiệu thì không cấu thành vi phạm pháp luật." },
+    { id:73, c:2, q:"Cấu thành của vi phạm pháp luật gồm 4 yếu tố nào?", o:["Mặt khách quan, mặt chủ quan, chủ thể, khách thể.","Giả định, quy định, chế tài, lỗi.","Hành vi, hậu quả, hình phạt, tiền phạt.","Lỗi, động cơ, mục đích, độ tuổi."], a:0, e:"Giống với cấu trúc phân tích trách nhiệm pháp lý." },
+    { id:74, c:2, q:"Trong mặt chủ quan của vi phạm pháp luật, yếu tố nào là bắt buộc phải có?", o:["Lỗi (cố ý hoặc vô ý).","Động cơ.","Mục đích.","Công cụ phương tiện."], a:0, e:"Không có lỗi thì không phải là vi phạm pháp luật." },
+    { id:75, c:2, q:"Có mấy loại vi phạm pháp luật cơ bản ở Việt Nam?", o:["4 loại: Hình sự, hành chính, dân sự, kỷ luật.","2 loại.","3 loại.","5 loại."], a:0, e:"Tương ứng với 4 loại trách nhiệm pháp lý." },
+    { id:76, c:2, q:"Hành vi nguy hiểm cho xã hội được quy định trong Bộ luật Hình sự gọi là:", o:["Tội phạm (vi phạm pháp luật hình sự).","Vi phạm hành chính.","Vi phạm dân sự.","Vi phạm kỷ luật."], a:0, e:"Có mức độ nguy hiểm cho xã hội cao nhất." },
+    { id:77, c:2, q:"Trách nhiệm hình sự là hậu quả pháp lý bất lợi nghiêm khắc nhất, chỉ áp dụng đối với:", o:["Người thực hiện hành vi phạm tội theo bản án có hiệu lực của Tòa án.","Người đi làm muộn.","Người vi phạm hợp đồng mua bán nhỏ.","Học sinh không làm bài tập."], a:0, e:"Ngoài cá nhân còn áp dụng với pháp nhân thương mại phạm tội." },
+    { id:78, c:2, q:"Biện pháp xử phạt hành chính nào sau đây KHÔNG phải là hình phạt hình sự?", o:["Cảnh cáo, phạt tiền do vi phạm giao thông theo nghị định hành chính.","Tù chung thân.","Tử hình.","Tù có thời hạn."], a:0, e:"Xử phạt hành chính do cơ quan hành chính nhà nước (công an, chủ tịch UBND...) áp dụng." },
+    { id:79, c:2, q:"Trách nhiệm pháp lý dân sự chủ yếu mang tính chất gì?", o:["Bồi thường thiệt hại, khôi phục lại tình trạng ban đầu về tài sản/nhân thân.","Phạt tù giam.","Khai trừ khỏi cơ quan.","Tước quyền bầu cử."], a:0, e:"Nhằm bảo vệ quyền và lợi ích hợp pháp của các bên trong quan hệ dân sự." },
+    { id:80, c:2, q:"Trách nhiệm kỷ luật áp dụng đối với đối tượng nào?", o:["Cán bộ, công chức, viên chức, người lao động vi phạm nội quy, quy chế của cơ quan, tổ chức.","Mọi người dân đi đường.","Người nước ngoài du lịch.","Khách hàng mua sắm."], a:0, e:"Hình thức như: khiển trách, cảnh cáo, cách chức, buộc thôi việc." },
+
+    // ==================== CHƯƠNG 3 (40 CÂU) ====================
+    { id:81, c:3, q:"Hệ thống pháp luật Việt Nam được cấu thành từ 3 yếu tố cơ bản theo thứ tự từ nhỏ đến lớn là:", o:["Quy phạm pháp luật -> Chế định pháp luật -> Ngành luật.","Ngành luật -> Chế định -> Quy phạm.","Chế định -> Ngành luật -> Quy phạm.","Hiến pháp -> Luật -> Thông tư."], a:0, e:"Quy phạm là đơn vị nhỏ nhất (tế bào) của hệ thống pháp luật." },
+    { id:82, c:3, q:"Tập hợp các quy phạm pháp luật có đặc tính chung giống nhau, điều chỉnh một nhóm quan hệ xã hội cùng loại trong một ngành luật gọi là:", o:["Chế định pháp luật.","Hệ thống pháp luật.","Văn bản pháp luật.","Quan hệ pháp luật."], a:0, e:"Ví dụ: Chế định hợp đồng, chế định thừa kế trong ngành luật dân sự." },
+    { id:83, c:3, q:"Tiêu chí quan trọng nhất để phân định các ngành luật trong hệ thống pháp luật là:", o:["Đối tượng điều chỉnh và phương pháp điều chỉnh.","Cơ quan ban hành.","Số lượng điều luật.","Thời gian ban hành."], a:0, e:"Đối tượng trả lời 'điều chỉnh quan hệ nào'; phương pháp trả lời 'điều chỉnh bằng cách nào'." },
+    { id:84, c:3, q:"Ngành luật nào được coi là ngành luật chủ đạo, gốc của hệ thống pháp luật Việt Nam?", o:["Luật Hiến pháp.","Luật Dân sự.","Luật Hình sự.","Luật Lao động."], a:0, e:"Quy định những vấn đề cơ bản nhất về chế độ chính trị, kinh tế, quyền con người, bộ máy nhà nước." },
+    { id:85, c:3, q:"Hiến pháp hiện hành của nước Cộng hòa xã hội chủ nghĩa Việt Nam là Hiến pháp năm nào?", o:["Hiến pháp năm 2013.","Hiến pháp năm 1992.","Hiến pháp năm 1980.","Hiến pháp năm 1959."], a:0, e:"Được Quốc hội khóa XIII thông qua ngày 28/11/2013, có hiệu lực từ 01/01/2014." },
+    { id:86, c:3, q:"Trong lịch sử lập hiến, Việt Nam đã ban hành tổng cộng mấy bản Hiến pháp?", o:["5 bản (1946, 1959, 1980, 1992, 2013).","4 bản.","3 bản.","6 bản."], a:0, e:"Hiến pháp 1946 là bản Hiến pháp đầu tiên của nước ta." },
+    { id:87, c:3, q:"Phương pháp điều chỉnh đặc trưng của ngành Luật Hành chính là:", o:["Phương pháp mệnh lệnh - phục tùng (quyền uy).","Phương pháp bình đẳng, thỏa thuận.","Phương pháp tự nguyện tuyệt đối.","Phương pháp tôn giáo."], a:0, e:"Vì một bên luôn là cơ quan hành chính nhà nước mang quyền lực công." },
+    { id:88, c:3, q:"Ngành Luật Hành chính điều chỉnh những quan hệ xã hội nào?", o:["Các quan hệ xã hội phát sinh trong quá trình quản lý hành chính nhà nước.","Các quan hệ mua bán hàng hóa giữa hai cá nhân.","Các quan hệ hôn nhân và gia đình.","Các quan hệ xét xử tội phạm."], a:0, e:"Hoạt động chấp hành và điều hành của các cơ quan nhà nước." },
+    { id:89, c:3, q:"Bộ luật Hình sự hiện hành của Việt Nam là:", o:["Bộ luật Hình sự năm 2015 (sửa đổi, bổ sung năm 2017).","Bộ luật Hình sự năm 1999.","Bộ luật Hình sự năm 1985.","Bộ luật Hình sự năm 2005."], a:0, e:"Có hiệu lực thi hành từ ngày 01/01/2018." },
+    { id:90, c:3, q:"Theo Bộ luật Hình sự 2015, tội phạm được phân loại thành mấy loại dựa trên tính chất và mức độ nguy hiểm?", o:["4 loại: Ít nghiêm trọng, nghiêm trọng, rất nghiêm trọng, đặc biệt nghiêm trọng.","2 loại.","3 loại.","5 loại."], a:0, e:"Tương ứng với mức cao nhất của khung hình phạt." },
+    { id:91, c:3, q:"Tội phạm ít nghiêm trọng là tội phạm có mức cao nhất của khung hình phạt tù đến:", o:["3 năm tù.","7 năm tù.","15 năm tù.","20 năm tù."], a:0, e:"Hoặc phạt tiền, phạt cải tạo không giam giữ." },
+    { id:92, c:3, q:"Độ tuổi chịu trách nhiệm hình sự về MỌI tội phạm theo Bộ luật Hình sự Việt Nam là:", o:["Từ đủ 16 tuổi trở lên.","Từ đủ 14 tuổi trở lên.","Từ đủ 18 tuổi trở lên.","Từ đủ 15 tuổi trở lên."], a:0, e:"Người từ đủ 14 đến dưới 16 tuổi chỉ chịu TNHS về một số tội rất nghiêm trọng, đặc biệt nghiêm trọng." },
+    { id:93, c:3, q:"Hình phạt nào sau đây là hình phạt chính nghiêm khắc nhất trong Bộ luật Hình sự Việt Nam?", o:["Tử hình.","Tù chung thân.","Tù có thời hạn.","Trục xuất."], a:0, e:"Chỉ áp dụng đối với tội phạm đặc biệt nghiêm trọng." },
+    { id:94, c:3, q:"Pháp nhân thương mại phạm tội theo Bộ luật Hình sự 2015 có thể bị áp dụng hình phạt chính nào?", o:["Phạt tiền, đình chỉ hoạt động có thời hạn hoặc vĩnh viễn.","Tù có thời hạn.","Tử hình.","Cải tạo không giam giữ."], a:0, e:"Không thể áp dụng hình phạt giam giữ đối với tổ chức." },
+    { id:95, c:3, q:"Phương pháp điều chỉnh đặc trưng của ngành Luật Dân sự là:", o:["Bình đẳng, tự do, tự nguyện thỏa thuận và tự chịu trách nhiệm.","Mệnh lệnh - phục tùng.","Cưỡng chế hình sự.","Phục tùng cấp trên."], a:0, e:"Các chủ thể tham gia quan hệ dân sự có địa vị pháp lý bình đẳng." },
+    { id:96, c:3, q:"Ngành Luật Tố tụng hình sự quy định về vấn đề gì?", o:["Trình tự, thủ tục khởi tố, điều tra, truy tố, xét xử và thi hành án hình sự.","Mức hình phạt cho từng tội.","Quyền sở hữu đất đai.","Quy định về tiền lương."], a:0, e:"Đảm bảo giải quyết vụ án hình sự đúng người, đúng tội, đúng pháp luật." },
+    { id:97, c:3, q:"Ngành Luật Tố tụng dân sự điều chỉnh:", o:["Trình tự, thủ tục giải quyết các vụ việc dân sự, hôn nhân gia đình, kinh doanh thương mại, lao động tại Tòa án.","Thủ tục kết hôn tại UBND.","Thủ tục xử phạt giao thông.","Thủ tục điều tra hình sự."], a:0, e:"Bảo vệ quyền và lợi ích hợp pháp của các đương sự tại Tòa án." },
+    { id:98, c:3, q:"Ngành Luật Lao động điều chỉnh quan hệ giữa:", o:["Người lao động và người sử dụng lao động (cùng các quan hệ liên quan trực tiếp).","Hai cơ quan nhà nước với nhau.","Vợ và chồng.","Người mua và người bán."], a:0, e:"Bảo vệ quyền, lợi ích hợp pháp của cả hai bên, đặc biệt là người lao động." },
+    { id:99, c:3, q:"Ngành Luật Hôn nhân và Gia đình quy định nguyên tắc kết hôn cơ bản là:", o:["Tự nguyện, tiến bộ, một vợ một chồng, vợ chồng bình đẳng.","Sắp đặt bởi cha mẹ.","Không cần đăng ký.","Một chồng nhiều vợ."], a:0, e:"Theo Luật Hôn nhân và Gia đình năm 2014." },
+    { id:100, c:3, q:"Theo Luật Hôn nhân và Gia đình 2014, độ tuổi kết hôn đối với nam và nữ là:", o:["Nam từ đủ 20 tuổi trở lên, nữ từ đủ 18 tuổi trở lên.","Nam từ đủ 18, nữ từ đủ 18.","Nam từ đủ 21, nữ từ đủ 19.","Nam từ đủ 22, nữ từ đủ 20."], a:0, e:"Quy định tại Điều 8 Luật HNGĐ năm 2014." },
+    { id:101, c:3, q:"Ngành Luật Đất đai ở Việt Nam khẳng định đất đai thuộc sở hữu của ai?", o:["Sở hữu toàn dân do Nhà nước đại diện chủ sở hữu và thống nhất quản lý.","Sở hữu tư nhân tuyệt đối.","Sở hữu của doanh nghiệp nước ngoài.","Sở hữu của từng hộ gia đình."], a:0, e:"Người dân được Nhà nước giao quyền sử dụng đất." },
+    { id:102, c:3, q:"Ngành Luật Tài chính điều chỉnh các quan hệ xã hội phát sinh trong quá trình:", o:["Hình thành, phân phối và sử dụng các quỹ tiền tệ (ngân sách nhà nước, thuế...).","Mua bán nhà ở.","Ký kết hợp đồng lao động.","Xử lý tội phạm."], a:0, e:"Bao gồm cả chế định thuế và ngân sách nhà nước." },
+    { id:103, c:3, q:"Ngành Luật Ngân hàng điều chỉnh hoạt động của:", o:["Ngân hàng Nhà nước và các tổ chức tín dụng.","Các công ty bảo hiểm xe máy.","Các hợp tác xã nông nghiệp.","Các trường đại học."], a:0, e:"Giữ vai trò huyết mạch trong nền kinh tế thị trường." },
+    { id:104, c:3, q:"Ngành Luật Kinh tế (Kinh doanh - Thương mại) chủ yếu điều chỉnh:", o:["Quan hệ kinh doanh, thương mại giữa các thương nhân, doanh nghiệp.","Quan hệ gia đình.","Quan hệ giữa cảnh sát và người vi phạm.","Quan hệ thừa kế di chúc."], a:0, e:"Quy định về thành lập, hoạt động và giải thể doanh nghiệp." },
+    { id:105, c:3, q:"Công pháp quốc tế là hệ thống các nguyên tắc và quy phạm pháp luật điều chỉnh quan hệ giữa:", o:["Các quốc gia và các tổ chức quốc tế liên chính phủ.","Hai công ty tư nhân ở hai nước khác nhau.","Hai công dân khác quốc tịch kết hôn.","Người du lịch và khách sạn."], a:0, e:"Dựa trên nguyên tắc bình đẳng về chủ quyền giữa các quốc gia." },
+    { id:106, c:3, q:"Chủ thể cơ bản và chủ yếu nhất của Công pháp quốc tế là:", o:["Quốc gia có chủ quyền.","Công dân cá nhân.","Doanh nghiệp tư nhân.","Trường đại học."], a:0, e:"Quốc gia là chủ thể gốc của luật quốc tế." },
+    { id:107, c:3, q:"Nguồn cơ bản nhất của Công pháp quốc tế là:", o:["Điều ước quốc tế và tập quán quốc tế.","Hiến pháp của một nước.","Luật giao thông.","Thông tư của Bộ Ngoại giao."], a:0, e:"Hai nguồn chính có giá trị ràng buộc quốc tế." },
+    { id:108, c:3, q:"Hiến chương Liên hợp quốc được coi là văn bản pháp lý quan trọng nhất của:", o:["Công pháp quốc tế hiện đại.","Tư pháp quốc tế.","Luật dân sự quốc gia.","Luật hành chính."], a:0, e:"Ra đời năm 1945 nhằm duy trì hòa bình và an ninh thế giới." },
+    { id:109, c:3, q:"Nguyên tắc cơ bản của Công pháp quốc tế là:", o:["Bình đẳng về chủ quyền giữa các quốc gia; không can thiệp vào công việc nội bộ; cấm dùng vũ lực.","Nước lớn có quyền áp đặt nước nhỏ.","Tự do xâm chiếm lãnh thổ.","Chỉ tuân thủ khi có lợi."], a:0, e:"Được ghi nhận trong Hiến chương Liên hợp quốc." },
+    { id:110, c:3, q:"Tư pháp quốc tế điều chỉnh các quan hệ xã hội mang tính chất dân sự (nghĩa rộng) có yếu tố nào?", o:["Có yếu tố nước ngoài (chủ thể, khách thể hoặc sự kiện pháp lý ở nước ngoài).","Giữa hai quốc gia về biên giới.","Về chiến tranh và hòa bình.","Về tổ chức Liên hợp quốc."], a:0, e:"Ví dụ: Công dân Việt Nam kết hôn với công dân Pháp, hợp đồng xuất nhập khẩu." },
+    { id:111, c:3, q:"Vấn đề trung tâm, đặc thù của Tư pháp quốc tế là:", o:["Xung đột pháp luật và xung đột thẩm quyền xét xử.","Phân định biên giới trên biển.","Cấm vũ khí hạt nhân.","Quy chế ngoại giao."], a:0, e:"Giải quyết câu hỏi: Áp dụng luật của nước nào và Tòa án nước nào giải quyết?" },
+    { id:112, c:3, q:"Quy phạm pháp luật nào trong Tư pháp quốc tế dùng để xác định hệ thống pháp luật của nước nào sẽ được áp dụng?", o:["Quy phạm xung đột.","Quy phạm hình sự.","Quy phạm hành chính.","Quy phạm thuế."], a:0, e:"Không trực tiếp giải quyết nội dung mà chỉ dẫn đến luật áp dụng." },
+    { id:113, c:3, q:"Nguyên tắc 'Tôn trọng sự thỏa thuận' trong Tư pháp quốc tế nghĩa là:", o:["Các bên trong hợp đồng có yếu tố nước ngoài có quyền thỏa thuận chọn luật áp dụng (trong phạm vi pháp luật cho phép).","Luôn bắt buộc áp dụng luật Việt Nam.","Không được dùng luật nước ngoài.","Chỉ Tòa án quốc tế mới được chọn."], a:0, e:"Gọi là quyền tự do lựa chọn luật áp dụng (Lex Voluntatis)." },
+    { id:114, c:3, q:"Trong trường hợp điều ước quốc tế mà Việt Nam là thành viên có quy định khác với luật trong nước thì:", o:["Ưu tiên áp dụng quy định của điều ước quốc tế (trừ Hiến pháp).","Áp dụng luật trong nước.","Không áp dụng cái nào.","Hủy bỏ cả hai."], a:0, e:"Thể hiện nguyên tắc tận tâm thực hiện cam kết quốc tế (Pacta sunt servanda)." },
+    { id:115, c:3, q:"Tòa án Công lý Quốc tế (ICJ) là cơ quan tư pháp chính của tổ chức nào?", o:["Liên hợp quốc (UN).","ASEAN.","WTO.","EU."], a:0, e:"Có trụ sở tại La Hay (Hà Lan)." },
+    { id:116, c:3, q:"Cơ quan nào có quyền giải thích Hiến pháp, luật, pháp lệnh ở Việt Nam?", o:["Ủy ban Thường vụ Quốc hội.","Chính phủ.","Chủ tịch nước.","Bộ Tư pháp."], a:0, e:"Theo Khoản 2 Điều 74 Hiến pháp năm 2013." },
+    { id:117, c:3, q:"Ngành luật nào quy định về các tội phạm về môi trường?", o:["Luật Hình sự (kết hợp Luật Bảo vệ môi trường).","Luật Hôn nhân và Gia đình.","Luật Lao động.","Luật Tài chính."], a:0, e:"Tùy mức độ vi phạm có thể bị xử phạt hành chính hoặc truy cứu TNHS." },
+    { id:118, c:3, q:"Bộ luật nào có quy mô lớn nhất và là luật chung cho các quan hệ tư nhân ở Việt Nam?", o:["Bộ luật Dân sự.","Bộ luật Hình sự.","Bộ luật Lao động.","Bộ luật Hàng hải."], a:0, e:"Bộ luật Dân sự 2015 gồm 689 điều." },
+    { id:119, c:3, q:"Hệ thống pháp luật Việt Nam cần đảm bảo tiêu chí cơ bản nào khi hoàn thiện?", o:["Tính toàn diện, tính đồng bộ, tính phù hợp và trình độ kỹ thuật pháp lý cao.","Càng nhiều văn bản càng tốt.","Ban hành chồng chéo nhau.","Thay đổi liên tục hàng ngày."], a:0, e:"Nhằm xây dựng nhà nước pháp quyền XHCN vững mạnh." },
+    { id:120, c:3, q:"Việc xây dựng và hoàn thiện hệ thống pháp luật hiện nay hướng tới mục tiêu:", o:["Phục vụ nhân dân, bảo vệ quyền con người, phát triển kinh tế thị trường định hướng XHCN và hội nhập quốc tế.","Đóng cửa thị trường.","Giảm quyền của công dân.","Quay về cơ chế bao cấp."], a:0, e:"Là nhiệm vụ chiến lược của Đảng và Nhà nước ta." },
+
+    // ==================== CHƯƠNG 4 (40 CÂU) ====================
+    { id:121, c:4, q:"Luật Phòng, chống tham nhũng hiện hành của Việt Nam là Luật năm nào?", o:["Luật Phòng, chống tham nhũng năm 2018.","Luật năm 2005.","Luật năm 2012.","Luật năm 2015."], a:0, e:"Có hiệu lực thi hành từ ngày 01/07/2019." },
+    { id:122, c:4, q:"Theo Luật PCTN 2018, tham nhũng là hành vi của ai?", o:["Người có chức vụ, quyền hạn đã lợi dụng chức vụ, quyền hạn đó vì vụ lợi.","Mọi công dân bình thường.","Chỉ người làm trong công ty nước ngoài.","Chỉ người giàu có."], a:0, e:"Chủ thể bắt buộc là người có chức vụ, quyền hạn." },
+    { id:123, c:4, q:"Ba đặc điểm cơ bản để nhận diện hành vi tham nhũng là:", o:["Chủ thể là người có chức vụ, quyền hạn; lợi dụng chức vụ, quyền hạn; vì mục đích vụ lợi.","Hành vi lén lút; gây thương tích; không cần chức vụ.","Chỉ xảy ra ở ban đêm; có vũ khí; vì trả thù.","Chỉ trong cơ quan nhà nước; không có lợi ích vật chất; do vô ý."], a:0, e:"Thiếu yếu tố 'vụ lợi' hoặc 'chức vụ quyền hạn' thì không phải tham nhũng." },
+    { id:124, c:4, q:"Luật PCTN 2018 có điểm mới quan trọng là mở rộng phạm vi phòng, chống tham nhũng sang khu vực nào?", o:["Khu vực ngoài nhà nước (công ty đại chúng, tổ chức tín dụng, tổ chức xã hội...).","Chỉ trong quân đội.","Chỉ trong trường học.","Không mở rộng."], a:0, e:"Quy định cụ thể đối với một số doanh nghiệp, tổ chức ngoài nhà nước." },
+    { id:125, c:4, q:"Mục đích 'vụ lợi' trong hành vi tham nhũng được hiểu là:", o:["Lợi ích vật chất hoặc lợi ích tinh thần mà người có chức vụ, quyền hạn đạt được trái pháp luật.","Lương hàng tháng theo quy định.","Thưởng theo năng suất lao động.","Tiền công tác phí đúng quy định."], a:0, e:"Bao gồm cả lợi ích vật chất và phi vật chất." },
+    { id:126, c:4, q:"Theo Luật PCTN 2018, có bao nhiêu hành vi tham nhũng trong khu vực nhà nước?", o:["12 hành vi.","7 hành vi.","10 hành vi.","15 hành vi."], a:0, e:"Quy định tại Khoản 1 Điều 2 Luật PCTN năm 2018." },
+    { id:127, c:4, q:"Hành vi nào sau đây là hành vi tham nhũng trong khu vực nhà nước?", o:["Tham ô tài sản.","Trộm cắp vặt ngoài đường.","Cướp giật tài sản.","Lừa đảo qua mạng không có chức vụ."], a:0, e:"Tham ô tài sản là lợi dụng chức vụ, quyền hạn chiếm đoạt tài sản mình quản lý." },
+    { id:128, c:4, q:"Hành vi 'Nhận hối lộ' là:", o:["Người có chức vụ, quyền hạn nhận hoặc sẽ nhận lợi ích để làm hoặc không làm một việc vì lợi ích người đưa.","Tặng quà sinh nhật bạn thân không liên quan công việc.","Trả lương cho nhân viên.","Cho vay tiền có lãi suất."], a:0, e:"Thuộc nhóm các hành vi tham nhũng phổ biến." },
+    { id:129, c:4, q:"Hành vi 'Lợi dụng chức vụ, quyền hạn gây ảnh hưởng đối với người khác để trục lợi' là:", o:["Hành vi tham nhũng.","Hành vi hợp pháp.","Tranh chấp dân sự.","Vi phạm hành chính nhỏ."], a:0, e:"Nằm trong 12 hành vi tham nhũng theo Điều 2 Luật PCTN 2018." },
+    { id:130, c:4, q:"Trong khu vực ngoài nhà nước, Luật PCTN 2018 quy định mấy hành vi tham nhũng?", o:["3 hành vi: Tham ô tài sản; nhận hối lộ; đưa hối lộ, môi giới hối lộ để giải quyết công việc vì vụ lợi.","12 hành vi.","5 hành vi.","7 hành vi."], a:0, e:"Quy định tại Khoản 2 Điều 2 Luật PCTN 2018." },
+    { id:131, c:4, q:"Nguyên nhân chủ quan quan trọng dẫn đến tham nhũng là:", o:["Sự suy thoái về tư tưởng chính trị, đạo đức, lối sống của một bộ phận cán bộ, công chức.","Do dân số tăng nhanh.","Do thiên tai lũ lụt.","Do mở cửa internet."], a:0, e:"Gắn với chủ nghĩa cá nhân, thiếu tu dưỡng rèn luyện." },
+    { id:132, c:4, q:"Nguyên nhân khách quan dẫn đến tham nhũng là:", o:["Cơ chế, chính sách, pháp luật còn sơ hở, chồng chéo; công tác kiểm tra giám sát chưa hiệu quả.","Lương cao quá mức.","Quá nhiều ngày nghỉ lễ.","Khí hậu nóng ẩm."], a:0, e:"Tạo kẽ hở cho kẻ xấu lợi dụng." },
+    { id:133, c:4, q:"Hậu quả nghiêm trọng nhất về mặt chính trị của tham nhũng là:", o:["Làm xói mòn niềm tin của nhân dân vào sự lãnh đạo của Đảng và quản lý của Nhà nước.","Làm tăng giá xăng dầu.","Làm tắc nghẽn giao thông.","Làm giảm lượng khách du lịch."], a:0, e:"Đe dọa trực tiếp đến sự tồn vong của chế độ." },
+    { id:134, c:4, q:"Hậu quả về mặt kinh tế của tham nhũng là:", o:["Gây thất thoát, lãng phí lớn ngân sách và tài sản nhà nước; làm méo mó môi trường đầu tư.","Thúc đẩy tăng trưởng kinh tế.","Tạo thêm việc làm.","Giảm lạm phát."], a:0, e:"Kìm hãm sự phát triển bền vững của đất nước." },
+    { id:135, c:4, q:"Phương châm trong công tác phòng, chống tham nhũng là:", o:["Phòng ngừa là chính, kết hợp chặt chẽ giữa phòng ngừa, phát hiện và xử lý.","Chỉ chờ xảy ra rồi mới xử lý.","Xử lý nhẹ nhàng để giữ uy tín.","Chỉ tập trung ở cấp xã."], a:0, e:"Phòng ngừa giúp ngăn chặn từ sớm, từ xa." },
+    { id:136, c:4, q:"Biện pháp phòng ngừa tham nhũng hàng đầu trong cơ quan, tổ chức, đơn vị là:", o:["Công khai, minh bạch về tổ chức và hoạt động.","Giữ bí mật tất cả thông tin tài chính.","Không cần báo cáo.","Hạn chế người dân tiếp cận thông tin."], a:0, e:"Công khai, minh bạch giúp mọi người cùng giám sát." },
+    { id:137, c:4, q:"Cán bộ, công chức, viên chức bị cấm sử dụng tài sản công vào mục đích gì?", o:["Sử dụng trái phép vì mục đích cá nhân, vụ lợi.","Thực hiện công vụ được giao.","Họp cơ quan.","Tiếp dân."], a:0, e:"Nghiêm cấm lạm dụng xe công, nhà công, ngân sách." },
+    { id:138, c:4, q:"Quy tắc ứng xử của người có chức vụ, quyền hạn quy định KHÔNG ĐƯỢC nhận quà tặng trong trường hợp nào?", o:["Quà tặng có liên quan đến công vụ hoặc nhằm vụ lợi.","Quà cưới của người thân ruột thịt.","Học bổng du học hợp pháp.","Tiền thừa kế của cha mẹ."], a:0, e:"Nếu được tặng không đúng quy định phải từ chối hoặc nộp lại cơ quan." },
+    { id:139, c:4, q:"Việc định kỳ chuyển đổi vị trí công tác của cán bộ, công chức nhằm mục đích gì?", o:["Phòng ngừa tham nhũng ở những vị trí nhạy cảm, dễ phát sinh tiêu cực.","Trừng phạt cán bộ.","Gây khó khăn cho nhân viên.","Giảm lương."], a:0, e:"Tránh tình trạng 'cắm rễ', hình thành lợi ích nhóm." },
+    { id:140, c:4, q:"Thanh toán không dùng tiền mặt trong khu vực nhà nước nhằm mục đích:", o:["Tăng cường tính minh bạch, hạn chế tham nhũng, rửa tiền.","Làm chậm giao dịch.","Khó kiểm soát hơn.","Không có tác dụng gì."], a:0, e:"Giúp truy xuất rõ ràng nguồn gốc và đường đi của dòng tiền." },
+    { id:141, c:4, q:"Theo Luật PCTN 2018, ai là người có nghĩa vụ kê khai tài sản, thu nhập?", o:["Cán bộ, công chức; sĩ quan công an, quân đội; người giữ chức vụ từ Phó trưởng phòng và tương đương trở lên ở đơn vị sự nghiệp công lập...","Tất cả người dân Việt Nam.","Học sinh, sinh viên.","Người lao động tự do."], a:0, e:"Quy định cụ thể tại Điều 34 Luật PCTN 2018." },
+    { id:142, c:4, q:"Tài sản nào sau đây phải kê khai theo Luật PCTN 2018?", o:["Quyền sử dụng đất, nhà ở, công trình xây dựng; kim khí quý, đá quý, tiền mặt có giá trị từ 50 triệu đồng trở lên...","Quần áo mặc hàng ngày.","Sách giáo khoa cũ.","Đồ ăn trong tủ lạnh."], a:0, e:"Áp dụng mức từ 50 triệu đồng trở lên đối với động sản/tiền mặt." },
+    { id:143, c:4, q:"Kê khai bổ sung tài sản, thu nhập được thực hiện khi nào?", o:["Khi người có nghĩa vụ kê khai có biến động về tài sản, thu nhập trong năm có giá trị từ 300 triệu đồng trở lên.","Khi có biến động từ 10 triệu đồng.","Mỗi tháng một lần.","Khi mua điện thoại mới 5 triệu."], a:0, e:"Quy định tại Khoản 2 Điều 36 Luật PCTN 2018." },
+    { id:144, c:4, q:"Bản kê khai tài sản, thu nhập của người có nghĩa vụ kê khai phải được:", o:["Công khai tại cơ quan, tổ chức, đơn vị nơi người đó thường xuyên làm việc.","Cất giữ tuyệt mật không ai biết.","Chỉ gửi cho gia đình.","Xóa bỏ sau khi nộp 1 ngày."], a:0, e:"Giúp tập thể cùng kiểm tra, giám sát tính trung thực." },
+    { id:145, c:4, q:"Người có nghĩa vụ kê khai tài sản nếu kê khai KHÔNG trung thực sẽ bị:", o:["Xử lý kỷ luật (cảnh cáo, hạ bậc lương, giáng chức, cách chức, buộc thôi việc...) hoặc xóa tên khỏi danh sách ứng cử.","Không bị xử lý gì.","Được khen thưởng.","Chỉ nhắc nhở miệng."], a:0, e:"Tùy tính chất, mức độ vi phạm." },
+    { id:146, c:4, q:"Các phương thức phát hiện tham nhũng cơ bản gồm:", o:["Công tác kiểm tra của cơ quan nhà nước; hoạt động thanh tra, kiểm toán; tố cáo, phản ánh của công dân và báo chí.","Chỉ chờ người tham nhũng tự thú.","Đoán mò.","Không có phương thức nào."], a:0, e:"Kết hợp phát hiện từ bên trong và giám sát từ bên ngoài." },
+    { id:147, c:4, q:"Công dân có quyền gì trong công tác phòng, chống tham nhũng?", o:["Phát hiện, phản ánh, tố cáo, kiến nghị và giám sát việc thực hiện pháp luật PCTN.","Tự ý bắt giam người nghi tham nhũng.","Tự ý tịch thu tài sản của quan chức.","Không có quyền gì."], a:0, e:"Pháp luật bảo vệ người tố cáo tham nhũng." },
+    { id:148, c:4, q:"Người tố cáo hành vi tham nhũng trung thực được Nhà nước:", o:["Bảo vệ bí mật thông tin, tính mạng, sức khỏe, tài sản và khen thưởng nếu có thành tích.","Bị xử phạt.","Bị đuổi việc.","Không được bảo vệ."], a:0, e:"Khuyến khích người dân tích cực tham gia phòng chống tham nhũng." },
+    { id:149, c:4, q:"Cơ quan nào có trách nhiệm báo cáo trước Quốc hội về công tác phòng, chống tham nhũng hàng năm?", o:["Chính phủ.","Bộ Giáo dục và Đào tạo.","Liên đoàn bóng đá.","Hội Nông dân."], a:0, e:"Cùng với báo cáo của Viện kiểm sát và Tòa án nhân dân tối cao." },
+    { id:150, c:4, q:"Nguyên tắc xử lý người có hành vi tham nhũng là:", o:["Mọi hành vi tham nhũng phải được phát hiện kịp thời, xử lý nghiêm minh, không có vùng cấm, không có ngoại lệ.","Có thể bỏ qua nếu là lãnh đạo cấp cao.","Chỉ phạt tiền là xong.","Giữ kín để không mất uy tín."], a:0, e:"Khẳng định sự bình đẳng trước pháp luật." },
+    { id:151, c:4, q:"Tài sản tham nhũng phải được xử lý như thế nào?", o:["Thu hồi, tịch thu sung công quỹ hoặc trả lại cho chủ sở hữu hợp pháp.","Cho người tham nhũng giữ lại.","Chia đều cho cơ quan.","Tiêu hủy toàn bộ."], a:0, e:"Thu hồi tối đa tài sản tham nhũng là mục tiêu trọng tâm." },
+    { id:152, c:4, q:"Người đứng đầu cơ quan, tổ chức, đơn vị phải chịu trách nhiệm như thế nào khi để xảy ra tham nhũng trong đơn vị mình?", o:["Chịu trách nhiệm trực tiếp hoặc liên đới tùy theo mức độ quản lý.","Không chịu bất kỳ trách nhiệm nào.","Chỉ nhân viên cấp dưới chịu.","Đổ lỗi cho khách quan."], a:0, e:"Siết chặt trách nhiệm người đứng đầu." },
+    { id:153, c:4, q:"Hành vi nào bị coi là 'che giấu tham nhũng'?", o:["Biết rõ hành vi tham nhũng nhưng cố ý không báo cáo, không xử lý hoặc cản trở điều tra.","Tố cáo sai sự thật.","Đi làm muộn.","Góp ý xây dựng."], a:0, e:"Người bao che tham nhũng cũng bị xử lý nghiêm theo pháp luật." },
+    { id:154, c:4, q:"Báo chí có vai trò gì trong phòng, chống tham nhũng?", o:["Tuyên truyền, phổ biến pháp luật; phát hiện, đưa tin, lên án hành vi tham nhũng.","Ban hành luật PCTN.","Trực tiếp xét xử tội phạm.","Thay thế cơ quan công an."], a:0, e:"Là cầu nối thông tin quan trọng giữa nhân dân và nhà nước." },
+    { id:155, c:4, q:"Học sinh, sinh viên có thể tham gia phòng, chống tham nhũng bằng cách nào?", o:["Học tập, rèn luyện đạo đức liêm chính; không gian lận trong thi cử; tố cáo hành vi tiêu cực.","Thờ ơ, không quan tâm.","Nhận tiền chạy điểm.","Che giấu tiêu cực."], a:0, e:"Xây dựng văn hóa liêm chính ngay từ giảng đường." },
+    { id:156, c:4, q:"Cơ quan nào trực tiếp chỉ đạo công tác phòng, chống tham nhũng, tiêu cực ở cấp Trung ương?", o:["Ban Chỉ đạo Trung ương về phòng, chống tham nhũng, tiêu cực (do Tổng Bí thư làm Trưởng ban).","Bộ Tài chính.","Hội Khuyến học.","Ngân hàng thương mại."], a:0, e:"Tăng cường sự lãnh đạo tuyệt đối, trực tiếp của Đảng." },
+    { id:157, c:4, q:"Công ước của Liên hợp quốc về phòng, chống tham nhũng (UNCAC) được Việt Nam phê chuẩn năm nào?", o:["Năm 2009.","Năm 1995.","Năm 2000.","Năm 2018."], a:0, e:"Thể hiện cam kết hợp tác quốc tế của Việt Nam." },
+    { id:158, c:4, q:"Hành vi 'Xung đột lợi ích' trong Luật PCTN 2018 là:", o:["Tình huống mà lợi ích của người có chức vụ, quyền hạn (hoặc người thân) tác động không đúng đến việc thực hiện nhiệm vụ, công vụ.","Mâu thuẫn cá nhân giữa hai đồng nghiệp.","Tranh cãi về chuyên môn.","Cạnh tranh giữa hai doanh nghiệp."], a:0, e:"Phải báo cáo để tránh đưa ra quyết định thiên vị." },
+    { id:159, c:4, q:"Việc kiểm soát tài sản, thu nhập nhằm mục đích chính là:", o:["Xác minh tính trung thực, minh bạch nguồn gốc tài sản tăng thêm của người có chức vụ.","Tịch thu toàn bộ tài sản của công chức.","Công khai số điện thoại cá nhân.","Cấm công chức làm giàu hợp pháp."], a:0, e:"Phát hiện kịp thời tài sản bất minh." },
+    { id:160, c:4, q:"Khi phát hiện hành vi tham nhũng trong cơ quan, người dân có thể gửi đơn tố cáo đến:", o:["Cơ quan thanh tra, cơ quan điều tra, Viện kiểm sát hoặc người đứng đầu cơ quan đó.","Chỉ gửi lên mạng xã hội.","Gửi cho người hàng xóm.","Giữ im lặng."], a:0, e:"Gửi đúng cơ quan có thẩm quyền để được giải quyết theo luật." },
+
+    // ==================== CHƯƠNG 5 (40 CÂU) ====================
+    { id:161, c:5, q:"Bộ luật Dân sự hiện hành của Việt Nam là:", o:["Bộ luật Dân sự năm 2015.","Bộ luật Dân sự năm 2005.","Bộ luật Dân sự năm 1995.","Bộ luật Dân sự năm 2018."], a:0, e:"Có hiệu lực thi hành từ ngày 01/01/2017." },
+    { id:162, c:5, q:"Nguyên tắc cơ bản đầu tiên của pháp luật dân sự là:", o:["Mọi cá nhân, pháp nhân đều bình đẳng, không được lấy bất kỳ lý do nào để phân biệt đối xử.","Bên giàu có luôn có quyền quyết định.","Nhà nước can thiệp vào mọi thỏa thuận.","Chỉ ưu tiên người có chức vụ."], a:0, e:"Quy định tại Điều 3 Bộ luật Dân sự 2015." },
+    { id:163, c:5, q:"Chủ thể của quan hệ pháp luật dân sự bao gồm:", o:["Cá nhân và pháp nhân (cùng các chủ thể khác như hộ gia đình, tổ hợp tác khi tham gia).","Chỉ công dân Việt Nam.","Chỉ doanh nghiệp nhà nước.","Chỉ cơ quan công an."], a:0, e:"Cá nhân và pháp nhân là hai chủ thể cơ bản nhất." },
+    { id:164, c:5, q:"Năng lực pháp luật dân sự của cá nhân có từ khi nào và chấm dứt khi nào?", o:["Có từ khi người đó sinh ra và chấm dứt khi người đó chết.","Có từ khi đủ 18 tuổi.","Có từ khi đi học.","Có từ khi kết hôn."], a:0, e:"Không bị hạn chế, trừ trường hợp luật có quy định khác." },
+    { id:165, c:5, q:"Người thành niên có năng lực hành vi dân sự đầy đủ là người:", o:["Từ đủ 18 tuổi trở lên (và không bị mất/hạn chế/có khó khăn trong nhận thức).","Từ đủ 15 tuổi trở lên.","Từ đủ 16 tuổi trở lên.","Từ đủ 20 tuổi trở lên."], a:0, e:"Theo Điều 20 Bộ luật Dân sự 2015." },
+    { id:166, c:5, q:"Người chưa đủ 6 tuổi thực hiện giao dịch dân sự như thế nào?", o:["Do người đại diện theo pháp luật của người đó xác lập, thực hiện.","Tự mình ký kết mọi hợp đồng.","Không được có tài sản.","Tự mình bán nhà."], a:0, e:"Người dưới 6 tuổi chưa có năng lực hành vi dân sự." },
+    { id:167, c:5, q:"Quyền sở hữu bao gồm 3 quyền năng cơ bản nào?", o:["Quyền chiếm hữu, quyền sử dụng và quyền định đoạt.","Quyền mua, quyền bán và quyền tặng.","Quyền giữ, quyền phá và quyền giấu.","Quyền vay, quyền mượn và quyền trả."], a:0, e:"Chủ sở hữu có đầy đủ cả 3 quyền năng này." },
+    { id:168, c:5, q:"Quyền năng nào cho phép chủ sở hữu chuyển giao quyền sở hữu tài sản cho người khác hoặc tiêu hủy tài sản?", o:["Quyền định đoạt.","Quyền chiếm hữu.","Quyền sử dụng.","Quyền quản lý."], a:0, e:"Là quyền năng quan trọng nhất thể hiện quyền tối thượng với tài sản." },
+    { id:169, c:5, q:"Quyền sử dụng là quyền:", o:["Khai thác công dụng, hưởng hoa lợi, lợi tức từ tài sản.","Nắm giữ, chi phối tài sản.","Bán, tặng cho tài sản.","Tiêu hủy tài sản."], a:0, e:"Ví dụ: đi xe máy, cho thuê nhà lấy tiền." },
+    { id:170, c:5, q:"Tài sản theo Bộ luật Dân sự 2015 bao gồm:", o:["Vật, tiền, giấy tờ có giá và quyền tài sản.","Chỉ nhà ở và đất đai.","Chỉ tiền mặt và vàng.","Chỉ đồ dùng cá nhân."], a:0, e:"Quy định tại Điều 105 BLDS 2015." },
+    { id:171, c:5, q:"Loại tài sản nào sau đây là bất động sản?", o:["Đất đai; nhà, công trình xây dựng gắn liền với đất đai.","Xe ô tô.","Điện thoại di động.","Tiền gửi ngân hàng."], a:0, e:"Không thể di dời được theo không gian." },
+    { id:172, c:5, q:"Giao dịch dân sự có mấy điều kiện có hiệu lực cơ bản?", o:["4 điều kiện (chủ thể có năng lực; tự nguyện; mục đích/nội dung không vi phạm điều cấm, đạo đức; hình thức nếu luật quy định).","2 điều kiện.","3 điều kiện.","5 điều kiện."], a:0, e:"Quy định tại Điều 117 Bộ luật Dân sự 2015." },
+    { id:173, c:5, q:"Giao dịch dân sự được xác lập do giả tạo nhằm che giấu một giao dịch khác thì:", o:["Giao dịch giả tạo vô hiệu, giao dịch bị che giấu vẫn có hiệu lực (nếu đủ điều kiện).","Cả hai đều có hiệu lực.","Chỉ giao dịch giả tạo có hiệu lực.","Không xử lý được."], a:0, e:"Quy định tại Điều 124 BLDS 2015." },
+    { id:174, c:5, q:"Giao dịch dân sự vô hiệu do bị đe dọa, cưỡng ép hoặc lừa dối là vì vi phạm điều kiện nào?", o:["Nguyên tắc hoàn toàn tự nguyện của các bên.","Điều kiện về hình thức.","Điều kiện về độ tuổi.","Điều kiện về địa điểm."], a:0, e:"Thời hiệu yêu cầu Tòa án tuyên vô hiệu là 2 năm." },
+    { id:175, c:5, q:"Hình thức của giao dịch dân sự có thể là:", o:["Lời nói, văn bản hoặc hành vi cụ thể.","Chỉ bắt buộc bằng văn bản.","Chỉ bằng lời nói.","Không có hình thức nào."], a:0, e:"Một số giao dịch đặc biệt (mua bán nhà đất) luật bắt buộc lập thành văn bản có công chứng." },
+    { id:176, c:5, q:"Hợp đồng dân sự là:", o:["Sự thỏa thuận giữa các bên về việc xác lập, thay đổi hoặc chấm dứt quyền, nghĩa vụ dân sự.","Mệnh lệnh của một bên.","Văn bản của cơ quan nhà nước.","Nội quy của công ty."], a:0, e:"Là hình thức giao dịch dân sự phổ biến nhất." },
+    { id:177, c:5, q:"Thời điểm giao kết hợp đồng dân sự trực tiếp bằng lời nói là:", o:["Khi các bên đã thỏa thuận xong về nội dung của hợp đồng.","Sau 1 ngày.","Khi công chứng xong.","Khi trả tiền xong."], a:0, e:"Mặc định khi đạt được sự thống nhất ý chí." },
+    { id:178, c:5, q:"Bên nào có quyền đơn phương chấm dứt thực hiện hợp đồng không phải bồi thường?", o:["Khi bên kia vi phạm nghiêm trọng nghĩa vụ trong hợp đồng hoặc các bên có thỏa thuận.","Khi không thích nữa.","Khi tìm được giá rẻ hơn.","Không bao giờ."], a:0, e:"Phải thông báo ngay cho bên kia biết." },
+    { id:179, c:5, q:"Đặt cọc là biện pháp bảo đảm thực hiện nghĩa vụ bằng cách:", o:["Một bên giao cho bên kia một khoản tiền hoặc kim khí quý, đá quý để bảo đảm giao kết hoặc thực hiện hợp đồng.","Ghi giấy nợ.","Thế chấp nhà đất.","Bảo lãnh bằng bên thứ ba."], a:0, e:"Nếu bên đặt cọc từ chối giao kết thì mất cọc; nếu bên nhận cọc từ chối thì trả lại và phạt cọc." },
+    { id:180, c:5, q:"Thế chấp tài sản khác với Cầm cố tài sản ở điểm cơ bản nào?", o:["Thế chấp không giao tài sản cho bên nhận thế chấp; còn cầm cố phải giao tài sản cho bên nhận cầm cố.","Cả hai đều phải giao tài sản.","Thế chấp chỉ dùng tiền mặt.","Cầm cố chỉ dùng nhà đất."], a:0, e:"Ví dụ: thế chấp sổ đỏ vay ngân hàng vẫn được ở trong nhà đó." },
+    { id:181, c:5, q:"Trách nhiệm bồi thường thiệt hại ngoài hợp đồng phát sinh khi:", o:["Có hành vi trái pháp luật gây thiệt hại cho tài sản, tính mạng, sức khỏe, danh dự, nhân phẩm của người khác (không có hợp đồng giữa hai bên).","Hai bên vi phạm hợp đồng mua bán.","Chậm trả tiền thuê nhà.","Không đi họp tổ dân phố."], a:0, e:"Nguyên tắc: thiệt hại thực tế phải được bồi thường toàn bộ và kịp thời." },
+    { id:182, c:5, q:"Trường hợp nào người gây thiệt hại KHÔNG phải bồi thường?", o:["Thiệt hại xảy ra do sự kiện bất khả kháng hoặc hoàn toàn do lỗi của bên bị thiệt hại.","Gây tai nạn do phóng nhanh vượt ẩu.","Đánh người khác bị thương.","Làm vỡ tài sản của hàng xóm."], a:0, e:"Theo Khoản 2 Điều 584 BLDS 2015." },
+    { id:183, c:5, q:"Thời điểm mở thừa kế là thời điểm nào?", o:["Thời điểm người có tài sản chết (hoặc bị Tòa án tuyên bố là đã chết).","Khi người đó đủ 60 tuổi.","Khi viết xong di chúc.","Khi con cái chia xong tài sản."], a:0, e:"Quy định tại Điều 611 BLDS 2015." },
+    { id:184, c:5, q:"Địa điểm mở thừa kế là:", o:["Nơi cư trú cuối cùng của người để lại di sản.","Nơi người đó sinh ra.","Nơi có nhiều tài sản nhất.","Tòa án bất kỳ."], a:0, e:"Nếu không xác định được nơi cư trú cuối cùng thì là nơi có toàn bộ hoặc phần lớn di sản." },
+    { id:185, c:5, q:"Có mấy hình thức thừa kế theo Bộ luật Dân sự Việt Nam?", o:["2 hình thức: Thừa kế theo di chúc và thừa kế theo pháp luật.","1 hình thức.","3 hình thức.","4 hình thức."], a:0, e:"Ưu tiên thừa kế theo di chúc hợp pháp trước." },
+    { id:186, c:5, q:"Người lập di chúc phải đáp ứng độ tuổi nào?", o:["Người thành niên minh mẫn, sáng suốt (người từ đủ 15 đến dưới 18 tuổi được lập nếu cha mẹ/người giám hộ đồng ý).","Mọi trẻ em đều lập được.","Chỉ người trên 60 tuổi.","Chỉ người đang hấp hối."], a:0, e:"Quy định tại Điều 625 BLDS 2015." },
+    { id:187, c:5, q:"Di chúc miệng được coi là hợp pháp khi:", o:["Tính mạng người để lại bị cái chết đe dọa không thể lập bằng văn bản, có ít nhất 2 người làm chứng và sau đó được ghi chép, công chứng trong thời hạn quy định.","Chỉ cần nói với 1 người.","Nói lúc đang khỏe mạnh bình thường.","Không cần người làm chứng."], a:0, e:"Sau 3 tháng nếu người đó còn sống, minh mẫn thì di chúc miệng mặc nhiên bị hủy bỏ." },
+    { id:188, c:5, q:"Những người nào sau đây được hưởng thừa kế KHÔNG phụ thuộc vào nội dung của di chúc?", o:["Con chưa thành niên, cha, mẹ, vợ, chồng; con thành niên mà không có khả năng lao động.","Anh, chị, em ruột.","Bạn bè thân thiết.","Hàng xóm."], a:0, e:"Mỗi người được hưởng ít nhất bằng 2/3 suất của một người thừa kế theo pháp luật." },
+    { id:189, c:5, q:"Hàng thừa kế thứ nhất theo pháp luật bao gồm:", o:["Vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết.","Ông bà nội, ngoại, anh chị em ruột.","Cụ nội, cụ ngoại, cô dì chú bác.","Tất cả họ hàng."], a:0, e:"Những người ở hàng thừa kế sau chỉ được hưởng nếu không còn ai ở hàng trước." },
+    { id:190, c:5, q:"Hàng thừa kế thứ hai bao gồm:", o:["Ông nội, bà nội, ông ngoại, bà ngoại, anh ruột, chị ruột, em ruột của người chết; cháu ruột gọi người chết là ông nội, bà nội, ông ngoại, bà ngoại.","Vợ, chồng, cha mẹ, con cái.","Cụ nội, cụ ngoại.","Cô, dì, chú, bác ruột."], a:0, e:"Quy định tại điểm b khoản 1 Điều 651 BLDS 2015." },
+    { id:191, c:5, q:"Thừa kế thế vị áp dụng trong trường hợp nào?", o:["Con của người để lại di sản chết trước hoặc cùng thời điểm với người để lại di sản thì cháu được hưởng phần di sản của cha/mẹ mình.","Vợ chồng ly hôn.","Bạn thân chết trước.","Anh em từ mặt nhau."], a:0, e:"Theo Điều 652 BLDS 2015." },
+    { id:192, c:5, q:"Người nào sau đây KHÔNG được quyền hưởng di sản thừa kế?", o:["Người bị kết án về hành vi cố ý xâm phạm tính mạng, sức khỏe hoặc ngược đãi nghiêm trọng người để lại di sản.","Người làm thuê cho gia đình.","Người đang đi nước ngoài.","Con nuôi hợp pháp."], a:0, e:"Trừ trường hợp người để lại di sản vẫn biết và cho hưởng theo di chúc." },
+    { id:193, c:5, q:"Thời hiệu để người thừa kế yêu cầu chia di sản đối với bất động sản là bao nhiêu năm?", o:["30 năm kể từ thời điểm mở thừa kế.","10 năm.","5 năm.","3 năm."], a:0, e:"Đối với động sản là 10 năm." },
+    { id:194, c:5, q:"Quyền nhân thân của cá nhân (họ tên, hình ảnh, danh dự, nhân phẩm) có đặc điểm gì?", o:["Gắn liền với mỗi cá nhân, không thể chuyển giao cho người khác (trừ trường hợp luật quy định).","Có thể mua bán tự do.","Có thể đem thế chấp ngân hàng.","Mất đi khi đủ 60 tuổi."], a:0, e:"Được pháp luật bảo vệ nghiêm ngặt." },
+    { id:195, c:5, q:"Người có quyền yêu cầu Tòa án tuyên bố một người mất tích khi người đó biệt tích liên tục bao lâu?", o:["2 năm liền trở lên (đã áp dụng đầy đủ biện pháp thông báo, tìm kiếm).","6 tháng.","1 năm.","5 năm."], a:0, e:"Theo Điều 68 BLDS 2015." },
+    { id:196, c:5, q:"Thời hạn chiếm hữu liên tục, công khai, ngay tình để được xác lập quyền sở hữu theo thời hiệu đối với bất động sản là:", o:["30 năm.","10 năm.","5 năm.","15 năm."], a:0, e:"Đối với động sản là 10 năm." },
+    { id:197, c:5, q:"Người nhặt được tài sản do người khác đánh rơi phải làm gì?", o:["Thông báo hoặc trả lại cho chủ sở hữu, hoặc giao nộp cho UBND/Công an cấp xã nơi gần nhất.","Tự do giữ làm của riêng.","Đem bán ngay lập tức.","Chia cho bạn bè."], a:0, e:"Theo Điều 230 BLDS 2015." },
+    { id:198, c:5, q:"Hợp đồng tặng cho tài sản có hiệu lực khi nào?", o:["Khi bên được tặng cho nhận tài sản (trừ tài sản phải đăng ký quyền sở hữu thì tính từ lúc đăng ký).","Khi bên tặng hứa miệng.","Khi mới nghĩ trong đầu.","Sau 1 năm kể từ khi nhận."], a:0, e:"Thuộc nhóm hợp đồng không có đền bù." },
+    { id:199, c:5, q:"Mức lãi suất vay tiền theo thỏa thuận trong Bộ luật Dân sự 2015 không được vượt quá bao nhiêu %/năm?", o:["20%/năm của khoản tiền vay (trừ trường hợp luật khác có liên quan quy định khác).","10%/năm.","50%/năm.","100%/năm."], a:0, e:"Quy định tại Khoản 1 Điều 468 BLDS 2015." },
+    { id:200, c:5, q:"Quyền tác giả đối với tác phẩm văn học, nghệ thuật thuộc loại quyền nào?", o:["Quyền sở hữu trí tuệ.","Quyền sử dụng đất.","Quyền thừa kế.","Quyền hành chính."], a:0, e:"Gồm quyền nhân thân và quyền tài sản." },
+
+    // ==================== CHƯƠNG 6 (40 CÂU) ====================
+    { id:201, c:6, q:"Bộ luật Lao động hiện hành của Việt Nam là Bộ luật năm nào?", o:["Bộ luật Lao động năm 2019.","Bộ luật Lao động năm 2012.","Bộ luật Lao động năm 1994.","Bộ luật Lao động năm 2006."], a:0, e:"Có hiệu lực thi hành từ ngày 01/01/2021." },
+    { id:202, c:6, q:"Độ tuổi lao động tối thiểu của người lao động theo Bộ luật Lao động 2019 là:", o:["Đủ 15 tuổi (trừ một số trường hợp đặc biệt cho người chưa đủ 15 tuổi).","Đủ 18 tuổi.","Đủ 16 tuổi.","Đủ 14 tuổi."], a:0, e:"Quy định tại Điều 3 Bộ luật Lao động 2019." },
+    { id:203, c:6, q:"Nguyên tắc cơ bản của pháp luật lao động là:", o:["Bảo vệ quyền và lợi ích hợp pháp của người lao động, đồng thời bảo vệ quyền của người sử dụng lao động.","Chỉ bảo vệ doanh nghiệp.","Cho phép lao động cưỡng bức.","Phân biệt đối xử theo giới tính."], a:0, e:"Xây dựng quan hệ lao động hài hòa, ổn định và tiến bộ." },
+    { id:204, c:6, q:"Hợp đồng lao động là:", o:["Sự thỏa thuận giữa người lao động và người sử dụng lao động về việc làm có trả công, tiền lương, điều kiện lao động, quyền và nghĩa vụ mỗi bên.","Văn bản đơn phương của công ty.","Giấy giới thiệu việc làm.","Biên bản phạt vi phạm."], a:0, e:"Phải có sự tự nguyện, bình đẳng, thiện chí, hợp tác và trung thực." },
+    { id:205, c:6, q:"Bộ luật Lao động 2019 quy định có mấy loại hợp đồng lao động?", o:["2 loại: Không xác định thời hạn và Xác định thời hạn (không quá 36 tháng).","3 loại (thêm hợp đồng mùa vụ).","1 loại duy nhất.","4 loại."], a:0, e:"BLLĐ 2019 đã bãi bỏ loại hợp đồng lao động theo mùa vụ." },
+    { id:206, c:6, q:"Hợp đồng lao động xác định thời hạn được ký tối đa bao nhiêu lần liên tiếp?", o:["2 lần (sau đó nếu người lao động vẫn làm việc thì phải ký HĐLĐ không xác định thời hạn).","1 lần.","3 lần.","Không giới hạn."], a:0, e:"Trừ một số trường hợp đặc biệt như lao động nước ngoài, người cao tuổi..." },
+    { id:207, c:6, q:"Hình thức của hợp đồng lao động đối với công việc có thời hạn từ đủ 1 tháng trở lên bắt buộc phải lập bằng:", o:["Văn bản (bản giấy hoặc thông điệp dữ liệu điện tử).","Lời nói.","Ánh mắt.","Tin nhắn miệng."], a:0, e:"Công việc dưới 1 tháng có thể giao kết bằng lời nói." },
+    { id:208, c:6, q:"Thời gian thử việc tối đa đối với công việc đòi hỏi trình độ chuyên môn kỹ thuật từ cao đẳng trở lên là:", o:["60 ngày.","30 ngày.","90 ngày.","180 ngày."], a:0, e:"Đối với người quản lý doanh nghiệp tối đa 180 ngày; trung cấp tối đa 30 ngày." },
+    { id:209, c:6, q:"Tiền lương của người lao động trong thời gian thử việc ít nhất phải bằng bao nhiêu % mức lương của công việc đó?", o:["85%.","50%.","70%.","100%."], a:0, e:"Quy định tại Điều 26 Bộ luật Lao động 2019." },
+    { id:210, c:6, q:"Trong thời gian thử việc, mỗi bên có quyền hủy bỏ hợp đồng thử việc khi nào?", o:["Bất cứ lúc nào mà không cần báo trước và không phải bồi thường.","Phải báo trước 30 ngày.","Phải bồi thường 1 tháng lương.","Không được hủy bỏ."], a:0, e:"Nếu việc làm thử không đạt yêu cầu đã thỏa thuận." },
+    { id:211, c:6, q:"Người lao động làm việc theo HĐLĐ không xác định thời hạn có quyền đơn phương chấm dứt hợp đồng nhưng phải báo trước ít nhất:", o:["45 ngày.","30 ngày.","15 ngày.","3 ngày."], a:0, e:"HĐLĐ xác định thời hạn từ 12-36 tháng báo trước ít nhất 30 ngày." },
+    { id:212, c:6, q:"Trường hợp nào người lao động có quyền đơn phương chấm dứt HĐLĐ mà KHÔNG cần báo trước?", o:["Không được bố trí đúng công việc; không được trả đủ lương; bị ngược đãi, đánh đập, quấy rối tình dục...","Tìm được việc mới lương cao hơn.","Muốn đi du lịch.","Không thích sếp."], a:0, e:"Quy định tại Khoản 2 Điều 35 Bộ luật Lao động 2019." },
+    { id:213, c:6, q:"Hành vi nào sau đây bị NGHIÊM CẤM khi giao kết hợp đồng lao động?", o:["Giữ bản chính giấy tờ tùy thân, văn bằng, chứng chỉ của người lao động.","Ký bằng văn bản.","Thỏa thuận mức lương.","Đóng bảo hiểm xã hội."], a:0, e:"Ngoài ra cấm yêu cầu đặt cọc tiền hoặc tài sản." },
+    { id:214, c:6, q:"Thời giờ làm việc bình thường của người lao động không quá:", o:["8 giờ/ngày và 48 giờ/tuần.","10 giờ/ngày và 60 giờ/tuần.","6 giờ/ngày và 36 giờ/tuần.","12 giờ/ngày và 72 giờ/tuần."], a:0, e:"Nhà nước khuyến khích doanh nghiệp thực hiện tuần làm việc 40 giờ." },
+    { id:215, c:6, q:"Giờ làm việc ban đêm theo Bộ luật Lao động được tính từ:", o:["22 giờ đến 6 giờ sáng ngày hôm sau.","20 giờ đến 4 giờ sáng.","23 giờ đến 7 giờ sáng.","19 giờ đến 5 giờ sáng."], a:0, e:"Làm việc ban đêm được trả thêm ít nhất bằng 30% tiền lương." },
+    { id:216, c:6, q:"Tiền lương làm thêm giờ vào NGÀY THƯỜNG được trả ít nhất bằng bao nhiêu % đơn giá tiền lương?", o:["150%.","100%.","200%.","300%."], a:0, e:"Ngày nghỉ hàng tuần ít nhất 200%; ngày lễ, tết ít nhất 300%." },
+    { id:217, c:6, q:"Tiền lương làm thêm giờ vào NGÀY LỄ, TẾT, ngày nghỉ có hưởng lương ít nhất bằng bao nhiêu %?", o:["300% (chưa kể tiền lương ngày lễ).","150%.","200%.","250%."], a:0, e:"Theo Điều 98 Bộ luật Lao động 2019." },
+    { id:218, c:6, q:"Mỗi tuần, người lao động được nghỉ ít nhất bao nhiêu giờ liên tục?", o:["24 giờ liên tục.","12 giờ liên tục.","48 giờ liên tục.","36 giờ liên tục."], a:0, e:"Thường là ngày Chủ nhật hoặc ngày khác do hai bên thỏa thuận." },
+    { id:219, c:6, q:"Người lao động làm việc đủ 12 tháng trong điều kiện bình thường được nghỉ hằng năm hưởng nguyên lương bao nhiêu ngày?", o:["12 ngày làm việc.","10 ngày.","14 ngày.","16 ngày."], a:0, e:"Làm việc nặng nhọc, độc hại được nghỉ 14-16 ngày." },
+    { id:220, c:6, q:"Cứ đủ mấy năm làm việc cho một người sử dụng lao động thì số ngày nghỉ hằng năm của người lao động được tăng thêm 1 ngày?", o:["5 năm.","3 năm.","2 năm.","10 năm."], a:0, e:"Theo Điều 114 Bộ luật Lao động 2019." },
+    { id:221, c:6, q:"Người lao động được nghỉ việc riêng mà vẫn hưởng nguyên lương trong trường hợp kết hôn bao nhiêu ngày?", o:["3 ngày.","1 ngày.","2 ngày.","5 ngày."], a:0, e:"Con kết hôn nghỉ 1 ngày; cha mẹ/vợ/chồng/con chết nghỉ 3 ngày." },
+    { id:222, c:6, q:"Tổng số ngày nghỉ Lễ, Tết hưởng nguyên lương trong năm theo BLLĐ 2019 là bao nhiêu ngày?", o:["11 ngày.","10 ngày.","12 ngày.","9 ngày."], a:0, e:"Bao gồm Tết Dương lịch (1), Tết Âm lịch (5), Giỗ Tổ (1), 30/4 (1), 1/5 (1), Quốc khánh (2)." },
+    { id:223, c:6, q:"Lao động nữ khi sinh con được nghỉ thai sản bao nhiêu tháng?", o:["6 tháng.","4 tháng.","5 tháng.","7 tháng."], a:0, e:"Trường hợp sinh đôi trở lên, tính từ con thứ hai trở đi cứ mỗi con được nghỉ thêm 1 tháng." },
+    { id:224, c:6, q:"Tiền lương tối thiểu vùng do cơ quan nào quy định và công bố?", o:["Chính phủ (dựa trên khuyến nghị của Hội đồng tiền lương quốc gia).","Chủ tịch công đoàn công ty.","Người sử dụng lao động tự quyết.","UBND cấp xã."], a:0, e:"Là mức lương thấp nhất trả cho người làm công việc giản đơn nhất." },
+    { id:225, c:6, q:"Người sử dụng lao động có được dùng tiền để trả lương thay bằng hàng hóa (rượu, bia, thực phẩm...) không?", o:["Không (trừ trường hợp trả bằng tiền mặt hoặc chuyển khoản qua ngân hàng).","Có, tùy ý công ty.","Có nếu hết tiền mặt.","Chỉ khi nghỉ lễ."], a:0, e:"Đảm bảo quyền tự do sử dụng thu nhập của người lao động." },
+    { id:226, c:6, q:"Theo Bộ luật Lao động 2019, có mấy hình thức xử lý kỷ luật lao động?", o:["4 hình thức: Khiển trách; Kéo dài thời hạn nâng lương không quá 6 tháng; Cách chức; Sa thải.","2 hình thức.","3 hình thức.","5 hình thức."], a:0, e:"Cấm phạt tiền, cắt lương thay cho xử lý kỷ luật lao động." },
+    { id:227, c:6, q:"Hình thức xử lý kỷ luật lao động nào là nghiêm khắc nhất?", o:["Sa thải.","Khiển trách.","Cách chức.","Kéo dài thời hạn nâng lương."], a:0, e:"Chỉ áp dụng trong các trường hợp đặc biệt theo Điều 125 BLLĐ 2019." },
+    { id:228, c:6, q:"Người lao động tự ý bỏ việc bao nhiêu ngày cộng dồn trong thời hạn 30 ngày mà không có lý do chính đáng sẽ bị áp dụng hình thức sa thải?", o:["5 ngày làm việc.","3 ngày.","7 ngày.","10 ngày."], a:0, e:"Hoặc 20 ngày cộng dồn trong thời hạn 365 ngày." },
+    { id:229, c:6, q:"Trường hợp nào người sử dụng lao động KHÔNG được xử lý kỷ luật lao động?", o:["Người lao động đang nghỉ ốm đau, điều dưỡng; đang mang thai; nghỉ thai sản; nuôi con dưới 12 tháng tuổi.","Đang đi làm bình thường.","Vừa hết giờ làm.","Đang nghỉ trưa."], a:0, e:"Quy định nhân văn nhằm bảo vệ người lao động." },
+    { id:230, c:6, q:"Tranh chấp lao động được phân loại thành:", o:["Tranh chấp lao động cá nhân và tranh chấp lao động tập thể.","Tranh chấp dân sự và hình sự.","Tranh chấp ngắn hạn và dài hạn.","Tranh chấp trong nước và quốc tế."], a:0, e:"Tranh chấp tập thể gồm tranh chấp về quyền và tranh chấp về lợi ích." },
+    { id:231, c:6, q:"Tổ chức nào đại diện và bảo vệ quyền, lợi ích hợp pháp cho người lao động tại doanh nghiệp?", o:["Công đoàn (hoặc tổ chức đại diện người lao động tại cơ sở).","Hội đồng quản trị.","Phòng kế toán.","Ban giám đốc."], a:0, e:"Là cầu nối xây dựng quan hệ lao động hài hòa." },
+    { id:232, c:6, q:"Đình công là sự ngừng việc tạm thời, tự nguyện và có tổ chức của người lao động nhằm:", o:["Đạt được yêu cầu trong quá trình giải quyết tranh chấp lao động tập thể về lợi ích.","Chống phá nhà nước.","Phá hoại máy móc công ty.","Nghỉ ngơi cá nhân."], a:0, e:"Phải do tổ chức đại diện người lao động tổ chức và lãnh đạo đúng trình tự luật định." },
+    { id:233, c:6, q:"Cơ quan nào có thẩm quyền giải quyết tranh chấp lao động cá nhân đầu tiên (bắt buộc trừ một số trường hợp)?", o:["Hòa giải viên lao động.","Tòa án nhân dân tối cao.","Công an.","Viện kiểm sát."], a:0, e:"Thủ tục hòa giải giúp giải quyết nhanh chóng và giữ hòa khí." },
+    { id:234, c:6, q:"Theo lộ trình của Bộ luật Lao động 2019, tuổi nghỉ hưu trong điều kiện bình thường tăng dần lên mức nào?", o:["Nam đủ 62 tuổi (vào năm 2028) và nữ đủ 60 tuổi (vào năm 2035).","Nam 60, nữ 55.","Nam 65, nữ 60.","Nam 60, nữ 60."], a:0, e:"Mỗi năm tăng thêm 3 tháng với nam và 4 tháng với nữ." },
+    { id:235, c:6, q:"Bảo hiểm xã hội bắt buộc áp dụng đối với:", o:["Người lao động và người sử dụng lao động có HĐLĐ từ đủ 1 tháng trở lên.","Chỉ người giàu.","Chỉ lao động nước ngoài.","Chỉ công chức nhà nước."], a:0, e:"Bảo đảm an sinh xã hội khi ốm đau, thai sản, tai nạn lao động, hưu trí, tử tuất." },
+    { id:236, c:6, q:"Người lao động bị mất việc làm do cơ cấu lại công nghệ hoặc lý do kinh tế (đã làm từ đủ 12 tháng trở lên) được hưởng trợ cấp gì?", o:["Trợ cấp mất việc làm (mỗi năm làm việc 1 tháng lương, ít nhất bằng 2 tháng lương).","Không được hưởng gì.","Chỉ được thưởng tết.","Bị phạt tiền."], a:0, e:"Theo Điều 47 Bộ luật Lao động 2019." },
+    { id:237, c:6, q:"Thỏa ước lao động tập thể là văn bản thỏa thuận giữa:", o:["Tập thể người lao động (thông qua đại diện) và người sử dụng lao động về điều kiện lao động.","Hai doanh nghiệp cạnh tranh.","Nhân viên và khách hàng.","Công an và doanh nghiệp."], a:0, e:"Khuyến khích có lợi hơn cho người lao động so với quy định của pháp luật." },
+    { id:238, c:6, q:"Trường hợp có sự xung đột giữa nội quy công ty và quy định của Bộ luật Lao động thì:", o:["Áp dụng quy định của Bộ luật Lao động (nếu nội quy gây bất lợi cho người lao động).","Áp dụng nội quy công ty.","Không áp dụng cái nào.","Hủy bỏ hợp đồng."], a:0, e:"Bảo vệ chuẩn mực tối thiểu theo pháp luật." },
+    { id:239, c:6, q:"Tai nạn lao động là tai nạn xảy ra đối với người lao động:", o:["Trong quá trình lao động, gắn liền với việc thực hiện công việc, nhiệm vụ lao động (hoặc trên tuyến đường đi/về hợp lý).","Khi đi du lịch cá nhân cuối tuần.","Khi ở nhà nấu cơm.","Khi đi chơi thể thao tự do."], a:0, e:"Người sử dụng lao động có trách nhiệm bồi thường/trợ cấp theo luật." },
+    { id:240, c:6, q:"Ý nghĩa quan trọng nhất của việc học tập pháp luật lao động đối với sinh viên sắp ra trường là:", o:["Biết bảo vệ quyền lợi hợp pháp của mình khi đi làm và thực hiện đúng nghĩa vụ lao động.","Chỉ để thi qua môn.","Không cần thiết khi làm công ty nước ngoài.","Chỉ dành cho bộ phận nhân sự."], a:0, e:"Hành trang thiết yếu cho mọi công dân khi tham gia thị trường lao động." }
+];
+
+// ============================================================
+// STATE & LOGIC
+// ============================================================
+let state = {
+    selectedChapters: [1, 2, 3, 4, 5, 6],
+    questionCount: 40, // 0 = Tất cả
+    mode: 'study', // 'study' | 'exam'
+    quizQuestions: [],
+    currentIndex: 0,
+    answers: {}, // { index: optionIndex }
+    submitted: false,
+    timerInterval: null,
+    secondsLeft: 0,
+    elapsedSeconds: 0,
+    totalExamSeconds: 0
+};
+
+function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+}
+
+function formatTime(sec) {
+    const m = Math.floor(sec / 60).toString().padStart(2, '0');
+    const s = (sec % 60).toString().padStart(2, '0');
+    return `${m}:${s}`;
+}
+
+function initHome() {
+    document.getElementById('totalQuestionsStat').textContent = QUESTIONS.length;
+    renderChapterGrid();
+    setQuestionCount(state.questionCount);
+    setMode(state.mode);
+    lucide.createIcons();
+}
+
+function renderChapterGrid() {
+    const grid = document.getElementById('chapterGrid');
+    grid.innerHTML = CHAPTERS.map(ch => {
+        const cnt = QUESTIONS.filter(q => q.c === ch.id).length;
+        const active = state.selectedChapters.includes(ch.id);
+        return `
+        <button type="button" onclick="toggleChapter(${ch.id})"
+            class="text-left p-4 rounded-xl border-2 transition flex flex-col justify-between h-full ${active ? 'border-[#1e40af] bg-blue-50/70 shadow-sm' : 'border-slate-200 bg-white hover:border-blue-300'}">
+            <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold ${active ? 'bg-[#1e40af] text-white' : 'bg-slate-100 text-slate-600'}">${ch.title}</span>
+                <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-semibold ${active ? 'text-[#1e40af]' : 'text-slate-500'}">${cnt} câu hỏi</span>
+                    <i data-lucide="${active ? 'check-square' : 'square'}" class="w-4 h-4 ${active ? 'text-[#1e40af]' : 'text-slate-300'}"></i>
+                </div>
+            </div>
+            <p class="text-sm font-bold text-slate-800 leading-snug">${ch.name}</p>
+        </button>`;
+    }).join('');
+
+    const available = QUESTIONS.filter(q => state.selectedChapters.includes(q.c)).length;
+    const summary = document.getElementById('selectionSummary');
+    if (state.selectedChapters.length === 0) {
+        summary.innerHTML = `<span class="text-rose-600 font-semibold">Vui lòng chọn ít nhất 1 chương!</span>`;
+    } else {
+        summary.innerHTML = `Đang chọn <strong>${state.selectedChapters.length}</strong> chương (<strong>${available}</strong> câu hỏi có sẵn)`;
+    }
+    lucide.createIcons();
+}
+
+function toggleChapter(id) {
+    if (state.selectedChapters.includes(id)) {
+        state.selectedChapters = state.selectedChapters.filter(c => c !== id);
+    } else {
+        state.selectedChapters.push(id);
+        state.selectedChapters.sort((a, b) => a - b);
+    }
+    renderChapterGrid();
+}
+
+function selectAllChapters(flag) {
+    state.selectedChapters = flag ? CHAPTERS.map(c => c.id) : [];
+    renderChapterGrid();
+}
+
+function setQuestionCount(count) {
+    state.questionCount = count;
+    document.querySelectorAll('.count-btn').forEach(btn => {
+        const val = parseInt(btn.dataset.count, 10);
+        if (val === count) {
+            btn.className = "count-btn py-2.5 px-3 rounded-xl border-2 text-sm font-bold transition border-[#1e40af] bg-blue-50 text-[#1e40af]";
+        } else {
+            btn.className = "count-btn py-2.5 px-3 rounded-xl border-2 text-sm font-bold transition border-slate-200 bg-white text-slate-600 hover:border-blue-300";
+        }
+    });
+}
+
+function setMode(mode) {
+    state.mode = mode;
+    const studyCard = document.getElementById('modeStudyCard');
+    const examCard = document.getElementById('modeExamCard');
+    if (mode === 'study') {
+        studyCard.className = "flex items-start gap-3 p-3 rounded-xl border-2 cursor-pointer transition border-[#1e40af] bg-blue-50/60";
+        examCard.className = "flex items-start gap-3 p-3 rounded-xl border-2 cursor-pointer transition border-slate-200 bg-white hover:border-blue-300";
+    } else {
+        examCard.className = "flex items-start gap-3 p-3 rounded-xl border-2 cursor-pointer transition border-[#1e40af] bg-blue-50/60";
+        studyCard.className = "flex items-start gap-3 p-3 rounded-xl border-2 cursor-pointer transition border-slate-200 bg-white hover:border-blue-300";
+    }
+}
+
+function buildQuizFromPool(pool) {
+    const shufQ = document.getElementById('shuffleQuestionsToggle').checked;
+    const shufO = document.getElementById('shuffleOptionsToggle').checked;
+
+    let selected = shufQ ? shuffle(pool) : [...pool];
+    if (state.questionCount > 0 && selected.length > state.questionCount) {
+        selected = selected.slice(0, state.questionCount);
+    }
+
+    return selected.map((q, idx) => {
+        let opts = q.o.map((text, i) => ({ text, correct: i === q.a }));
+        if (shufO) opts = shuffle(opts);
+        const newAns = opts.findIndex(o => o.correct);
+        return {
+            idx,
+            id: q.id,
+            c: q.c,
+            q: q.q,
+            o: opts.map(x => x.text),
+            a: newAns,
+            e: q.e
+        };
+    });
+}
+
+function startQuiz(customPool = null) {
+    let pool = customPool;
+    if (!pool) {
+        if (state.selectedChapters.length === 0) {
+            showModal("Chưa chọn chương", "Vui lòng chọn ít nhất 1 chương trước khi bắt đầu làm bài.", false);
+            return;
+        }
+        pool = QUESTIONS.filter(q => state.selectedChapters.includes(q.c));
+    }
+
+    state.quizQuestions = buildQuizFromPool(pool);
+    state.currentIndex = 0;
+    state.answers = {};
+    state.submitted = false;
+    state.elapsedSeconds = 0;
+
+    // Timer
+    stopTimer();
+    state.totalExamSeconds = state.quizQuestions.length * 45; // 45s mỗi câu
+    state.secondsLeft = state.totalExamSeconds;
+
+    document.getElementById('homeView').classList.add('hidden');
+    document.getElementById('quizView').classList.remove('hidden');
+    document.getElementById('headerHomeBtn').classList.remove('hidden');
+    document.getElementById('headerHomeBtn').classList.add('inline-flex');
+    document.getElementById('resultCard').classList.add('hidden');
+    document.getElementById('singleQuestionBox').classList.remove('hidden');
+    document.getElementById('reviewAllContainer').classList.add('hidden');
+
+    const titleEl = document.getElementById('quizTitle');
+    const srcEl = document.getElementById('quizSourceBadge');
+    if (customPool) {
+        titleEl.textContent = `Ôn lại ${state.quizQuestions.length} câu trả lời sai`;
+        srcEl.textContent = "Luyện tập câu sai";
+    } else {
+        const chNames = state.selectedChapters.length === 6
+            ? "Toàn bộ 6 chương"
+            : state.selectedChapters.map(id => `Ch.${id}`).join(', ');
+        titleEl.textContent = `Đề ${state.quizQuestions.length} câu — ${chNames}`;
+        srcEl.textContent = state.selectedChapters.length === 1 ? `Chương ${state.selectedChapters[0]}` : "Tổng hợp";
+    }
+
+    if (state.mode === 'exam') startTimer();
+    else document.getElementById('headerTimer').classList.add('hidden');
+
+    renderQuizUI();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startTimer() {
+    const timerEl = document.getElementById('headerTimer');
+    const textEl = document.getElementById('timerText');
+    timerEl.classList.remove('hidden');
+    timerEl.classList.add('inline-flex');
+    textEl.textContent = formatTime(state.secondsLeft);
+
+    state.timerInterval = setInterval(() => {
+        if (state.submitted) { stopTimer(); return; }
+        state.secondsLeft--;
+        state.elapsedSeconds++;
+        textEl.textContent = formatTime(Math.max(0, state.secondsLeft));
+        if (state.secondsLeft <= 0) {
+            stopTimer();
+            submitQuiz();
+        }
+    }, 1000);
+}
+
+function stopTimer() {
+    if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+    }
+}
+
+function switchModeLive(newMode) {
+    if (state.submitted) return;
+    state.mode = newMode;
+    if (newMode === 'exam' && !state.timerInterval) {
+        startTimer();
+    } else if (newMode === 'study') {
+        stopTimer();
+        document.getElementById('headerTimer').classList.add('hidden');
+    }
+    renderQuizUI();
+}
+
+function renderQuizUI() {
+    // Badge chế độ
+    const badge = document.getElementById('quizModeBadge');
+    const btnS = document.getElementById('switchStudyBtn');
+    const btnE = document.getElementById('switchExamBtn');
+    if (state.mode === 'study') {
+        badge.textContent = "Chế độ Học tập";
+        btnS.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-[#1e40af] shadow-sm";
+        btnE.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600";
+    } else {
+        badge.textContent = "Chế độ Thi thử";
+        btnE.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-[#1e40af] shadow-sm";
+        btnS.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600";
+    }
+
+    // Nút nộp bài
+    const hideSubmit = state.submitted;
+    document.getElementById('submitExamBtnSide').classList.toggle('hidden', hideSubmit);
+    document.getElementById('submitExamBtnMobile').classList.toggle('hidden', hideSubmit);
+    document.getElementById('submitExamBtnMain').classList.toggle('hidden', hideSubmit || state.mode !== 'exam');
+
+    renderCurrentQuestion();
+    renderNavGrids();
+    updateProgress();
+    lucide.createIcons();
+}
+
+function renderCurrentQuestion() {
+    if (state.submitted) return;
+    const q = state.quizQuestions[state.currentIndex];
+    const letters = ['A', 'B', 'C', 'D'];
+    const userAns = state.answers[state.currentIndex];
+    const answered = userAns !== undefined;
+    const showAns = (state.mode === 'study' && answered);
+
+    document.getElementById('sqNumberBadge').textContent = `Câu ${state.currentIndex + 1} / ${state.quizQuestions.length}`;
+    document.getElementById('sqChapterBadge').textContent = `Chương ${q.c}`;
+    document.getElementById('sqText').textContent = q.q;
+
+    const optsHtml = q.o.map((optText, i) => {
+        let cls = "border-slate-200 bg-white hover:border-[#1e40af] hover:bg-blue-50/40 text-slate-800";
+        let badgeCls = "bg-slate-100 text-slate-600 border-slate-200";
+        let icon = "";
+
+        if (showAns) {
+            if (i === q.a) {
+                cls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
+                badgeCls = "bg-emerald-600 text-white border-emerald-600";
+                icon = `<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i>`;
+            } else if (userAns === i) {
+                cls = "border-rose-500 bg-rose-50 text-rose-900";
+                badgeCls = "bg-rose-600 text-white border-rose-600";
+                icon = `<i data-lucide="x-circle" class="w-5 h-5 text-rose-600 shrink-0"></i>`;
+            } else {
+                cls = "border-slate-100 bg-slate-50 text-slate-400";
+                badgeCls = "bg-slate-100 text-slate-400 border-slate-200";
+            }
+        } else if (userAns === i) {
+            cls = "border-[#1e40af] bg-blue-50 text-blue-900 font-semibold ring-1 ring-[#1e40af]";
+            badgeCls = "bg-[#1e40af] text-white border-[#1e40af]";
+        }
+
+        const disabled = (state.mode === 'study' && answered) ? 'disabled' : '';
+        return `
+        <button type="button" ${disabled} onclick="chooseAnswer(${i})"
+            class="w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-start gap-3 ${cls}">
+            <span class="w-7 h-7 rounded-lg border text-xs font-bold flex items-center justify-center shrink-0 ${badgeCls}">${letters[i]}</span>
+            <span class="flex-1 text-sm sm:text-[15px] leading-relaxed pt-0.5">${optText}</span>
+            ${icon}
+        </button>`;
+    }).join('');
+    document.getElementById('sqOptions').innerHTML = optsHtml;
+
+    const expBox = document.getElementById('sqExplanation');
+    if (showAns) {
+        expBox.classList.remove('hidden');
+        document.getElementById('sqExplanationText').textContent = q.e;
+    } else {
+        expBox.classList.add('hidden');
+    }
+
+    document.getElementById('prevBtn').disabled = state.currentIndex === 0;
+    document.getElementById('nextBtn').disabled = state.currentIndex === state.quizQuestions.length - 1;
+}
+
+function chooseAnswer(optIdx) {
+    if (state.submitted) return;
+    if (state.mode === 'study' && state.answers[state.currentIndex] !== undefined) return;
+    state.answers[state.currentIndex] = optIdx;
+    renderCurrentQuestion();
+    renderNavGrids();
+    updateProgress();
+    lucide.createIcons();
+}
+
+function navigateQuestion(delta) {
+    const next = state.currentIndex + delta;
+    if (next >= 0 && next < state.quizQuestions.length) {
+        state.currentIndex = next;
+        renderCurrentQuestion();
+        renderNavGrids();
+        lucide.createIcons();
+    }
+}
+
+function jumpToQuestion(idx) {
+    state.currentIndex = idx;
+    if (state.submitted) {
+        const el = document.getElementById(`rev-${idx}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+        renderCurrentQuestion();
+        renderNavGrids();
+        lucide.createIcons();
+    }
+    closeNavDrawer();
+}
+
+function renderNavGrids() {
+    const html = state.quizQuestions.map((q, idx) => {
+        const ans = state.answers[idx];
+        const hasAns = ans !== undefined;
+        const showRes = (state.mode === 'study' && hasAns) || state.submitted;
+        let cls = "bg-slate-100 text-slate-600 border-slate-200 hover:border-blue-400";
+
+        if (showRes) {
+            if (!hasAns) cls = "bg-slate-200 text-slate-500 border-slate-300";
+            else if (ans === q.a) cls = "bg-emerald-500 text-white border-emerald-600";
+            else cls = "bg-rose-500 text-white border-rose-600";
+        } else if (hasAns) {
+            cls = "bg-[#1e40af] text-white border-blue-800";
+        }
+
+        const ring = (!state.submitted && idx === state.currentIndex) ? "ring-2 ring-amber-400 ring-offset-1" : "";
+        return `<button onclick="jumpToQuestion(${idx})" class="h-9 rounded-lg border text-xs font-bold transition flex items-center justify-center ${cls} ${ring}">${idx + 1}</button>`;
+    }).join('');
+
+    document.getElementById('navGridDesktop').innerHTML = html;
+    document.getElementById('navGridMobile').innerHTML = html;
+}
+
+function updateProgress() {
+    const total = state.quizQuestions.length;
+    const done = Object.keys(state.answers).length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    document.getElementById('progressText').textContent = `Đã làm: ${done} / ${total} câu`;
+    document.getElementById('progressPct').textContent = `${pct}%`;
+    document.getElementById('progressBar').style.width = `${pct}%`;
+    document.getElementById('navCountDesktop').textContent = `${done}/${total}`;
+}
+
+function confirmSubmit() {
+    const total = state.quizQuestions.length;
+    const done = Object.keys(state.answers).length;
+    const left = total - done;
+    const desc = left > 0
+        ? `Bạn còn ${left} câu chưa chọn đáp án. Bạn có chắc muốn nộp bài ngay bây giờ?`
+        : `Bạn đã trả lời đầy đủ ${total}/${total} câu hỏi. Xác nhận nộp bài và chấm điểm?`;
+    showModal("Xác nhận nộp bài", desc, true, submitQuiz);
+}
+
+function submitQuiz() {
+    closeModal();
+    stopTimer();
+    state.submitted = true;
+
+    let correct = 0, wrong = 0, skip = 0;
+    state.quizQuestions.forEach((q, idx) => {
+        const a = state.answers[idx];
+        if (a === undefined) skip++;
+        else if (a === q.a) correct++;
+        else wrong++;
+    });
+
+    const total = state.quizQuestions.length;
+    const score = total ? ((correct / total) * 10).toFixed(1) : "0.0";
+
+    document.getElementById('scoreDisplay').textContent = score;
+    document.getElementById('resCorrect').textContent = correct;
+    document.getElementById('resWrong').textContent = wrong;
+    document.getElementById('resSkip').textContent = skip;
+    document.getElementById('resultTimeText').textContent = state.mode === 'exam'
+        ? `Thời gian làm bài: ${formatTime(state.elapsedSeconds)}`
+        : `Chế độ Học tập • Hoàn thành ${total} câu`;
+
+    let heading = "Cố gắng ôn tập thêm nhé!";
+    if (score >= 9) heading = "Xuất sắc! Bạn nắm rất chắc kiến thức!";
+    else if (score >= 8) heading = "Giỏi! Kết quả rất ấn tượng!";
+    else if (score >= 6.5) heading = "Khá tốt! Xem lại các câu sai bên dưới.";
+    else if (score >= 5) heading = "Đạt yêu cầu! Nên luyện thêm nhé.";
+    document.getElementById('resultHeading').textContent = heading;
+
+    const retryBtn = document.getElementById('retryWrongBtn');
+    retryBtn.classList.toggle('hidden', wrong + skip === 0);
+
+    document.getElementById('resultCard').classList.remove('hidden');
+    document.getElementById('singleQuestionBox').classList.add('hidden');
+    document.getElementById('headerTimer').classList.add('hidden');
+    renderReviewAll();
+    renderQuizUI();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderReviewAll() {
+    const letters = ['A', 'B', 'C', 'D'];
+    const box = document.getElementById('reviewAllContainer');
+    box.classList.remove('hidden');
+    box.innerHTML = state.quizQuestions.map((q, idx) => {
+        const userAns = state.answers[idx];
+        const opts = q.o.map((t, i) => {
+            let cls = "border-slate-100 bg-slate-50 text-slate-500";
+            let bCls = "bg-slate-200 text-slate-600";
+            if (i === q.a) {
+                cls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
+                bCls = "bg-emerald-600 text-white";
+            } else if (userAns === i) {
+                cls = "border-rose-500 bg-rose-50 text-rose-900";
+                bCls = "bg-rose-600 text-white";
+            }
+            return `<div class="p-3 rounded-xl border ${cls} flex items-start gap-2.5 text-sm">
+                <span class="w-6 h-6 rounded-md text-xs font-bold flex items-center justify-center shrink-0 ${bCls}">${letters[i]}</span>
+                <span class="flex-1 pt-0.5">${t}</span>
+            </div>`;
+        }).join('');
+        return `
+        <article id="rev-${idx}" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 scroll-mt-24">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-blue-50 text-[#1e40af]">Câu ${idx + 1}</span>
+                <span class="text-xs font-semibold text-slate-400">Chương ${q.c}</span>
+            </div>
+            <h4 class="font-bold text-slate-900 mb-3">${q.q}</h4>
+            <div class="space-y-2">${opts}</div>
+            <div class="mt-3 p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs sm:text-sm text-slate-700">
+                <strong class="text-[#1e40af]">Giải thích:</strong> ${q.e}
+            </div>
+        </article>`;
+    }).join('');
+}
+
+function retryWrongQuestions() {
+    const wrongIds = state.quizQuestions
+        .filter((q, idx) => state.answers[idx] !== q.a)
+        .map(q => q.id);
+    const pool = QUESTIONS.filter(q => wrongIds.includes(q.id));
+    if (pool.length > 0) startQuiz(pool);
+}
+
+function goHome() {
+    stopTimer();
+    document.getElementById('quizView').classList.add('hidden');
+    document.getElementById('homeView').classList.remove('hidden');
+    document.getElementById('headerHomeBtn').classList.add('hidden');
+    document.getElementById('headerTimer').classList.add('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openNavDrawer() { document.getElementById('mobileDrawer').classList.remove('hidden'); }
+function closeNavDrawer() { document.getElementById('mobileDrawer').classList.add('hidden'); }
+
+function showModal(title, desc, showOk, onOk) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalDesc').textContent = desc;
+    const okBtn = document.getElementById('modalOk');
+    okBtn.classList.toggle('hidden', !showOk);
+    okBtn.onclick = onOk || closeModal;
+    document.getElementById('modalOverlay').classList.remove('hidden');
+}
+function closeModal() { document.getElementById('modalOverlay').classList.add('hidden'); }
+
+window.addEventListener('DOMContentLoaded', initHome);
+</script>
+</body>
+</html>
