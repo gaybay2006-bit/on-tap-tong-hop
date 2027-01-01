@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luyện Thi Cuối Kì - Mật Mã Ứng Dụng (85 câu)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- MathJax for crisp LaTeX formulas -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Lined paper effect for essay textarea */
+        .lined-paper {
+            background-image: linear-gradient(transparent, transparent 31px, #e2e8f0 31px, #e2e8f0 32px);
+            background-size: 100% 32px;
+            line-height: 32px;
+            padding-top: 8px;
+            padding-bottom: 8px;
+            background-attachment: local;
+        }
+        .lined-paper:focus {
+            background-image: linear-gradient(transparent, transparent 31px, #cbd5e1 31px, #cbd5e1 32px);
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-slate-900 leading-tight">Mật Mã Ứng Dụng</h1>
+                    <p class="text-xs text-slate-500">Thi viết 60 phút • Không dùng tài liệu • Ngân hàng 85 câu (Phần 1 + 2)</p>
+                </div>
+            </div>
+
+            <!-- Main View Switcher -->
+            <div class="flex items-center bg-slate-100 p-1 rounded-xl self-start sm:self-auto">
+                <button id="tab-exam" onclick="switchView('exam')" class="px-4 py-1.5 rounded-lg text-sm font-semibold transition bg-white text-indigo-700 shadow-sm">
+                    Phòng thi (Đề 3 câu)
+                </button>
+                <button id="tab-bank" onclick="switchView('bank')" class="px-4 py-1.5 rounded-lg text-sm font-medium transition text-slate-600 hover:text-slate-900">
+                    Ngân hàng (Vét cạn 85 câu)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
+
+        <!-- ==================== VIEW 1: EXAM ROOM ==================== -->
+        <section id="view-exam" class="space-y-6 fade-in">
+            
+            <!-- Control & Status Bar -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                    <!-- Exam Code, Scope & Mode -->
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 font-semibold text-sm border border-indigo-100">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            Mã đề: <span id="exam-code">#---</span>
+                        </span>
+
+                        <!-- Scope Filter -->
+                        <select id="exam-scope" onchange="generateNewExam()" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="all">Phạm vi: Tất cả (Phần 1 + Phần 2)</option>
+                            <option value="p1">Phạm vi: Chỉ Phần 1 (Thuật toán)</option>
+                            <option value="p2">Phạm vi: Chỉ Phần 2 (Ứng dụng)</option>
+                        </select>
+
+                        <!-- Mode Switcher -->
+                        <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50">
+                            <button id="mode-practice" onclick="setMode('practice')" class="px-3 py-1 rounded-md text-xs sm:text-sm font-semibold transition bg-white text-emerald-700 shadow-sm">
+                                Luyện tập
+                            </button>
+                            <button id="mode-mock" onclick="setMode('mock')" class="px-3 py-1 rounded-md text-xs sm:text-sm font-medium transition text-slate-600 hover:text-slate-900">
+                                Thi thử 60 phút
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Shuffle Button -->
+                    <button onclick="generateNewExam()" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-semibold text-sm shadow-sm transition shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        Bốc / Tráo đề ngẫu nhiên
+                    </button>
+                </div>
+
+                <!-- Timer & Status Row -->
+                <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 text-white font-mono text-base font-bold tracking-wider">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span id="timer-display">60:00</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button id="btn-timer-toggle" onclick="toggleTimer()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition">
+                                Bắt đầu
+                            </button>
+                            <button onclick="resetTimer()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                                Đặt lại
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="status-badge" class="text-xs sm:text-sm font-medium text-slate-500 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span id="status-text">Chế độ Luyện tập: Xem đáp án từng câu</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questions Container -->
+            <div id="exam-questions" class="space-y-6">
+                <!-- Dynamically injected by JS -->
+            </div>
+
+            <!-- Submit Button for Mock Exam Mode -->
+            <div id="mock-submit-bar" class="hidden bg-white rounded-2xl border border-indigo-200 p-5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h3 class="font-bold text-slate-900">Hoàn thành bài thi thử?</h3>
+                    <p class="text-sm text-slate-500">Bấm nộp bài để dừng đồng hồ và mở khóa đáp án mẫu cả 3 câu để tự chấm điểm.</p>
+                </div>
+                <button id="btn-submit-mock" onclick="submitMockExam()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-bold text-sm shadow-sm transition">
+                    Nộp bài &amp; Hiện đáp án
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: QUESTION BANK (85 QUESTIONS) ==================== -->
+        <section id="view-bank" class="hidden space-y-6 fade-in">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">Ngân hàng câu hỏi (Vét cạn 85 câu)</h2>
+                        <p class="text-sm text-slate-500">Đầy đủ 6 slide (Phan01_1 → Phan02_3) &amp; 2 file Word (1.phao.docx, 2.phao.docx)</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="filterBank('all')" id="filter-all" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition">Tất cả (85)</button>
+                        <button onclick="filterBank('q1')" id="filter-q1" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Câu 1: Lý thuyết (38)</button>
+                        <button onclick="filterBank('q2')" id="filter-q2" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Câu 2: Tính toán &amp; Sơ đồ (27)</button>
+                        <button onclick="filterBank('q3')" id="filter-q3" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Câu 3: Thực tế (20)</button>
+                    </div>
+                </div>
+
+                <!-- Search & Expand/Collapse Bar -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <div class="relative flex-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <input
+                            type="text"
+                            id="bank-search"
+                            oninput="renderBankList()"
+                            placeholder="Tìm kiếm từ khóa (RSA, ECC, SSL, SET, PCI DSS, Salt, Pepper, Tokenization, Blockchain, Merkle...)"
+                            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-slate-50 focus:bg-white transition"
+                        >
+                    </div>
+                    <div class="flex gap-2 shrink-0">
+                        <button onclick="toggleAllBank(true)" class="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">Mở tất cả</button>
+                        <button onclick="toggleAllBank(false)" class="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">Thu gọn</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="bank-list" class="space-y-4">
+                <!-- Dynamically injected by JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+        Hệ thống luyện thi tự luận môn <strong>Mật mã ứng dụng</strong> • Bộ môn Mạng và ATTT – Khoa CNTT
+    </footer>
+
+    <!-- Application Script -->
+    <script>
+        // ============================================================
+        // 1. NGÂN HÀNG DỮ LIỆU 85 CÂU HỎI & ĐÁP ÁN CHI TIẾT
+        // ============================================================
+        const QUESTION_BANK = {
+            // ==================== CÂU 1: LÝ THUYẾT (38 câu) ====================
+            q1: [
+                // --- PHẦN 1 (20 câu) ---
+                {
+                    id: '1.1', part: 'p1',
+                    title: 'So sánh mật mã đối xứng và bất đối xứng',
+                    question: 'So sánh mật mã đối xứng và mật mã bất đối xứng (khái niệm, ưu nhược điểm, ví dụ).',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong>Mật mã đối xứng ($K_E = K_D$):</strong> Dùng chung một khóa bí mật cho cả mã hóa và giải mã.
+                                <br><em>Ưu điểm:</em> Tốc độ nhanh, xử lý tốt dữ liệu lớn. <em>Nhược điểm:</em> Khó phân phối và bảo mật khóa. <em>Ví dụ:</em> DES, AES, 3DES, RC4.</li>
+                            <li><strong>Mật mã bất đối xứng ($K_E \\neq K_D$):</strong> Dùng cặp khóa công khai (public key) để mã hóa và khóa riêng (private key) để giải mã.
+                                <br><em>Ưu điểm:</em> Giải quyết tốt bài toán phân phối khóa, hỗ trợ chữ ký số. <em>Nhược điểm:</em> Tốc độ chậm. <em>Ví dụ:</em> RSA, ElGamal, ECC.</li>
+                        </ul>`
+                },
+                {
+                    id: '1.2', part: 'p1',
+                    title: 'So sánh mật mã luồng và mật mã khối',
+                    question: 'So sánh mật mã luồng (Stream Cipher) và mật mã khối (Block Cipher) về khái niệm, ưu nhược điểm và ví dụ.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong>Mật mã luồng:</strong> Mã hóa từng bit/byte liên tục (thường dùng phép XOR với khóa luồng). <em>Ưu điểm:</em> Tốc độ nhanh, độ trễ thấp, hợp truyền thông thời gian thực. <em>Nhược điểm:</em> Phụ thuộc bộ sinh số giả ngẫu nhiên. <em>Ví dụ:</em> RC4, ChaCha20.</li>
+                            <li><strong>Mật mã khối:</strong> Mã hóa dữ liệu theo từng khối cố định (64-bit, 128-bit). <em>Ưu điểm:</em> Bảo mật cao, hợp file, CSDL, email. <em>Nhược điểm:</em> Cần đệm (padding) khi khối chưa đủ. <em>Ví dụ:</em> DES, AES, 3DES.</li>
+                        </ul>`
+                },
+                {
+                    id: '1.3', part: 'p1',
+                    title: 'Tổng quan về chuẩn mã hóa dữ liệu DES',
+                    question: 'Trình bày tổng quan về chuẩn mã hóa dữ liệu DES (năm ra đời, cấu trúc Feistel, kích thước khối 64-bit, khóa 56-bit, lịch sử bị bẻ gãy 1998).',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>Ra đời:</strong> Năm 1977 (NBS thông qua). Là mật mã khối đối xứng dùng cấu trúc <strong>Feistel</strong>.</li>
+                            <li><strong>Thông số:</strong> Kích thước khối <strong>64-bit</strong>, khóa thực tế <strong>56-bit</strong> (từ 64-bit ban đầu bỏ 8 bit kiểm tra). Trải qua hoán vị ban đầu (IP) → <strong>16 vòng</strong> xử lý với khóa con 48-bit → tráo đổi → $IP^{-1}$.</li>
+                            <li><strong>Lịch sử:</strong> Năm <strong>1998</strong>, DES bị bẻ gãy hoàn toàn bằng tấn công vét cạn (brute-force) do khóa 56-bit ($2^{56}$) quá ngắn.</li>
+                        </ul>`
+                },
+                {
+                    id: '1.4', part: 'p1',
+                    title: 'Tổng quan về chuẩn mã hóa cải tiến AES',
+                    question: 'Trình bày tổng quan về chuẩn mã hóa cải tiến AES (năm 2001, NIST, khối 128-bit, khóa 128/192/256-bit).',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>Lịch sử:</strong> Ban hành năm <strong>2001</strong> bởi <strong>NIST</strong> nhằm thay thế DES trong các ứng dụng thương mại.</li>
+                            <li><strong>Thông số:</strong> Mật mã khối đối xứng, kích thước khối cố định <strong>128-bit</strong>, độ dài khóa <strong>128, 192 hoặc 256-bit</strong>.</li>
+                            <li><strong>4 bước trong mỗi vòng (trừ vòng cuối bỏ trộn cột):</strong> Thay thế byte (SubBytes) → Dịch chuyển dòng (ShiftRows) → Trộn cột (MixColumns) → Thêm khóa vòng (AddRoundKey).</li>
+                        </ul>`
+                },
+                {
+                    id: '1.5', part: 'p1',
+                    title: 'Double DES (2DES) và tấn công giữa chừng',
+                    question: 'Trình bày Double DES (2DES) và hình thức tấn công giữa chừng (Meet-in-the-Middle) khi biết trước cặp (P, C).',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>2DES:</strong> $C = E(K_2, E(K_1, P))$, $P = D(K_1, D(K_2, C))$. Tổng độ dài khóa lý thuyết là $56 \\times 2 = 112$ bit.</li>
+                            <li><strong>Tấn công giữa chừng:</strong> Biết trước 1 cặp $(P, C)$:
+                                <ol class="list-decimal pl-5 mt-1 space-y-0.5">
+                                    <li>Tính $X_1 = E(K_1, P)$ với mọi $2^{56}$ khóa $K_1$, lưu bảng $(X_1, K_1)$ và sắp xếp.</li>
+                                    <li>Tính $X_2 = D(K_2, C)$ với mọi $2^{56}$ khóa $K_2$ và so sánh với bảng $X_1$.</li>
+                                    <li>Khi $X_1 = X_2$ thì thu được cặp ứng viên $(K_1, K_2)$.</li>
+                                </ol>
+                            </li>
+                            <li><strong>Hệ quả:</strong> Độ phức tạp giảm từ $2^{112}$ xuống cỡ $2^{56}$, nên 2DES không an toàn.</li>
+                        </ul>`
+                },
+                {
+                    id: '1.6', part: 'p1',
+                    title: 'So sánh 3DES 3 khóa (3TDEA) và 2 khóa (2TDEA)',
+                    question: 'So sánh mã hóa 3 cấp 3DES dùng 3 khóa (3TDEA, E-E-E / E-D-E, 168-bit) và 2 khóa (2TDEA, 112-bit), giải thích tính tương thích ngược với DES.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>3TDEA (3 khóa):</strong> Dùng 3 khóa $K_1, K_2, K_3$ (168-bit). Dùng E-E-E hoặc E-D-E. Bảo mật rất cao.</li>
+                            <li><strong>2TDEA (2 khóa):</strong> Đặt $K_3 = K_1$ (112-bit): $C = E(K_1, D(K_2, E(K_1, P)))$. Tiết kiệm quản lý khóa, chống tốt Meet-in-the-Middle.</li>
+                            <li><strong>Tương thích ngược DES:</strong> Cấu trúc <strong>E-D-E</strong> cho phép khi đặt $K_1 = K_2 = K_3 = K$ thì $C = E(K, D(K, E(K, P))) = E(K, P)$, tương thích hoàn toàn với DES cũ.</li>
+                        </ul>`
+                },
+                {
+                    id: '1.7', part: 'p1',
+                    title: 'Nguyên tắc hoạt động của cấu trúc Feistel',
+                    question: 'Trình bày nguyên tắc hoạt động của cấu trúc Feistel (công thức mã hóa và giải mã từng vòng).',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li>Khối $2w$-bit chia thành 2 nửa $L_0, R_0$ (mỗi nửa $w$-bit). Qua $n$ vòng với khóa $K_1 \\dots K_n$.</li>
+                            <li><strong>Vòng mã hóa thứ $i$:</strong> $L_i = R_{i-1}$ &nbsp;|&nbsp; $R_i = L_{i-1} \\oplus F(R_{i-1}, K_i)$.</li>
+                            <li><strong>Vòng giải mã thứ $i$:</strong> $R_{i-1} = L_i$ &nbsp;|&nbsp; $L_{i-1} = R_i \\oplus F(L_i, K_i)$ (dùng khóa theo thứ tự ngược $K_n \\to K_1$).</li>
+                        </ul>`
+                },
+                {
+                    id: '1.8', part: 'p1',
+                    title: 'Nguyên tắc hoạt động và điểm yếu của RC4',
+                    question: 'Trình bày nguyên tắc hoạt động của mật mã luồng RC4 (khởi tạo KSA, sinh khóa luồng PRGA, phép XOR) và điểm yếu năm 2015.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>KSA (Khởi tạo):</strong> <code>S[i] = i; T[i] = K[i % len]</code>. Trộn: <code>j = (j + S[i] + T[i]) % 256; Swap(S[i], S[j]);</code></li>
+                            <li><strong>PRGA (Sinh khóa luồng):</strong> <code>i = (i + 1) % 256; j = (j + S[i]) % 256; Swap(S[i], S[j]); k = S[(S[i] + S[j]) % 256];</code></li>
+                            <li><strong>Mã hóa/Giải mã:</strong> Thực hiện phép <strong>XOR</strong> từng byte bản rõ/bản mã với byte khóa luồng $k$.</li>
+                            <li><strong>Điểm yếu (2015):</strong> Phát hiện thiên lệch (bias) trong chuỗi khóa luồng → khuyến nghị <strong>ngừng sử dụng</strong>.</li>
+                        </ul>`
+                },
+                {
+                    id: '1.9', part: 'p1',
+                    title: 'Vành ZN và điều kiện tồn tại nghịch đảo',
+                    question: 'Trình bày khái niệm vành $Z_N$, các phép toán cơ bản và điều kiện tồn tại phần tử nghịch đảo trong vành $Z_N$.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>Vành $Z_N$:</strong> Tập hợp $\\{0, 1, \\dots, N-1\\}$ với các phép cộng, trừ, nhân, chia, lũy thừa đều lấy phần dư theo $\\bmod N$.</li>
+                            <li><strong>Điều kiện tồn tại $a^{-1} \\bmod N$:</strong> Thỏa mãn $a \\cdot a^{-1} \\equiv 1 \\pmod{N}$ khi và chỉ khi <strong>$\\text{ƯSCLN}(a, N) = 1$</strong>.</li>
+                        </ul>`
+                },
+                {
+                    id: '1.10', part: 'p1',
+                    title: 'Các bước tạo khóa, mã hóa/giải mã RSA',
+                    question: 'Trình bày các bước tạo khóa, công thức mã hóa/giải mã của thuật toán RSA và cơ sở an toàn của nó.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>Tạo khóa:</strong> (1) Chọn $p, q$ nguyên tố, tính $n = p\\cdot q$; (2) $\\Phi(n) = (p-1)(q-1)$; (3) Chọn $a < \\Phi(n)$ sao cho $\\text{ƯSCLN}(a, \\Phi(n)) = 1$; (4) Tìm $b = a^{-1} \\bmod \\Phi(n)$.</li>
+                            <li><strong>Khóa công khai:</strong> $(a, n)$ &nbsp;|&nbsp; <strong>Khóa bí mật:</strong> $(b, n)$.</li>
+                            <li><strong>Mã hóa / Giải mã:</strong> $C = P^a \\bmod n$ &nbsp;|&nbsp; $P = C^b \\bmod n$.</li>
+                            <li><strong>Cơ sở an toàn:</strong> Dựa trên độ khó của bài toán <strong>phân tích số nguyên lớn $n = p \\cdot q$</strong>.</li>
+                        </ul>`
+                },
+                {
+                    id: '1.11', part: 'p1',
+                    title: 'Khái niệm phần tử nguyên thủy',
+                    question: 'Trình bày khái niệm phần tử nguyên thủy (gốc nguyên thủy) và ý nghĩa đối với bài toán logarit rời rạc.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>Định nghĩa:</strong> $a$ là phần tử nguyên thủy của $p$ nếu $\\text{ƯSCLN}(a, p) = 1$ và dãy $a^1, a^2, \\dots, a^{p-1} \\bmod p$ sinh ra đầy đủ tất cả các số nguyên khác nhau từ $1$ đến $p-1$.</li>
+                            <li><strong>Ý nghĩa:</strong> Đảm bảo mọi số $b \\in [1, p-1]$ đều biểu diễn duy nhất dưới dạng $b \\equiv a^i \\pmod{p}$, làm nền tảng cho bài toán logarit rời rạc trong Diffie-Hellman và ElGamal.</li>
+                        </ul>`
+                },
+                {
+                    id: '1.12', part: 'p1',
+                    title: 'Quy trình trao đổi khóa Diffie-Hellman',
+                    question: 'Trình bày quy trình trao đổi khóa bằng thuật toán Diffie-Hellman và chứng minh khóa $K$ do A và B tính là giống nhau.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li>Thỏa thuận công khai số nguyên tố $p$ và phần tử nguyên thủy $a$.</li>
+                            <li>A chọn bí mật $X_A < p$, gửi $Y_A = a^{X_A} \\bmod p$. B chọn bí mật $X_B < p$, gửi $Y_B = a^{X_B} \\bmod p$.</li>
+                            <li>A tính $K_A = Y_B^{X_A} \\bmod p$. B tính $K_B = Y_A^{X_B} \\bmod p$.</li>
+                            <li><strong>Chứng minh:</strong> $K_A = (a^{X_B})^{X_A} \\bmod p = a^{X_A X_B} \\bmod p = (a^{X_A})^{X_B} \\bmod p = K_B$.</li>
+                        </ul>`
+                },
+                {
+                    id: '1.13', part: 'p1',
+                    title: 'Quy trình mã hóa/giải mã ElGamal và định lý Fermat',
+                    question: 'Trình bày quy trình mã hóa/giải mã của thuật toán ElGamal và vai trò định lý Fermat trong việc tính $K^{-1}$.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li>Khóa chung: $K = Y_B^{X_A} \\bmod p = Y_A^{X_B} \\bmod p$.</li>
+                            <li><strong>Mã hóa:</strong> $C = P \\cdot K \\bmod p$ (gửi $C$ kèm $Y_A$).</li>
+                            <li><strong>Giải mã:</strong> $P = C \\cdot K^{-1} \\bmod p$.</li>
+                            <li><strong>Định lý Fermat ($a^{p-1} \\equiv 1 \\pmod p$):</strong> Giúp tính nhanh nghịch đảo $K^{-1} = Y_A^{p - 1 - X_B} \\bmod p$.</li>
+                        </ul>`
+                },
+                {
+                    id: '1.14', part: 'p1',
+                    title: 'So sánh kích thước khóa ECC, RSA và đối xứng',
+                    question: 'Mật mã đường cong Elliptic (ECC) là gì? So sánh kích thước khóa và ưu nhược điểm giữa ECC, RSA và mật mã đối xứng.',
+                    answer: `
+                        <div class="space-y-2 text-slate-700">
+                            <p><strong>ECC:</strong> Mật mã bất đối xứng dựa trên bài toán logarit rời rạc trên đường cong elliptic.</p>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-sm border border-slate-200 text-center">
+                                    <thead class="bg-slate-100"><tr><th class="p-1 border">Đối xứng (bit)</th><th class="p-1 border">ECC (bit)</th><th class="p-1 border">RSA (bit)</th></tr></thead>
+                                    <tbody>
+                                        <tr><td class="border">80</td><td class="border">160</td><td class="border">1024</td></tr>
+                                        <tr><td class="border">112</td><td class="border">224</td><td class="border">2048</td></tr>
+                                        <tr><td class="border">128</td><td class="border">256</td><td class="border">3072</td></tr>
+                                        <tr><td class="border">256</td><td class="border">512</td><td class="border">15360</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>Ưu điểm ECC:</strong> Khóa nhỏ hơn nhiều, tốc độ nhanh hơn RSA. <strong>Nhược điểm:</strong> Ra đời sau nên chưa thử thách lâu như RSA.</p>
+                        </div>`
+                },
+                {
+                    id: '1.15', part: 'p1',
+                    title: 'Đường cong Elliptic liên tục và các phép toán hình học',
+                    question: 'Trình bày đường cong Elliptic liên tục và các phép toán hình học (điểm đối, cộng 2 điểm, nhân đôi điểm, điểm vô cực $O$, phép trừ).',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>Phương trình:</strong> $y^2 = x^3 + ax + b$, điều kiện trơn $4a^3 + 27b^2 \\neq 0$.</li>
+                            <li><strong>Điểm đối:</strong> $P=(x,y) \\implies -P=(x,-y)$ (đối xứng qua trục $Ox$).</li>
+                            <li><strong>Cộng $P+Q$:</strong> Kẻ đường thẳng qua $P, Q$ cắt đường cong tại $-R$, lấy đối xứng qua $Ox$ được $R$.</li>
+                            <li><strong>Nhân đôi $2P$:</strong> Kẻ tiếp tuyến tại $P$ cắt đường cong tại $-R$, lấy đối xứng qua $Ox$ được $R$.</li>
+                            <li><strong>Điểm vô cực $O$:</strong> $P + O = P$, $P + (-P) = O$. <strong>Phép trừ:</strong> $P - Q = P + (-Q)$.</li>
+                        </ul>`
+                },
+                {
+                    id: '1.16', part: 'p1',
+                    title: 'Đường cong Elliptic rời rạc Ep(a,b) trên Zp',
+                    question: 'Trình bày đường cong Elliptic rời rạc $E_p(a, b)$ trên $Z_p$ (điều kiện, điểm đối, công thức cộng/nhân đôi).',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>Phương trình:</strong> $y^2 \\equiv x^3 + ax + b \\pmod{p}$ với $4a^3 + 27b^2 \\bmod p \\neq 0$.</li>
+                            <li><strong>Điểm đối:</strong> $P=(x, y) \\implies -P=(x, p-y)$.</li>
+                            <li><strong>Công thức $R = P + Q$:</strong> $x_R = (\\lambda^2 - x_P - x_Q) \\bmod p$; $y_R = (\\lambda(x_P - x_R) - y_P) \\bmod p$.</li>
+                            <li>Với $\\lambda = \\frac{y_Q-y_P}{x_Q-x_P} \\bmod p$ ($P\\neq Q$) hoặc $\\lambda = \\frac{3x_P^2+a}{2y_P} \\bmod p$ ($P=Q$).</li>
+                        </ul>`
+                },
+                {
+                    id: '1.17', part: 'p1',
+                    title: 'Bậc của điểm trên đường cong Elliptic',
+                    question: 'Định nghĩa bậc của một điểm trên đường cong Elliptic và ý nghĩa bảo mật khi chọn điểm gốc $G$.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>Bậc của điểm $P$:</strong> Số nguyên dương $n$ nhỏ nhất sao cho $n \\cdot P = O$.</li>
+                            <li><strong>Ý nghĩa bảo mật:</strong> Trong ECC, chọn điểm gốc $G$ có bậc $n$ <strong>rất lớn</strong> giúp không gian khóa lớn, chống lại việc dò tìm khóa riêng $k$ từ $Q = k \\cdot G$ (bài toán logarit rời rạc trên ECC).</li>
+                        </ul>`
+                },
+                {
+                    id: '1.18', part: 'p1',
+                    title: 'Trao đổi khóa và mã hóa trên ECC kiểu Diffie-Hellman',
+                    question: 'Trình bày quy trình trao đổi khóa và mã hóa/giải mã trên đường cong Elliptic theo kiểu Diffie-Hellman.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li>Công khai $E_p(a, b)$ và điểm gốc $G$ bậc $n$.</li>
+                            <li>A chọn $n_A < n$, công bố $P_A = n_A \\cdot G$. B chọn $n_B < n$, công bố $P_B = n_B \\cdot G$.</li>
+                            <li>Khóa chung: $K = n_A \\cdot P_B = n_B \\cdot P_A$.</li>
+                            <li><strong>Mã hóa:</strong> $C = P + K$ &nbsp;|&nbsp; <strong>Giải mã:</strong> $P = C - K = C + (-K)$.</li>
+                        </ul>`
+                },
+                {
+                    id: '1.19', part: 'p1',
+                    title: 'Nguyên tắc Tokenization và so sánh với mật mã truyền thống',
+                    question: 'Trình bày nguyên tắc Tokenization và so sánh với mật mã truyền thống.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>Nguyên tắc:</strong> Thay dữ liệu nhạy cảm bằng một chuỗi vô nghĩa (<strong>token</strong>) có cùng định dạng thông qua ánh xạ 1-1 lưu tại hệ thống TSP.</li>
+                            <li><strong>So sánh:</strong> Mật mã dùng thuật toán toán học phức tạp và khóa để mã hóa/giải mã (ai có khóa sẽ giải mã được). Tokenization không dùng thuật toán biến đổi toán học; chỉ TSP có bảng ánh xạ mới khôi phục được dữ liệu gốc.</li>
+                        </ul>`
+                },
+                {
+                    id: '1.20', part: 'p1',
+                    title: 'Cơ chế đồng thuận trong Blockchain (PoW, PoS)',
+                    question: 'Trình bày cơ chế đồng thuận trong Blockchain và vai trò ngăn chặn gian lận (PoW, PoS).',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>Cơ chế đồng thuận:</strong> Cách các nút trong mạng phi tập trung thống nhất chấp nhận khối dữ liệu mới, ngăn chặn gian lận và chi tiêu kép.</li>
+                            <li><strong>PoW (Proof of Work):</strong> Giải bài toán tìm Nonce tốn năng lực tính toán/điện năng để giành quyền tạo khối.</li>
+                            <li><strong>PoS (Proof of Stake):</strong> Xác thực khối dựa trên số lượng tài sản/coin đặt cọc (stake).</li>
+                        </ul>`
+                },
+
+                // --- PHẦN 2 (18 câu mới từ Phan02_1, Phan02_2, Phan02_3) ---
+                {
+                    id: '1.21', part: 'p2',
+                    title: 'Hai ứng dụng cơ bản của mật mã',
+                    question: 'Trình bày hai ứng dụng cơ bản của mật mã: Bảo mật (Confidentiality) và Chứng thực (Chứng thực nguồn gốc &amp; nội dung).',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>Ứng dụng trong bảo mật:</strong> Biến đổi dữ liệu sang dạng khó đọc hơn ($C = E(P, K_E)$) để giữ bí mật thông tin trên đường truyền hoặc khi lưu trữ.</li>
+                            <li><strong>Ứng dụng trong chứng thực:</strong>
+                                <ul class="list-circle pl-5 mt-1 space-y-0.5">
+                                    <li><em>Chứng thực nguồn gốc:</em> Dùng khóa riêng mã hóa thông điệp/mã hash để chứng minh người chủ thực sự gửi (phát hiện giả mạo).</li>
+                                    <li><em>Chứng thực nội dung:</em> Kết hợp hàm Hash/MAC để kiểm tra thông điệp có bị sửa đổi trên đường truyền hay không.</li>
+                                </ul>
+                            </li>
+                        </ul>`
+                },
+                {
+                    id: '1.22', part: 'p2',
+                    title: 'Tổng quan giao thức SSL/TLS và kiến trúc 2 tầng',
+                    question: 'Trình bày tổng quan về giao thức SSL/TLS (định nghĩa, vị trí tầng chuyển vận, 2 dịch vụ bảo mật &amp; chứng thực) và kiến trúc 2 tầng của SSL.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>Định nghĩa:</strong> SSL (Secure Socket Layer) tạo liên kết mã hóa giữa máy chủ web và trình duyệt, nằm ở <strong>tầng chuyển vận</strong> (trên TCP, dưới HTTP/FTP/SMTP).</li>
+                            <li><strong>2 dịch vụ chính:</strong> (1) <em>Bảo mật:</em> Mã hóa dữ liệu truyền tải, đảm bảo riêng tư và toàn vẹn; (2) <em>Chứng thực:</em> Dùng chứng chỉ số SSL do cơ quan uy tín cấp để xác thực độ tin cậy của website.</li>
+                            <li><strong>Kiến trúc 2 tầng:</strong> Tầng dưới là <strong>SSL Record Protocol</strong>; tầng trên gồm <strong>SSL Handshake, Change Cipher Spec, Alert</strong> (và ứng dụng như HTTP).</li>
+                        </ul>`
+                },
+                {
+                    id: '1.23', part: 'p2',
+                    title: '4 giao thức con trong SSL',
+                    question: 'Trình bày cấu trúc và chức năng của 4 giao thức con trong SSL (SSL Record, Handshake, Change Cipher Spec, Alert).',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>SSL Record:</strong> Phân đoạn (≤ $2^{14}$ byte), nén, gắn MAC, mã hóa đối xứng và chèn Header bản ghi SSL (Content Type, Major/Minor Version, Compressed Length).</li>
+                            <li><strong>SSL Handshake:</strong> Thiết lập kết nối an toàn trước khi truyền dữ liệu, chứng thực lẫn nhau và dàn xếp thuật toán/khóa. Thông điệp gồm 3 trường: Type (1B), Length (3B), Content.</li>
+                            <li><strong>SSL Change Cipher Spec:</strong> Gửi 1 byte giá trị <code>1</code> để thông báo chuyển sang dùng thuật toán và khóa mã hóa mới.</li>
+                            <li><strong>SSL Alert:</strong> Báo lỗi gồm 2 byte: Level (warning/fatal) và mã Alert.</li>
+                        </ul>`
+                },
+                {
+                    id: '1.24', part: 'p2',
+                    title: 'Bảo mật và chứng thực trên giao thức SET',
+                    question: 'Trình bày giao thức SET (3 dịch vụ chính và các thành phần tham gia giao dịch điện tử).',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>3 dịch vụ của SET (ra đời 2/1996):</strong> (1) Kênh liên lạc an toàn giữa các thực thể; (2) Tính tin cậy nhờ chứng chỉ số <strong>X.509v3</strong>; (3) Tính riêng tư (chỉ cung cấp thông tin cần thiết cho từng bên).</li>
+                            <li><strong>Các thành phần tham gia:</strong> Chủ thẻ (Khách hàng), Nhà buôn (Người bán), Cơ quan phát hành thẻ, Cơ quan tài chính, Cổng an ninh thanh toán, Cơ quan cấp chứng chỉ (CA).</li>
+                        </ul>`
+                },
+                {
+                    id: '1.25', part: 'p2',
+                    title: 'Chữ ký kép (Dual Signature) trong SET',
+                    question: 'Chữ ký kép (Dual Signature) trong SET là gì? Nêu mục đích liên kết OI và PI và công thức tạo chữ ký kép.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>Mục đích:</strong> Người bán chỉ được biết thông tin đơn hàng (<strong>OI</strong>), ngân hàng chỉ được biết thông tin thanh toán (<strong>PI</strong>). Chữ ký kép liên kết chặt chẽ OI và PI của cùng 1 giao dịch để tránh tráo đổi và giải quyết tranh chấp.</li>
+                            <li><strong>Công thức:</strong> $DS = E(PR_c, [H(H(PI) \\parallel H(OI))])$
+                                <br>Trong đó: $PIMD = H(PI)$, $OIMD = H(OI)$, $POMD = H(PIMD \\parallel OIMD)$, $PR_c$ là khóa riêng của khách hàng.</li>
+                        </ul>`
+                },
+                {
+                    id: '1.26', part: 'p2',
+                    title: 'Lý do không dùng mật mã 2 chiều và cách dùng mật khẩu làm khóa (UNIX)',
+                    question: 'Tại sao không nên dùng mật mã đối xứng/bất đối xứng để mã hóa mật khẩu? Phân tích phương pháp dùng mật khẩu làm khóa (kiểu UNIX).',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>Không dùng mật mã đối xứng/bất đối xứng:</strong> Vì ai biết khóa (quản trị viên) đều có thể giải mã và biết toàn bộ mật khẩu của người dùng → nguy cơ lộ mật khẩu hàng loạt.</li>
+                            <li><strong>Dùng mật khẩu làm khóa (UNIX):</strong> Lấy mật khẩu làm khóa mã hóa một khối dữ liệu cố định rồi lưu bản mã. <em>Ưu điểm:</em> Đơn giản, an toàn nếu thuật toán đủ mạnh. <em>Nhược điểm:</em> Tốn bộ nhớ lưu trữ khối dữ liệu lớn và tốn thời gian so sánh.</li>
+                        </ul>`
+                },
+                {
+                    id: '1.27', part: 'p2',
+                    title: 'So sánh Hash, Hash + Salt và Hash chậm',
+                    question: 'So sánh phương pháp lưu mật khẩu: Chỉ dùng Hash, Hash + Salt (tại sao không cần mã hóa Salt?), và Hash chậm (Bcrypt/PBKDF2/Scrypt).',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>Chỉ dùng Hash:</strong> Một chiều, admin không biết mật khẩu nhưng kẻ tấn công lấy được file vẫn dò được bằng từ điển/bảng cầu vồng.</li>
+                            <li><strong>Hash + Salt:</strong> Ghép số ngẫu nhiên $n$-bit (Salt) vào mật khẩu trước khi hash. <em>Không cần mã hóa Salt</em> vì mục đích của Salt là làm tăng số lượng mật khẩu kẻ tấn công phải dò lên $2^n$ lần (mỗi user một Salt khác nhau).</li>
+                            <li><strong>Hash chậm (Bcrypt, PBKDF2, Scrypt):</strong> Cố tình làm chậm tốc độ tính hash. Người dùng chỉ hash 1 lần khi đăng nhập nên không ảnh hưởng, nhưng kẻ tấn công phải hash hàng triệu mật khẩu nên sẽ mất thời gian khổng lồ.</li>
+                        </ul>`
+                },
+                {
+                    id: '1.28', part: 'p2',
+                    title: 'Kết hợp Hash chậm và Hash nhanh chống DoS',
+                    question: 'Phân tích phương pháp kết hợp Hash chậm với Hash nhanh để chống tấn công DoS khi đăng nhập.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>Nguy cơ DoS:</strong> Khi dùng hash chậm, kẻ tấn công có thể gửi mật khẩu cực dài làm server phải tính hash chậm rất lâu → quá tải CPU/hệ thống.</li>
+                            <li><strong>Giải pháp:</strong> Dùng hàm <strong>hash nhanh (SHA)</strong> tác động lên mật khẩu trước để rút gọn độ dài về cố định (≤ 512 bit), sau đó mới đưa qua hash chậm: <code>H_slow(SHA(pass) || salt)</code>.</li>
+                        </ul>`
+                },
+                {
+                    id: '1.29', part: 'p2',
+                    title: 'So sánh Pepper (MAC/Hash+K) và Hash + AES',
+                    question: 'So sánh sử dụng Pepper (hàm MAC hoặc Hash + K) và kết hợp Hash với mật mã đối xứng AES(K, H(pass||salt)) để thay đổi được Pepper.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>Dùng Pepper với MAC / Hash ($H(pass \\parallel salt \\parallel K)$):</strong> Kẻ tấn công không có khóa $K$ (lưu riêng an toàn) nên không thể tạo trước danh sách mật khẩu để dò. <em>Nhược điểm:</em> <strong>Không thể thay đổi Pepper</strong> nếu khóa $K$ bị lộ.</li>
+                            <li><strong>Kết hợp Hash + AES ($AES(K, H(pass \\parallel salt))$):</strong> Đạt hiệu quả bảo vệ tương đương MAC/Hash+K, nhưng cho phép quản trị viên <strong>giải mã AES và đổi khóa Pepper $K$ bất cứ khi nào</strong> mà không cần người dùng đặt lại mật khẩu.</li>
+                        </ul>`
+                },
+                {
+                    id: '1.30', part: 'p2',
+                    title: 'Nguyên tắc bảo mật thẻ tín dụng và vai trò của TSP',
+                    question: 'Trình bày nguyên tắc bảo mật thông tin thẻ tín dụng giữa Khách hàng, Người bán, Cổng thanh toán và Ngân hàng. Nêu vai trò của TSP.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>Nguyên tắc:</strong> Thông tin thẻ phải được mã hóa cả khi lưu tại ngân hàng và khi truyền trên đường truyền. Người bán và trung gian thanh toán không được lưu trực tiếp thông tin thẻ gốc (kể cả nhân viên trung gian cũng không được giải mã lấy trộm).</li>
+                            <li><strong>Vai trò TSP (Token Service Provider):</strong> Là nơi duy nhất lưu bảng ánh xạ 1-1 giữa số thẻ thật và <strong>Token</strong>, thực hiện tạo Token và chuyển đổi ngược Token thành số thẻ khi giao dịch với ngân hàng.</li>
+                        </ul>`
+                },
+                {
+                    id: '1.31', part: 'p2',
+                    title: 'So sánh Apple Pay, Google Pay và Samsung Pay',
+                    question: 'So sánh chi tiết quy trình thanh toán, nơi lưu thẻ và cơ chế bảo vệ của Apple Pay (DAN), Google Pay (Payment Token) và Samsung Pay (Token + Cryptogram).',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>Apple Pay:</strong> Không lưu thông tin thẻ trên server Apple; thẻ gửi tới ngân hàng. TSP ngân hàng tạo mã <strong>DAN</strong> lưu vào chip chuyên dụng trên thiết bị (liên kết cố định với thiết bị).</li>
+                            <li><strong>Google Pay:</strong> Lưu thông tin thẻ trên <strong>Google server</strong> (TSP riêng của Google). Sinh <strong>Payment Token</strong> lưu trên thiết bị và liên kết thiết bị.</li>
+                            <li><strong>Samsung Pay:</strong> TSP ngân hàng sinh Token. Mỗi lần thanh toán phải gắn thêm chuỗi xác thực <strong>Cryptogram</strong> (Token + Mã giao dịch, mã hóa bằng khóa bí mật) dùng 1 lần để chống tái sử dụng Token.</li>
+                        </ul>`
+                },
+                {
+                    id: '1.32', part: 'p2',
+                    title: 'Công nghệ NFC và MST trên Samsung Pay',
+                    question: 'Trình bày công nghệ NFC và MST trên Samsung Pay. Tại sao nhà nghiên cứu có thể lấy trộm và tái sử dụng Token trên MST?',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>NFC:</strong> Giao tiếp trường gần (13.56 MHz) khi chạm thiết bị gần máy POS hiện đại.</li>
+                            <li><strong>MST (Magnetic Secure Transmission):</strong> Truyền dữ liệu an toàn qua từ tính để tương thích với máy cà thẻ đời cũ.</li>
+                            <li><strong>Lý do bị đánh cắp trên MST:</strong> Nhà nghiên cứu dùng thiết bị đọc từ tính tự chế đọc trộm cặp <em>Token + Cryptogram</em> chưa kịp gửi lên ngân hàng từ điện thoại nạn nhân, rồi nạp vào thiết bị phát từ tính để giả lập thanh toán ở máy POS khác.</li>
+                        </ul>`
+                },
+                {
+                    id: '1.33', part: 'p2',
+                    title: 'Tiêu chuẩn PCI DSS: 6 nhóm và 12 yêu cầu',
+                    question: 'Tiêu chuẩn PCI DSS là gì? Kể tên 6 nhóm yêu cầu chính và 12 yêu cầu chi tiết.',
+                    answer: `
+                        <div class="text-sm space-y-1.5 text-slate-700">
+                            <p><strong>PCI DSS</strong> là Tiêu chuẩn bảo mật dữ liệu ngành thẻ thanh toán toàn cầu do Hội đồng SSC (Visa, MasterCard, AMEX, Discover, JCB...) thiết lập.</p>
+                            <ol class="list-decimal pl-5 space-y-1">
+                                <li><strong>Nhóm 1 (Mạng an toàn):</strong> (1) Duy trì tường lửa; (2) Không dùng mật khẩu/tham số mặc định.</li>
+                                <li><strong>Nhóm 2 (Bảo vệ dữ liệu thẻ):</strong> (3) Bảo vệ dữ liệu thẻ khi lưu trữ; (4) Mã hóa trên đường truyền (SSL/TLS).</li>
+                                <li><strong>Nhóm 3 (An ninh mạng):</strong> (5) Cập nhật diệt virus; (6) Duy trì hệ thống/ứng dụng an toàn, vá lỗi.</li>
+                                <li><strong>Nhóm 4 (Kiểm soát xâm nhập):</strong> (7) Hạn chế quyền tiếp cận dữ liệu; (8) Cấp ID duy nhất cho từng người dùng; (9) Hạn chế truy cập vật lý.</li>
+                                <li><strong>Nhóm 5 (Theo dõi &amp; đánh giá):</strong> (10) Lưu nhật ký (log) mọi truy cập; (11) Thường xuyên thử nghiệm/đánh giá an ninh.</li>
+                                <li><strong>Nhóm 6 (Chính sách):</strong> (12) Xây dựng chính sách bảo vệ thông tin và đào tạo nhân viên.</li>
+                            </ol>
+                        </div>`
+                },
+                {
+                    id: '1.34', part: 'p2',
+                    title: 'Định nghĩa, đặc điểm phi tập trung và cái mới của Blockchain',
+                    question: 'Trình bày định nghĩa, đặc điểm phi tập trung và nguyên tắc đồng thuận của công nghệ Blockchain. Cái mới của Blockchain so với mô hình tập trung là gì?',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>Định nghĩa:</strong> Mô hình quản trị dữ liệu dạng danh sách liên kết gồm nhiều khối (block) nối nhau bằng mã hash của khối liền trước.</li>
+                            <li><strong>Phi tập trung &amp; Đồng thuận:</strong> Dữ liệu sao lưu trên nhiều nút ngang hàng; không do cá nhân/tổ chức nào kiểm soát; mọi thay đổi phải được đa số nút đồng thuận.</li>
+                            <li><strong>Cái mới so với mô hình tập trung:</strong> Loại bỏ hoàn toàn sự phụ thuộc vào "nhà quản lý trung gian", minh bạch và hướng tới "Tự do dữ liệu".</li>
+                        </ul>`
+                },
+                {
+                    id: '1.35', part: 'p2',
+                    title: 'Cấu trúc Blockchain và tính bất biến dữ liệu',
+                    question: 'Trình bày cấu trúc cơ bản của Blockchain (Block Header, Data) và giải thích tại sao dữ liệu trên Blockchain gần như không thể sửa đổi (tấn công &gt;50% nút).',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>Cấu trúc khối:</strong> <em>Block Header</em> (Previous Hash, Timestamp, Hash...) và <em>Data</em> (dữ liệu giao dịch/nghiệp vụ).</li>
+                            <li><strong>Lý do không thể sửa đổi:</strong> Sửa 1 khối thứ $k$ làm thay đổi mã Hash khối $k$, phá vỡ Previous Hash của khối $k+1$ và toàn bộ chuỗi sau đó. Kẻ tấn công vừa phải tính lại toàn bộ mã hash, vừa phải kiểm soát <strong>&gt;50% số nút</strong> để đạt đồng thuận.</li>
+                        </ul>`
+                },
+                {
+                    id: '1.36', part: 'p2',
+                    title: 'Phân biệt lưu trữ On-chain và Off-chain',
+                    question: 'Phân biệt lưu trữ On-chain và Off-chain trong Blockchain (ưu nhược điểm, cách tham chiếu bằng bảng ánh xạ mã hash).',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>On-chain:</strong> Lưu trực tiếp trên Blockchain. Ưu tiên cho dữ liệu nhỏ, cần minh bạch và chống giả mạo (thông tin giao dịch, mã hash).</li>
+                            <li><strong>Off-chain:</strong> Lưu ở server/kho riêng bên ngoài. Dùng cho dữ liệu lớn (video, file game, hồ sơ gốc) giúp tiết kiệm dung lượng Blockchain (nhưng giảm tính minh bạch).</li>
+                            <li><strong>Liên kết:</strong> Lưu mã hash dữ liệu lên On-chain và dùng <strong>bảng ánh xạ 1-1</strong> để trỏ về dữ liệu gốc ở Off-chain.</li>
+                        </ul>`
+                },
+                {
+                    id: '1.37', part: 'p2',
+                    title: 'Cấu trúc Blockchain của Bitcoin và cơ chế đào',
+                    question: 'Trình bày cấu trúc Blockchain của Bitcoin (Merkle Root, Nonce, Previous Hash Header, Transaction, Mempool) và cơ chế "đào" (tính Nonce).',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>Block Header Bitcoin:</strong> Thêm <strong>Merkle Root</strong> (gốc cây Merkle chứa mã hash các giao dịch) và <strong>Nonce</strong>. Previous Hash chỉ hash phần Header khối trước để giảm thời gian tính toán.</li>
+                            <li><strong>Transaction &amp; Mempool:</strong> Giao dịch gồm Sender, Recipient, Amount, Fees, Digital Signature; được gửi vào vùng nhớ đệm <strong>Mempool</strong> chờ xác nhận.</li>
+                            <li><strong>Cơ chế "đào" (tính Nonce):</strong> Các nút đua nhau thử giá trị Nonce sao cho mã hash cả khối thỏa điều kiện (ví dụ: nhiều số 0 ở đầu). Nút tìm ra trước giành quyền tạo khối và nhận thưởng Bitcoin.</li>
+                        </ul>`
+                },
+                {
+                    id: '1.38', part: 'p2',
+                    title: 'Ví tiền ảo, ví nóng/lạnh, Coin và Token',
+                    question: 'Ví tiền ảo là gì? Phân biệt ví nóng và ví lạnh. Phân biệt Coin và Token (Smart Contract trên Ethereum/Solana).',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>Ví tiền ảo:</strong> Không chứa tiền mà quản lý cặp khóa (Public Key = địa chỉ ví, Private Key = tạo chữ ký số). Số dư tính bằng tổng nhận trừ tổng gửi.</li>
+                            <li><strong>Ví nóng vs Ví lạnh:</strong> <em>Ví nóng</em> luôn kết nối Internet (tiện nhưng dễ bị hack); <em>Ví lạnh</em> lưu Private Key offline (USB, giấy QR, an toàn hơn).</li>
+                            <li><strong>Coin vs Token:</strong> <em>Coin</em> là đồng tiền chính đào từ Blockchain (BTC, ETH, SOL). <em>Token</em> là tiền thứ cấp phát hành dễ dàng qua <strong>Smart Contract</strong> (ví dụ ERC20 trên Ethereum, token trên Solana) mà không cần đào.</li>
+                        </ul>`
+                }
+            ],
+
+            // ==================== CÂU 2: TÍNH TOÁN, MÃ HÓA & SƠ ĐỒ (27 câu) ====================
+            q2: [
+                // --- PHẦN 1 (20 câu) ---
+                {
+                    id: '2.1', part: 'p1',
+                    title: 'Các phép toán trong vành Z26',
+                    question: 'Thực hiện các phép toán trong $Z_{26}$: (a) $25+2$; (b) $1-2$; (c) $6\\times 5$; (d) $3^{-1}$; (e) $2/3$; (f) $2^5$; (g) Tìm $i$ biết $2^i \\equiv 6 \\pmod{26}$.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                            <li>(a) $25+2 \\bmod 26 = \\mathbf{1}$ &nbsp;|&nbsp; (b) $1-2 \\bmod 26 = \\mathbf{25}$ &nbsp;|&nbsp; (c) $30 \\bmod 26 = \\mathbf{4}$</li>
+                            <li>(d) $3^{-1} \\bmod 26 = \\mathbf{9}$ (vì $3\\times 9 = 27 \\equiv 1$) &nbsp;|&nbsp; (e) $2\\times 9 \\bmod 26 = \\mathbf{18}$</li>
+                            <li>(f) $2^5 \\bmod 26 = 32 \\bmod 26 = \\mathbf{6}$ &nbsp;|&nbsp; (g) Logarit rời rạc: $i = \\mathbf{5}$</li>
+                        </ul>`
+                },
+                {
+                    id: '2.2', part: 'p1',
+                    title: 'RSA: p=17, q=11, a=7, P=88',
+                    question: 'Cho $p = 17, q = 11, a = 7, P = 88$. Tìm khóa công khai, khóa bí mật, mã hóa tìm $C$ và giải mã kiểm chứng $P$.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                            <li>$n = 17\\times 11 = \\mathbf{187}$; $\\Phi(n) = 16\\times 10 = \\mathbf{160}$; $b = 7^{-1} \\bmod 160 = \\mathbf{23}$.</li>
+                            <li>Khóa công khai: $(7, 187)$; Khóa riêng: $(23, 187)$.</li>
+                            <li>Mã hóa: $C = 88^7 \\bmod 187 = \\mathbf{11}$. Giải mã: $P = 11^{23} \\bmod 187 = \\mathbf{88}$.</li>
+                        </ul>`
+                },
+                {
+                    id: '2.3', part: 'p1',
+                    title: 'RSA: p=11, q=13, e=7, P=9',
+                    question: 'Cho $p = 11, q = 13, e = 7, P = 9$. Tìm khóa công khai, khóa bí mật và thực hiện mã hóa/giải mã.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                            <li>$n = 11\\times 13 = \\mathbf{143}$; $\\Phi(n) = 10\\times 12 = \\mathbf{120}$.</li>
+                            <li>Tìm $d = 7^{-1} \\bmod 120$: vì $7 \\times 103 = 721 = 6\\times 120 + 1 \\Rightarrow d = \\mathbf{103}$.</li>
+                            <li>Khóa công khai $(7, 143)$, khóa riêng $(103, 143)$. Mã hóa: $C = 9^7 \\bmod 143 = \\mathbf{48}$. Giải mã: $P = 48^{103} \\bmod 143 = \\mathbf{9}$.</li>
+                        </ul>`
+                },
+                {
+                    id: '2.4', part: 'p1',
+                    title: 'Tìm phần tử nguyên thủy của p=7',
+                    question: 'Tìm tất cả các phần tử nguyên thủy của số nguyên tố $p = 7$.',
+                    answer: `
+                        <p class="text-slate-700">Lập bảng $a^i \\bmod 7$ với $a, i \\in [1, 6]$:</p>
+                        <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                            <li>$a=3$: $3, 2, 6, 4, 5, 1$ (đủ 6 số từ 1..6 → <strong>Chọn</strong>).</li>
+                            <li>$a=5$: $5, 4, 6, 2, 3, 1$ (đủ 6 số từ 1..6 → <strong>Chọn</strong>).</li>
+                            <li>Các số 1, 2, 4, 6 bị lặp chu kỳ ngắn → Loại. Kết luận: <strong>3 và 5</strong>.</li>
+                        </ul>`
+                },
+                {
+                    id: '2.5', part: 'p1',
+                    title: 'Kiểm tra phần tử nguyên thủy của p=19',
+                    question: 'Kiểm tra các phần tử nguyên thủy của $p = 19$ (2, 3, 10, 13, 14, 15).',
+                    answer: `
+                        <p class="text-slate-700">Với $a = 2$: $2^1..2^{18} \\bmod 19 = (2,4,8,16,13,7,14,9,18,17,15,11,3,6,12,5,10,1)$ — đủ 18 số khác nhau từ 1..18.</p>
+                        <p class="text-emerald-700 font-semibold mt-1">Tương tự kiểm tra đủ chu kỳ 18, 6 phần tử nguyên thủy của 19 là: 2, 3, 10, 13, 14, 15.</p>`
+                },
+                {
+                    id: '2.6', part: 'p1',
+                    title: 'Diffie-Hellman: p=19, a=2, XA=11, XB=7',
+                    question: 'Diffie-Hellman với $p = 19, a = 2, X_A = 11, X_B = 7$. Tính $Y_A, Y_B$ và khóa chung $K$.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                            <li>$Y_A = 2^{11} \\bmod 19 = \\mathbf{15}$; &nbsp; $Y_B = 2^7 \\bmod 19 = \\mathbf{14}$.</li>
+                            <li>Khóa chung: $K = 14^{11} \\bmod 19 = 15^7 \\bmod 19 = \\mathbf{13}$.</li>
+                        </ul>`
+                },
+                {
+                    id: '2.7', part: 'p1',
+                    title: 'Diffie-Hellman: p=353, a=3, XA=97, XB=233',
+                    question: 'Diffie-Hellman với $p = 353, a = 3, X_A = 97, X_B = 233$. Nêu các bước và kết quả $Y_A = 40, Y_B = 248$, tính khóa chung $K$.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                            <li>A tính $Y_A = 3^{97} \\bmod 353 = 40$; B tính $Y_B = 3^{233} \\bmod 353 = 248$.</li>
+                            <li>A tính $K = 248^{97} \\bmod 353 = \\mathbf{160}$; B tính $K = 40^{233} \\bmod 353 = \\mathbf{160}$.</li>
+                        </ul>`
+                },
+                {
+                    id: '2.8', part: 'p1',
+                    title: 'ElGamal: P=10, p=19, a=2, XA=11, XB=7',
+                    question: 'ElGamal với $P = 10, p = 19, a = 2, X_A = 11, X_B = 7$. Tính $Y_A, Y_B, K, K^{-1}$, mã hóa $C$ và giải mã $P$.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                            <li>$Y_A = 15, Y_B = 14, K = 13, K^{-1} = 15^{11} \\bmod 19 = \\mathbf{3}$.</li>
+                            <li>Mã hóa: $C = 10\\times 13 \\bmod 19 = \\mathbf{16}$. Giải mã: $P = 16\\times 3 \\bmod 19 = \\mathbf{10}$.</li>
+                        </ul>`
+                },
+                {
+                    id: '2.9', part: 'p1',
+                    title: 'ElGamal: P=8, p=97, a=5, XA=36, YA=50, YB=44, K=75',
+                    question: 'ElGamal với $P = 8, p = 97, a = 5, X_A = 36, Y_A = 50, Y_B = 44, K = 75$. Thực hiện mã hóa và giải mã.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                            <li>Mã hóa: $C = 75 \\times 8 \\bmod 97 = 600 \\bmod 97 = \\mathbf{18}$.</li>
+                            <li>Nghịch đảo: $K^{-1} = 75^{-1} \\bmod 97 = \\mathbf{22}$ (vì $75\\times 22 = 1650 \\equiv 1$).</li>
+                            <li>Giải mã: $P = 18 \\times 22 \\bmod 97 = \\mathbf{8}$.</li>
+                        </ul>`
+                },
+                {
+                    id: '2.10', part: 'p1',
+                    title: 'ECC: Kiểm tra điểm (9,7) trên E23(1,1)',
+                    question: 'Kiểm tra điểm $P = (9, 7)$ có thuộc đường cong $E_{23}(1, 1)$ hay không và tìm điểm đối $-P$.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                            <li>VT: $7^2 \\bmod 23 = \\mathbf{3}$. VP: $(9^3 + 9 + 1) \\bmod 23 = 739 \\bmod 23 = \\mathbf{3}$. → $P(9, 7) \\in E_{23}(1, 1)$.</li>
+                            <li>Điểm đối: $-P = (9, 23 - 7) = \\mathbf{(9, 16)}$.</li>
+                        </ul>`
+                },
+                {
+                    id: '2.11', part: 'p1',
+                    title: 'ECC: Cộng P=(5,4), Q=(19,5) trên E23(1,1)',
+                    question: 'Cho $P = (5, 4), Q = (19, 5)$ trên $E_{23}(1, 1)$. Tính $R = P + Q$ và kiểm tra lại $P = R - Q$.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                            <li>$P+Q$: $\\lambda = \\frac{1}{14} \\bmod 23 = 5 \\Rightarrow x_R = 1, y_R = 16 \\Rightarrow R = \\mathbf{(1, 16)}$.</li>
+                            <li>$R - Q = (1, 16) + (19, 18)$: $\\lambda = \\frac{2}{18} = \\frac{1}{9} \\bmod 23 = 18 \\Rightarrow x_P = 5, y_P = 4 \\Rightarrow P = \\mathbf{(5, 4)}$.</li>
+                        </ul>`
+                },
+                {
+                    id: '2.12', part: 'p1',
+                    title: 'ECC: Cộng P=(3,10), Q=(9,7) trên E23(1,1)',
+                    question: 'Cho $P = (3, 10), Q = (9, 7)$ trên $E_{23}(1, 1)$. Tính $R = P + Q$ và kiểm tra $P = R - Q$.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                            <li>$R = P+Q$: $\\lambda = \\frac{7-10}{9-3} = \\frac{-1}{2} \\bmod 23 = 11 \\Rightarrow x_R = 17, y_R = 20 \\Rightarrow R = \\mathbf{(17, 20)}$.</li>
+                            <li>$R - Q = (17, 20) + (9, 16)$: $\\lambda = \\frac{4}{8} = \\frac{1}{2} \\bmod 23 = 12 \\Rightarrow x_P = 3, y_P = 10 \\Rightarrow P = \\mathbf{(3, 10)}$.</li>
+                        </ul>`
+                },
+                {
+                    id: '2.13', part: 'p1',
+                    title: 'ECC: Nhân đôi P=(5,4) trên E23(1,1)',
+                    question: 'Cho $P = (5, 4)$ trên $E_{23}(1, 1)$. Tính $R = 2P$.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                            <li>$\\lambda = \\frac{3\\cdot 5^2 + 1}{2\\cdot 4} \\bmod 23 = \\frac{76}{8} \\bmod 23 = \\frac{7}{8} \\bmod 23 = 7\\times 3 \\bmod 23 = \\mathbf{21}$ (do $8^{-1} \\bmod 23 = 3$).</li>
+                            <li>$x_R = (21^2 - 10) \\bmod 23 = \\mathbf{17}$; &nbsp; $y_R = (21(5 - 17) - 4) \\bmod 23 = \\mathbf{20}$.</li>
+                            <li>Kết luận: $2P = \\mathbf{(17, 20)}$.</li>
+                        </ul>`
+                },
+                {
+                    id: '2.14', part: 'p1',
+                    title: 'ECC: Nhân đôi P=(3,10) trên E23(1,1)',
+                    question: 'Cho $P = (3, 10)$ trên $E_{23}(1, 1)$. Tính $R = 2P$.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                            <li>$\\lambda = \\frac{3\\cdot 3^2 + 1}{2\\cdot 10} \\bmod 23 = \\frac{5}{20} = \\frac{1}{4} \\bmod 23 = \\mathbf{6}$.</li>
+                            <li>$x_R = (36 - 6) \\bmod 23 = \\mathbf{7}$; &nbsp; $y_R = (6(3 - 7) - 10) \\bmod 23 = \\mathbf{12}$.</li>
+                            <li>Kết luận: $2P = \\mathbf{(7, 12)}$.</li>
+                        </ul>`
+                },
+                {
+                    id: '2.15', part: 'p1',
+                    title: 'ECC: Mã hóa & giải mã P=(3,10) với K=(9,7)',
+                    question: 'Mã hóa và giải mã điểm $P = (3, 10)$ trên $E_{23}(1, 1)$ với khóa $K = (9, 7)$ theo công thức $C = P + K$.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                            <li>Mã hóa: $C = (3, 10) + (9, 7) = \\mathbf{(17, 20)}$.</li>
+                            <li>Giải mã: $-K = (9, 16) \\Rightarrow P = (17, 20) + (9, 16) = \\mathbf{(3, 10)}$.</li>
+                        </ul>`
+                },
+                {
+                    id: '2.16', part: 'p1',
+                    title: 'ECC: Mã hóa/giải mã chuỗi HELLO trên E23(1,1)',
+                    question: 'Mã hóa/giải mã chuỗi "HELLO" trên $E_{23}(1, 1)$ với $G=(3,10), n_A=9, n_B=18$ ($P_A=(0,1), P_B=(6,19), K=(12,19)$).',
+                    answer: `
+                        <p class="text-slate-700">Cộng từng điểm $P_i$ với $K=(12,19)$: H$(5,4)\\to(12,4)$; E$(3,10)\\to(9,7)$; L$(7,11)\\to(13,7)$; L$(7,11)\\to(13,7)$; O$(9,16)\\to(3,13)$. Giải mã: cộng với $-K=(12,4)$ thu lại đúng "HELLO".</p>`
+                },
+                {
+                    id: '2.17', part: 'p1',
+                    title: 'ECC: Mã hóa/giải mã số nguyên P=8 trên E23(1,1)',
+                    question: 'Mã hóa/giải mã số nguyên $P = 8$ ứng với điểm $(5, 19)$ trên $E_{23}(1, 1)$ với $G=(3,10), n_A=8, n_B=5$.',
+                    answer: `
+                        <p class="text-slate-700">Khóa chung $K = (5, 4)$. Vì $(5, 19)$ và $(5, 4)$ đối nhau nên $C = P + K = \\mathbf{O}$. Giải mã: $P = O + (-K) = O + (5, 19) = \\mathbf{(5, 19)} \\approx 8$.</p>`
+                },
+                {
+                    id: '2.18', part: 'p1',
+                    title: 'ECC: Trao đổi khóa trên E211(0,-4)',
+                    question: 'Trao đổi khóa kiểu Diffie-Hellman trên $E_{211}(0, -4), G=(2,2), n=240, n_A=121, n_B=203$.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                            <li>A tính $P_A = 121 \\cdot (2, 2)$; B tính $P_B = 203 \\cdot (2, 2)$.</li>
+                            <li>Khóa chung: $K = 121 \\cdot P_B = 203 \\cdot P_A = \\mathbf{(161, 69)}$ (theo ví dụ slide).</li>
+                        </ul>`
+                },
+                {
+                    id: '2.19', part: 'p1',
+                    title: 'Mô phỏng Feistel 2 vòng (16-bit)',
+                    question: 'Mô phỏng Feistel 2 vòng với $L_0 = 2, R_0 = 5, K_0 = 3$, biết $K_i = K_0 \\ll i$, $F(R, K) = R + K$.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                            <li>Vòng 1: $K_1 = 6, F = 5+6=11 \\Rightarrow L_1 = 5, R_1 = 2 \\oplus 11 = \\mathbf{9}$.</li>
+                            <li>Vòng 2: $K_2 = 12, F = 9+12=21 \\Rightarrow L_2 = 9, R_2 = 5 \\oplus 21 = \\mathbf{16}$.</li>
+                        </ul>`
+                },
+                {
+                    id: '2.20', part: 'p1',
+                    title: 'Mô phỏng khởi tạo và sinh khóa luồng RC4',
+                    question: 'Viết mã giả mô phỏng khởi tạo KSA, sinh khóa luồng PRGA và mã hóa/giải mã của RC4.',
+                    answer: `
+                        <pre class="bg-slate-100 p-2 rounded text-xs font-mono text-slate-800 overflow-x-auto">// KSA: for i=0..255: S[i]=i; T[i]=K[i%len];
+j=0; for i=0..255: j=(j+S[i]+T[i])%256; Swap(S[i],S[j]);
+// PRGA: i=0; j=0;
+for b in data: i=(i+1)%256; j=(j+S[i])%256; Swap(S[i],S[j]);
+  k = S[(S[i]+S[j])%256]; out = b XOR k;</pre>`
+                },
+
+                // --- PHẦN 2 (7 câu mới từ Phan02_1, Phan02_2, Phan02_3) ---
+                {
+                    id: '2.21', part: 'p2',
+                    title: 'Sơ đồ chứng thực nguồn gốc và nội dung',
+                    question: 'Vẽ/mô tả sơ đồ và các bước chứng thực nguồn gốc và chứng thực nội dung bằng mật mã bất đối xứng + hàm Hash.',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                            <li><strong>Chứng thực nguồn gốc (chỉ dùng RSA):</strong> Bob mã hóa plaintext bằng khóa riêng $K_2$: $C = E(K_2, P)$ gửi đi. Người nhận dùng khóa công khai của Bob $K_1$ giải mã: $P = D(K_1, C)$.</li>
+                            <li><strong>Chứng thực nội dung (Hash + bất đối xứng):</strong> Người gửi tính $H(M)$, mã hóa thành $E(K_E, H(M))$, gửi kèm $M \\parallel E(K_E, H(M))$. Người nhận tính lại $H(M)$ và giải mã $D(K_D, E(K_E, H(M)))$, nếu bằng nhau thì nội dung toàn vẹn.</li>
+                        </ul>`
+                },
+                {
+                    id: '2.22', part: 'p2',
+                    title: '5 bước SSL Record và cấu trúc Header',
+                    question: 'Trình bày 5 bước xử lý dữ liệu của giao thức SSL Record và cấu trúc Header bản ghi SSL.',
+                    answer: `
+                        <ol class="list-decimal pl-5 space-y-1 text-slate-700">
+                            <li><strong>Phân đoạn:</strong> Chia dữ liệu ứng dụng thành khối ≤ $2^{14}$ byte.</li>
+                            <li><strong>Nén:</strong> Nén khối (tùy chọn).</li>
+                            <li><strong>Nối với MAC:</strong> Tính mã MAC của khối và ghép vào cuối.</li>
+                            <li><strong>Mã hóa:</strong> Mã hóa đối xứng toàn bộ khối + MAC.</li>
+                            <li><strong>Chèn Header (4 trường):</strong> Content Type (8b), Major Version (8b), Minor Version (8b), Compressed Length (16b).</li>
+                        </ol>`
+                },
+                {
+                    id: '2.23', part: 'p2',
+                    title: '4 pha trao đổi thông điệp SSL Handshake',
+                    question: 'Mô tả chi tiết 4 pha trao đổi thông điệp của giao thức SSL Handshake (từ client_hello đến finished).',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                            <li><strong>Pha 1:</strong> <code>client_hello</code>, <code>server_hello</code> (dàn xếp phiên bản, sessionID, bộ mã hóa, tham số ngẫu nhiên).</li>
+                            <li><strong>Pha 2:</strong> Server gửi <code>certificate</code>, <code>server_key_exchange</code>, <code>certificate_request</code> (tùy chọn) và <code>server_hello_done</code>.</li>
+                            <li><strong>Pha 3:</strong> Client gửi <code>certificate</code> (tùy chọn), <code>client_key_exchange</code> và <code>certificate_verify</code> (tùy chọn).</li>
+                            <li><strong>Pha 4:</strong> Hai bên gửi <code>change_cipher_spec</code> và <code>finished</code> để chuyển sang truyền dữ liệu an toàn.</li>
+                        </ul>`
+                },
+                {
+                    id: '2.24', part: 'p2',
+                    title: 'Sơ đồ kiểm tra Chữ ký kép (Dual Signature)',
+                    question: 'Vẽ/mô tả sơ đồ kiểm tra Chữ ký kép (Dual Signature) tại NGƯỜI BÁN và tại CỔNG THANH TOÁN (bài tập slide Phan02_1).',
+                    answer: `
+                        <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                            <li><strong>Tại Người bán:</strong> Nhận $OI, PIMD, DS, PU_c$. Tính $H(PIMD \\parallel H(OI))$ và $D(PU_c, DS)$. Nếu bằng nhau → hợp lệ.</li>
+                            <li><strong>Tại Cổng thanh toán:</strong> Nhận $PI, OIMD, DS, PU_c$. Tính $H(H(PI) \\parallel OIMD)$ và $D(PU_c, DS)$. Nếu bằng nhau → hợp lệ.</li>
+                        </ul>`
+                },
+                {
+                    id: '2.25', part: 'p2',
+                    title: 'Cấu trúc bảng lưu trữ mật khẩu an toàn',
+                    question: 'Viết cấu trúc/định dạng bảng file lưu trữ mật khẩu an toàn sử dụng kết hợp Hash nhanh + Hash chậm + Salt và giải pháp Hash + AES với Pepper.',
+                    answer: `
+                        <div class="overflow-x-auto text-sm">
+                            <table class="w-full border border-slate-200 text-center">
+                                <thead class="bg-slate-100"><tr><th class="p-1.5 border">Tên đăng nhập</th><th class="p-1.5 border">Salt</th><th class="p-1.5 border">Hash nhanh + chậm</th><th class="p-1.5 border">Hash + AES (Pepper K)</th></tr></thead>
+                                <tbody>
+                                    <tr><td class="p-1 border">Binhpt</td><td class="p-1 border font-mono">9753</td><td class="p-1 border font-mono">H(SHA(pass)||9753)</td><td class="p-1 border font-mono">AES(K, H(pass||9753))</td></tr>
+                                    <tr><td class="p-1 border">Thaont</td><td class="p-1 border font-mono">1328</td><td class="p-1 border font-mono">H(SHA(pass)||1328)</td><td class="p-1 border font-mono">AES(K, H(pass||1328))</td></tr>
+                                </tbody>
+                            </table>
+                        </div>`
+                },
+                {
+                    id: '2.26', part: 'p2',
+                    title: 'Tính toán số dư Bitcoin từ danh sách giao dịch',
+                    question: 'Tính số dư Bitcoin của người dùng A từ danh sách: GD1 nhận 1 BTC, GD2 nhận 3 BTC, GD3 gửi 2 BTC, GD4 nhận 1.5 BTC, phí 0.1 BTC.',
+                    answer: `
+                        <p class="text-slate-700">Tổng BTC nhận vào: $1 + 3 + 1.5 = \\mathbf{5.5\\text{ BTC}}$.</p>
+                        <p class="text-slate-700">Tổng BTC chi ra (gửi + phí): $2 + 0.1 = \\mathbf{2.1\\text{ BTC}}$.</p>
+                        <p class="text-emerald-700 font-semibold mt-1">Số dư còn lại của A: $5.5 - 2.1 = \\mathbf{3.4\\text{ BTC}}$.</p>`
+                },
+                {
+                    id: '2.27', part: 'p2',
+                    title: 'Sơ đồ sửa đổi giao dịch Tx0 trong Blockchain',
+                    question: 'Giải thích bằng sơ đồ quá trình kẻ tấn công phải tính lại mã hash / Merkle Root / Nonce nếu sửa 1 giao dịch $Tx_0$ trong khối thứ $k$.',
+                    answer: `
+                        <div class="text-sm text-slate-700 space-y-1.5">
+                            <p class="font-mono bg-slate-100 p-2 rounded">Sửa Tx0 → Hash0 đổi → Hash01 đổi → Merkle Root khối k đổi → Header khối k đổi → Tính lại Nonce khối k → Previous Hash khối k+1 không khớp → Tính lại toàn bộ khối k+1, k+2, ..., hiện tại!</p>
+                            <p>Ngoài ra còn phải đạt được <strong>đồng thuận &gt;50% số nút</strong> trên toàn mạng nên gần như bất khả thi.</p>
+                        </div>`
+                }
+            ],
+
+            // ==================== CÂU 3: GIẢI PHÁP THỰC TẾ (20 câu) ====================
+            q3: [
+                // --- 10 câu cũ (Phần 1 + 2.phao.docx) ---
+                {
+                    id: '3.1', part: 'p2',
+                    title: 'Blockchain quản lý quỹ từ thiện minh bạch',
+                    question: 'Một tổ chức phi chính phủ muốn huy động quyên góp từ thiện và đảm bảo minh bạch, tin cậy. Hãy đề xuất giải pháp ứng dụng công nghệ Blockchain.',
+                    answer: `<p class="text-slate-700">Xây dựng Blockchain ghi nhận công khai mọi giao dịch thu/chi (public key, số tiền, thời gian, mục đích, chữ ký số người duyệt). Tính <strong>minh bạch, bất biến và phi tập trung</strong> giúp mọi người tự giám sát mà không sợ tổ chức gian lận.</p>`
+                },
+                {
+                    id: '3.2', part: 'p2',
+                    title: 'Blockchain quản lý hồ sơ nhân viên',
+                    question: 'Một công ty muốn quản lý hồ sơ nhân viên toàn vẹn, bảo mật và cho phép nhân viên tự truy cập. Đề xuất giải pháp Blockchain.',
+                    answer: `<p class="text-slate-700">Kết hợp <strong>On-chain</strong> (lưu public key nhân viên, mã hash hồ sơ, lịch sử thay đổi có chữ ký số) và <strong>Off-chain</strong> (lưu hồ sơ gốc đã mã hóa tại kho riêng). Nhân viên dùng private key để xác thực và xem hồ sơ.</p>`
+                },
+                {
+                    id: '3.3', part: 'p2',
+                    title: 'Phát hành Token nội bộ cho doanh nghiệp',
+                    question: 'Một công ty muốn phát hành token riêng trong hệ sinh thái. Phân tích lợi ích, thách thức và lưu ý khi thiết kế.',
+                    answer: `<p class="text-slate-700"><strong>Lợi ích:</strong> Gắn kết khách hàng, minh bạch, có thể huy động vốn. <strong>Thách thức:</strong> Pháp lý, biến động giá, chi phí kỹ thuật và bảo mật. <strong>Lưu ý:</strong> Thiết kế tổng cung, cơ chế phân phối, ví lạnh và tuân thủ pháp luật.</p>`
+                },
+                {
+                    id: '3.4', part: 'p2',
+                    title: 'Bảo mật mật khẩu hệ thống điểm thi đại học',
+                    question: 'Đề xuất giải pháp lưu trữ &amp; bảo mật mật khẩu cho hệ thống quản lý điểm thi đại học trực tuyến.',
+                    answer: `<p class="text-slate-700">Dùng <strong>Hash chậm (Bcrypt/PBKDF2/Scrypt) + Salt + Pepper</strong> (kèm hash nhanh SHA bên ngoài chống DoS). Định dạng: <code>username | randomSalt | H(Pepper || H_slow(SHA(pass) || salt))</code>.</p>`
+                },
+                {
+                    id: '3.5', part: 'p2',
+                    title: 'Thanh toán thẻ cho cửa hàng nhỏ không lưu số thẻ',
+                    question: 'Một cửa hàng trực tuyến nhỏ muốn tích hợp thanh toán thẻ tín dụng nhưng không muốn lưu số thẻ khách hàng. Đề xuất giải pháp.',
+                    answer: `<p class="text-slate-700">Dùng <strong>Payment Gateway hỗ trợ Tokenization</strong> (nhúng form/iframe). Khách nhập thẻ vào cổng thanh toán → TSP trả về Token vô hại cho cửa hàng lưu trữ để dùng cho các lần giao dịch sau.</p>`
+                },
+                {
+                    id: '3.6', part: 'p2',
+                    title: 'Nâng cao bảo mật app thanh toán chống Replay Token',
+                    question: 'Đề xuất giải pháp nâng cao bảo mật ứng dụng thanh toán di động tương tự Samsung Pay để chống đánh cắp &amp; tái sử dụng Token.',
+                    answer: `<p class="text-slate-700">Kết hợp <strong>Tokenization + Dynamic Cryptogram</strong> (mã giao dịch ngẫu nhiên dùng 1 lần) + <strong>Device Binding</strong> (liên kết chặt với thiết bị như Apple Pay).</p>`
+                },
+                {
+                    id: '3.7', part: 'p1',
+                    title: 'Chọn mật mã luồng/khối cho kênh thời gian thực vs CSDL',
+                    question: 'Lựa chọn thuật toán mật mã tối ưu để mã hóa dữ liệu truyền trên kênh thời gian thực (WiFi/TLS) so với mã hóa file/CSDL lớn.',
+                    answer: `<p class="text-slate-700">Truyền thời gian thực: <strong>mật mã luồng</strong> (ChaCha20/Salsa20, tránh RC4). File/CSDL/email: <strong>mật mã khối AES-128/256</strong> (CBC/CTR).</p>`
+                },
+                {
+                    id: '3.8', part: 'p1',
+                    title: 'Phân phối khóa bí mật giữa 2 chi nhánh qua Internet',
+                    question: 'Giải pháp phân phối khóa bí mật an toàn giữa 2 chi nhánh công ty qua mạng Internet không an toàn.',
+                    answer: `<p class="text-slate-700">Dùng <strong>mật mã lai (Hybrid)</strong>: trao đổi khóa phiên $K$ bằng <strong>Diffie-Hellman/ECDH hoặc RSA</strong> (có xác thực chữ ký số chống MitM), sau đó mã hóa dữ liệu bằng <strong>AES</strong> với khóa $K$.</p>`
+                },
+                {
+                    id: '3.9', part: 'p1',
+                    title: 'Chọn độ dài khóa cho thiết bị IoT tài nguyên yếu',
+                    question: 'Chọn độ dài khóa tương đương giữa ECC, RSA và đối xứng cho thiết bị IoT tài nguyên hạn chế.',
+                    answer: `<p class="text-slate-700">Nên chọn <strong>ECC</strong> (ví dụ ECC 224-bit ≈ RSA 2048-bit; ECC 256-bit ≈ RSA 3072-bit ≈ AES 128-bit) để tiết kiệm CPU, bộ nhớ và pin.</p>`
+                },
+                {
+                    id: '3.10', part: 'p1',
+                    title: 'Nâng cấp hệ thống cũ từ DES an toàn & tương thích ngược',
+                    question: 'Bảo mật giao dịch và tránh tấn công Brute-force / Meet-in-the-Middle cho hệ thống cũ vẫn dùng DES.',
+                    answer: `<p class="text-slate-700">Trước mắt nâng cấp lên <strong>3DES 3 khóa (168-bit) cấu trúc E-D-E</strong> để tương thích ngược dữ liệu cũ. Lâu dài chuyển sang <strong>AES-128/256</strong>. Tuyệt đối tránh 2DES.</p>`
+                },
+
+                // --- 10 câu mới từ Phan02_1, Phan02_2, Phan02_3 ---
+                {
+                    id: '3.11', part: 'p2',
+                    title: 'Lưu thẻ tín dụng trên Shopee / Lazada',
+                    question: 'Giải pháp bảo mật cho website thương mại điện tử (như Shopee, Lazada) khi người dùng chọn "Lưu thẻ tín dụng" cho lần mua sau.',
+                    answer: `<p class="text-slate-700">Sàn TMĐT <strong>không lưu trực tiếp số thẻ</strong> mà liên kết với <strong>Cổng thanh toán/TSP hỗ trợ Tokenization</strong>. Hệ thống chỉ lưu Token (kèm 4 số cuối để người dùng phân biệt thẻ) và yêu cầu xác thực OTP/CVV khi thanh toán.</p>`
+                },
+                {
+                    id: '3.12', part: 'p2',
+                    title: 'Bài học từ vụ tấn công MST trên Samsung Pay',
+                    question: 'Bài học rút ra từ vụ thử nghiệm tấn công đọc trộm Token + Cryptogram qua công nghệ MST của Samsung Pay và biện pháp phòng chống.',
+                    answer: `<p class="text-slate-700"><strong>Bài học:</strong> Công nghệ cũ (MST từ tính) dễ bị nghe lén sóng từ gần. <strong>Phòng chống:</strong> Ưu tiên chuyển sang <strong>NFC</strong> có mã hóa, giới hạn thời gian sống ngắn của Cryptogram, kết hợp xác thực sinh trắc học và gắn khóa với phần cứng thiết bị.</p>`
+                },
+                {
+                    id: '3.13', part: 'p2',
+                    title: 'Khắc phục tấn công DoS vào chức năng đăng nhập dùng Bcrypt',
+                    question: 'Một hệ thống web bị tấn công DoS vào chức năng đăng nhập do dùng thuật toán Hash chậm (Bcrypt). Hãy đề xuất giải pháp khắc phục.',
+                    answer: `<p class="text-slate-700">Tiền xử lý bằng hàm <strong>hash nhanh (SHA-256/512)</strong> để rút gọn mật khẩu về độ dài cố định trước khi đưa vào Bcrypt: <code>Bcrypt(SHA(pass) || salt)</code>; kết hợp giới hạn độ dài mật khẩu đầu vào và rate-limiting/captcha.</p>`
+                },
+                {
+                    id: '3.14', part: 'p2',
+                    title: 'Kiến trúc On-chain / Off-chain cho app bán video âm nhạc',
+                    question: 'Thiết kế kiến trúc ứng dụng bán video âm nhạc bản quyền sử dụng Blockchain (xác định rõ dữ liệu nào lưu On-chain, dữ liệu nào lưu Off-chain).',
+                    answer: `<p class="text-slate-700"><strong>On-chain:</strong> Thông tin giao dịch mua bán (tên video, số tiền, địa chỉ ví người mua/bán, thời gian, mã hash bản quyền). <strong>Off-chain:</strong> File nội dung video dung lượng lớn lưu trên server/CDN riêng.</p>`
+                },
+                {
+                    id: '3.15', part: 'p2',
+                    title: 'Kiến trúc On-chain / Off-chain cho Game Crypto',
+                    question: 'Thiết kế kiến trúc ứng dụng Game Crypto có giao dịch vật phẩm số đảm bảo vừa minh bạch vừa tốc độ cao.',
+                    answer: `<p class="text-slate-700"><strong>On-chain:</strong> Quyền sở hữu và lịch sử giao dịch Crypto, trao đổi vật phẩm NFT (cần minh bạch, chống giả mạo). <strong>Off-chain:</strong> Dữ liệu đồ họa, trạng thái chơi game cần tốc độ tương tác nhanh và dung lượng lớn.</p>`
+                },
+                {
+                    id: '3.16', part: 'p2',
+                    title: 'Lộ trình tuân thủ PCI DSS cho Fintech/Ngân hàng',
+                    question: 'Một ngân hàng/công ty fintech chuẩn bị kết nối thanh toán Visa/MasterCard. Hãy đề xuất lộ trình tuân thủ tiêu chuẩn PCI DSS.',
+                    answer: `<p class="text-slate-700">Triển khai đồng bộ <strong>6 nhóm / 12 yêu cầu PCI DSS</strong>: dựng tường lửa &amp; đổi mật khẩu mặc định; mã hóa dữ liệu thẻ khi lưu &amp; truyền (SSL/TLS); cập nhật antivirus &amp; vá lỗi; phân quyền chặt, cấp ID duy nhất &amp; bảo vệ vật lý; ghi log &amp; kiểm thử định kỳ; ban hành chính sách &amp; đào tạo nhân viên.</p>`
+                },
+                {
+                    id: '3.17', part: 'p2',
+                    title: 'Bảo vệ quyền riêng tư khi mua online (SET & Chữ ký kép)',
+                    question: 'Thiết kế giải pháp bảo vệ quyền riêng tư khi mua hàng online: Người bán không biết số thẻ, Ngân hàng không biết chi tiết đơn hàng.',
+                    answer: `<p class="text-slate-700">Áp dụng giao thức <strong>SET và Chữ ký kép (Dual Signature)</strong>: $DS = E(PR_c, [H(H(PI) \\parallel H(OI))])$. Người bán nhận $OI + PIMD + DS$, còn cổng thanh toán nhận $PI$ (đã mã hóa phong bì số) $+ OIMD + DS$ để tự xác minh tính liên kết.</p>`
+                },
+                {
+                    id: '3.18', part: 'p2',
+                    title: 'Chọn nền tảng phát hành Token nội bộ nhanh, rẻ',
+                    question: 'Một doanh nghiệp muốn phát hành Token nội bộ nhanh chóng không tốn chi phí đào như Bitcoin. Nên chọn nền tảng nào và công nghệ gì?',
+                    answer: `<p class="text-slate-700">Dùng <strong>Smart Contract</strong> trên <strong>Ethereum</strong> (chuẩn ERC20, phổ biến nhất) hoặc <strong>Solana</strong> (tốc độ giao dịch nhanh nhất, phí rẻ nhất hiện nay) để khởi tạo token bằng vài dòng lệnh mà không cần đào.</p>`
+                },
+                {
+                    id: '3.19', part: 'p2',
+                    title: 'Tư vấn lưu trữ lượng lớn tiền mã hóa an toàn',
+                    question: 'Người dùng sở hữu lượng lớn tiền mã hóa (BTC/ETH) đang phân vân giữa lưu trên sàn, ví nóng và ví lạnh. Hãy tư vấn và giải thích tại sao mất Private Key là mất vĩnh viễn.',
+                    answer: `<p class="text-slate-700">Nên dùng <strong>ví lạnh</strong> (lưu Private Key offline như USB phần cứng/giấy QR) để tránh bị hacker tấn công. Vì không có máy chủ trung gian khôi phục mật khẩu, <strong>Private Key</strong> là bằng chứng duy nhất để ký giao dịch — mất Private Key đồng nghĩa mất quyền sở hữu tiền vĩnh viễn.</p>`
+                },
+                {
+                    id: '3.20', part: 'p2',
+                    title: 'Giải pháp nếu SHA-256 và ECDSA của Bitcoin bị đe dọa',
+                    question: 'Nếu một ngày thuật toán mã hóa hiện tại của Bitcoin (SHA-256 và ECDSA) bị máy tính lượng tử đe dọa hoặc lạc hậu, cộng đồng có thể làm gì?',
+                    answer: `<p class="text-slate-700">Thực hiện nâng cấp giao thức đồng thuận (soft fork / hard fork) để chuyển sang các thuật toán <strong>mật mã hậu lượng tử (Post-Quantum Cryptography)</strong> và hàm băm có độ dài đầu ra lớn hơn (như SHA-512 hoặc họ SHA-3), sau đó yêu cầu người dùng di chuyển số dư sang địa chỉ ví mới.</p>`
+                }
+            ]
+        };
+
+        // ============================================================
+        // 2. QUẢN LÝ TRẠNG THÁI & LƯU NHÁP LOCALSTORAGE
+        // ============================================================
+        let currentView = 'exam';
+        let currentBankGroup = 'all';
+        let currentMode = 'practice';
+        let mockSubmitted = false;
+        let currentExam = { code: '', q1: null, q2: null, q3: null };
+        let timerSeconds = 60 * 60;
+        let timerInterval = null;
+        let timerRunning = false;
+        const STORAGE_KEY = 'applied_crypto_exam_state_v3';
+        const DRAFTS_BY_ID_KEY = 'applied_crypto_drafts_by_id_v3';
+
+        function getDraftsById() {
+            try { return JSON.parse(localStorage.getItem(DRAFTS_BY_ID_KEY) || '{}'); }
+            catch (e) { return {}; }
+        }
+
+        function saveDraftForQuestion(qId, value) {
+            try {
+                const map = getDraftsById();
+                map[qId] = value;
+                localStorage.setItem(DRAFTS_BY_ID_KEY, JSON.stringify(map));
+            } catch (e) {}
+        }
+
+        function typesetMath() {
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise().catch(() => {});
+            }
+        }
+
+        function saveDrafts() {
+            try {
+                const q1Val = document.getElementById('draft-q1')?.value || '';
+                const q2Val = document.getElementById('draft-q2')?.value || '';
+                const q3Val = document.getElementById('draft-q3')?.value || '';
+                if (currentExam.q1) saveDraftForQuestion(currentExam.q1.id, q1Val);
+                if (currentExam.q2) saveDraftForQuestion(currentExam.q2.id, q2Val);
+                if (currentExam.q3) saveDraftForQuestion(currentExam.q3.id, q3Val);
+
+                const payload = {
+                    code: currentExam.code,
+                    scope: document.getElementById('exam-scope')?.value || 'all',
+                    q1Id: currentExam.q1?.id,
+                    q2Id: currentExam.q2?.id,
+                    q3Id: currentExam.q3?.id
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+            } catch (e) {}
+        }
+
+        function loadSavedState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) { return null; }
+        }
+
+        function randomItem(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        function getFilteredPool(group, scope) {
+            if (scope === 'all') return QUESTION_BANK[group];
+            return QUESTION_BANK[group].filter(q => q.part === scope);
+        }
+
+        function generateExamCode() {
+            return `MM${Math.floor(100 + Math.random() * 900)}`;
+        }
+
+        function generateNewExam() {
+            const scope = document.getElementById('exam-scope')?.value || 'all';
+            currentExam = {
+                code: generateExamCode(),
+                q1: randomItem(getFilteredPool('q1', scope)),
+                q2: randomItem(getFilteredPool('q2', scope)),
+                q3: randomItem(getFilteredPool('q3', scope))
+            };
+            mockSubmitted = false;
+            document.getElementById('exam-code').textContent = `#${currentExam.code}`;
+            const map = getDraftsById();
+            renderExamQuestions({
+                q1: map[currentExam.q1.id] || '',
+                q2: map[currentExam.q2.id] || '',
+                q3: map[currentExam.q3.id] || ''
+            });
+            saveDrafts();
+            updateUIStatus();
+            if (currentMode === 'mock') {
+                resetTimer();
+                const btn = document.getElementById('btn-submit-mock');
+                btn.textContent = 'Nộp bài & Hiện đáp án';
+                btn.classList.replace('bg-slate-400', 'bg-emerald-600');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function partBadge(part) {
+            return part === 'p1'
+                ? '<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200 text-xs font-semibold">Phần 1</span>'
+                : '<span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold">Phần 2</span>';
+        }
+
+        function renderExamQuestions(drafts = { q1: '', q2: '', q3: '' }) {
+            const container = document.getElementById('exam-questions');
+            const items = [
+                { key: 'q1', label: 'Câu 1', tag: 'Lý thuyết', color: 'bg-blue-50 text-blue-700 border-blue-200', data: currentExam.q1 },
+                { key: 'q2', label: 'Câu 2', tag: 'Tính toán & Sơ đồ', color: 'bg-amber-50 text-amber-700 border-amber-200', data: currentExam.q2 },
+                { key: 'q3', label: 'Câu 3', tag: 'Giải pháp thực tế', color: 'bg-emerald-50 text-emerald-700 border-emerald-200', data: currentExam.q3 }
+            ];
+
+            container.innerHTML = items.map(item => `
+                <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="p-4 sm:p-5 border-b border-slate-100 bg-slate-50/60">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">${item.label}</span>
+                                <span class="px-2.5 py-1 rounded-lg border text-xs font-semibold ${item.color}">${item.tag}</span>
+                                ${partBadge(item.data.part)}
+                            </div>
+                            <span class="text-xs font-mono text-slate-400">Mã câu: ${item.data.id}</span>
+                        </div>
+                        <p class="text-slate-900 font-semibold text-base sm:text-lg leading-relaxed">${item.data.question}</p>
+                    </div>
+
+                    <div class="p-4 sm:p-5 space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="draft-${item.key}" class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Giấy nháp / Tóm tắt bài viết tay</label>
+                                <span class="text-xs text-slate-400">Tự động lưu theo mã câu ${item.data.id}</span>
+                            </div>
+                            <textarea
+                                id="draft-${item.key}"
+                                oninput="saveDrafts()"
+                                rows="6"
+                                placeholder="Gõ dàn ý, các bước tính toán hoặc giải pháp của bạn tại đây..."
+                                class="w-full rounded-xl border border-slate-200 px-4 text-slate-800 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 lined-paper resize-y"
+                            >${drafts[item.key] || ''}</textarea>
+                        </div>
+
+                        <div id="action-${item.key}" class="${currentMode === 'practice' ? '' : 'hidden'}">
+                            <button
+                                onclick="toggleAnswer('${item.key}')"
+                                id="btn-ans-${item.key}"
+                                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 font-semibold text-sm border border-slate-200 hover:border-indigo-200 transition">
+                                <span>Xem đáp án / Gợi ý chấm điểm</span>
+                            </button>
+                        </div>
+
+                        <div id="ans-box-${item.key}" class="${(currentMode === 'mock' && mockSubmitted) ? '' : 'hidden'} rounded-xl bg-emerald-50/70 border border-emerald-200 p-4 sm:p-5 fade-in">
+                            <div class="flex items-center gap-2 text-emerald-800 font-bold text-sm mb-2">
+                                Đáp án mẫu / Gợi ý chấm điểm
+                            </div>
+                            <div class="text-sm sm:text-base leading-relaxed text-slate-800">
+                                ${item.data.answer}
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            typesetMath();
+        }
+
+        function toggleAnswer(key) {
+            const box = document.getElementById(`ans-box-${key}`);
+            const btn = document.getElementById(`btn-ans-${key}`).querySelector('span');
+            if (box.classList.contains('hidden')) {
+                box.classList.remove('hidden');
+                btn.textContent = 'Ẩn đáp án';
+                typesetMath();
+            } else {
+                box.classList.add('hidden');
+                btn.textContent = 'Xem đáp án / Gợi ý chấm điểm';
+            }
+        }
+
+        function setMode(mode) {
+            currentMode = mode;
+            const pBtn = document.getElementById('mode-practice');
+            const mBtn = document.getElementById('mode-mock');
+            const submitBar = document.getElementById('mock-submit-bar');
+
+            if (mode === 'practice') {
+                pBtn.className = 'px-3 py-1 rounded-md text-xs sm:text-sm font-semibold transition bg-white text-emerald-700 shadow-sm';
+                mBtn.className = 'px-3 py-1 rounded-md text-xs sm:text-sm font-medium transition text-slate-600 hover:text-slate-900';
+                submitBar.classList.add('hidden');
+                ['q1', 'q2', 'q3'].forEach(k => document.getElementById(`action-${k}`)?.classList.remove('hidden'));
+            } else {
+                mBtn.className = 'px-3 py-1 rounded-md text-xs sm:text-sm font-semibold transition bg-white text-indigo-700 shadow-sm';
+                pBtn.className = 'px-3 py-1 rounded-md text-xs sm:text-sm font-medium transition text-slate-600 hover:text-slate-900';
+                submitBar.classList.remove('hidden');
+                ['q1', 'q2', 'q3'].forEach(k => {
+                    document.getElementById(`action-${k}`)?.classList.add('hidden');
+                    if (!mockSubmitted) document.getElementById(`ans-box-${k}`)?.classList.add('hidden');
+                });
+            }
+            updateUIStatus();
+        }
+
+        function submitMockExam() {
+            mockSubmitted = true;
+            pauseTimer();
+            ['q1', 'q2', 'q3'].forEach(k => document.getElementById(`ans-box-${k}`)?.classList.remove('hidden'));
+            const btn = document.getElementById('btn-submit-mock');
+            btn.textContent = 'Đã nộp bài (Đang hiện đáp án)';
+            btn.classList.replace('bg-emerald-600', 'bg-slate-400');
+            updateUIStatus();
+            typesetMath();
+        }
+
+        function updateUIStatus() {
+            const text = document.getElementById('status-text');
+            if (currentMode === 'practice') text.textContent = 'Chế độ Luyện tập: Xem đáp án từng câu';
+            else if (mockSubmitted) text.textContent = 'Đã nộp bài thi thử • Đã mở khóa đáp án cả 3 câu';
+            else text.textContent = 'Chế độ Thi thử 60 phút: Đang ẩn đáp án';
+        }
+
+        // ============================================================
+        // 3. ĐỒNG HỒ ĐẾM NGƯỢC 60 PHÚT
+        // ============================================================
+        function renderTimer() {
+            const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+            const secs = String(timerSeconds % 60).padStart(2, '0');
+            document.getElementById('timer-display').textContent = `${mins}:${secs}`;
+        }
+
+        function toggleTimer() {
+            if (timerRunning) {
+                pauseTimer();
+            } else {
+                timerRunning = true;
+                document.getElementById('btn-timer-toggle').textContent = 'Tạm dừng';
+                timerInterval = setInterval(() => {
+                    if (timerSeconds > 0) {
+                        timerSeconds--;
+                        renderTimer();
+                    } else {
+                        pauseTimer();
+                        if (currentMode === 'mock' && !mockSubmitted) submitMockExam();
+                    }
+                }, 1000);
+            }
+        }
+
+        function pauseTimer() {
+            timerRunning = false;
+            clearInterval(timerInterval);
+            document.getElementById('btn-timer-toggle').textContent = 'Bắt đầu';
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            timerSeconds = 60 * 60;
+            renderTimer();
+        }
+
+        // ============================================================
+        // 4. CHUYỂN TAB & NGÂN HÀNG 85 CÂU
+        // ============================================================
+        function switchView(view) {
+            currentView = view;
+            const examEl = document.getElementById('view-exam');
+            const bankEl = document.getElementById('view-bank');
+            const tExam = document.getElementById('tab-exam');
+            const tBank = document.getElementById('tab-bank');
+
+            if (view === 'exam') {
+                examEl.classList.remove('hidden');
+                bankEl.classList.add('hidden');
+                tExam.className = 'px-4 py-1.5 rounded-lg text-sm font-semibold transition bg-white text-indigo-700 shadow-sm';
+                tBank.className = 'px-4 py-1.5 rounded-lg text-sm font-medium transition text-slate-600 hover:text-slate-900';
+            } else {
+                bankEl.classList.remove('hidden');
+                examEl.classList.add('hidden');
+                tBank.className = 'px-4 py-1.5 rounded-lg text-sm font-semibold transition bg-white text-indigo-700 shadow-sm';
+                tExam.className = 'px-4 py-1.5 rounded-lg text-sm font-medium transition text-slate-600 hover:text-slate-900';
+                filterBank(currentBankGroup);
+            }
+        }
+
+        function filterBank(group) {
+            currentBankGroup = group;
+            ['all', 'q1', 'q2', 'q3'].forEach(g => {
+                const btn = document.getElementById(`filter-${g}`);
+                btn.className = g === group
+                    ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition'
+                    : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+            });
+            renderBankList();
+        }
+
+        function toggleAllBank(open) {
+            document.querySelectorAll('#bank-list details').forEach(d => { d.open = open; });
+            if (open) typesetMath();
+        }
+
+        function renderBankList() {
+            const list = document.getElementById('bank-list');
+            const keyword = (document.getElementById('bank-search')?.value || '').trim().toLowerCase();
+            const groups = currentBankGroup === 'all' ? ['q1', 'q2', 'q3'] : [currentBankGroup];
+            const meta = {
+                q1: { label: 'Câu 1 • Lý thuyết', badge: 'bg-blue-50 text-blue-700 border-blue-200' },
+                q2: { label: 'Câu 2 • Tính toán & Sơ đồ', badge: 'bg-amber-50 text-amber-700 border-amber-200' },
+                q3: { label: 'Câu 3 • Thực tế', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200' }
+            };
+
+            let html = '';
+            let count = 0;
+            groups.forEach(g => {
+                QUESTION_BANK[g].forEach(q => {
+                    const haystack = `${q.id} ${q.title} ${q.question} ${q.answer}`.toLowerCase();
+                    if (keyword && !haystack.includes(keyword)) return;
+                    count++;
+                    html += `
+                        <details class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden group">
+                            <summary class="p-4 sm:p-5 cursor-pointer list-none flex items-start justify-between gap-4 hover:bg-slate-50 transition">
+                                <div class="space-y-1.5">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="px-2.5 py-0.5 rounded-md border text-xs font-semibold ${meta[g].badge}">${meta[g].label}</span>
+                                        ${partBadge(q.part)}
+                                        <span class="text-xs font-mono text-slate-400">#${q.id}</span>
+                                    </div>
+                                    <h3 class="font-bold text-slate-900">${q.title}</h3>
+                                    <p class="text-sm text-slate-600">${q.question}</p>
+                                </div>
+                                <span class="text-slate-400 group-open:rotate-180 transition-transform mt-1 shrink-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </span>
+                            </summary>
+                            <div class="px-4 sm:px-5 pb-5 pt-3 border-t border-slate-100 bg-emerald-50/50 text-sm sm:text-base leading-relaxed text-slate-800">
+                                <div class="font-bold text-emerald-800 text-xs uppercase tracking-wider mb-2">Đáp án gợi ý</div>
+                                ${q.answer}
+                            </div>
+                        </details>
+                    `;
+                });
+            });
+
+            if (count === 0) {
+                html = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">Không tìm thấy câu hỏi nào khớp với từ khóa "<strong>${keyword}</strong>".</div>`;
+            }
+
+            list.innerHTML = html;
+            typesetMath();
+        }
+
+        // ============================================================
+        // 5. KHỞI TẠO KHI TẢI TRANG
+        // ============================================================
+        window.onload = function () {
+            const saved = loadSavedState();
+            if (saved) {
+                if (saved.scope && document.getElementById('exam-scope')) {
+                    document.getElementById('exam-scope').value = saved.scope;
+                }
+                const q1 = QUESTION_BANK.q1.find(x => x.id === saved.q1Id);
+                const q2 = QUESTION_BANK.q2.find(x => x.id === saved.q2Id);
+                const q3 = QUESTION_BANK.q3.find(x => x.id === saved.q3Id);
+                if (q1 && q2 && q3) {
+                    currentExam = { code: saved.code || generateExamCode(), q1, q2, q3 };
+                    document.getElementById('exam-code').textContent = `#${currentExam.code}`;
+                    const map = getDraftsById();
+                    renderExamQuestions({
+                        q1: map[q1.id] || '',
+                        q2: map[q2.id] || '',
+                        q3: map[q3.id] || ''
+                    });
+                    renderTimer();
+                    return;
+                }
+            }
+            generateNewExam();
+            renderTimer();
+        };
+    </script>
+</body>
+</html>
